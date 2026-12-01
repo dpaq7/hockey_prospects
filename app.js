@@ -1,7 +1,7 @@
 // FHL prospect report: loads roster + stats JSON, scores every prospect in the browser,
 // and (optionally) asks Claude to re-assess the picks with the viewer's own API key.
 
-const SDK_URL = "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.8.0/+esm";
+const SDK_URL = "./vendor/anthropic-sdk.js"; // @anthropic-ai/sdk 1.8.0, bundled locally so no CDN is needed
 const MODEL = "claude-opus-5-5";
 const LS_KEY = "fhl.anthropicKey";
 const LS_AI = "fhl.aiTakes.v2";
@@ -403,7 +403,7 @@ class AuthErr extends Error {}
 async function sdkClient(key) {
   let Anthropic;
   try { ({ default: Anthropic } = await import(SDK_URL)); }
-  catch { throw new Error("Couldn't load the Claude SDK. Check your connection and try again."); }
+  catch (e) { console.error("SDK load failed", e); throw new Error(`Couldn't load the Claude SDK (${e?.message || e}). Try reloading the page.`); }
   return new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 3 });
 }
 async function ask(client, system, user, schema, maxTokens = 10000) {
