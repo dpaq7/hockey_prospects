@@ -1,7 +1,7 @@
 // FHL prospect report: loads roster + stats JSON, scores every prospect in the browser,
 // and (optionally) asks Claude to re-assess the picks with the viewer's own API key.
 
-const SDK_URL = "./vendor/anthropic-sdk.js"; // @anthropic-ai/sdk 1.8.0, bundled locally so no CDN is needed
+const SDK_URL = "./vendor/anthropic-sdk.js?v=3"; // @anthropic-ai/sdk 1.8.0, bundled locally so no CDN is needed
 const MODEL = "claude-opus-5-5";
 const LS_KEY = "fhl.anthropicKey";
 const LS_AI = "fhl.aiTakes.v2";
