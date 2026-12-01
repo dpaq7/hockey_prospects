@@ -1,52 +1,112 @@
 {
- "asof": "2026-11-25",
- "source": "seed",
+ "asof": "2026-12-01",
+ "source": "api-web.nhle.com",
  "players": {
   "hagens|james": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "BOS",
-     "gp": 17,
-     "fp": 12
+     "tm": "Boston Bruins",
+     "gp": 18,
+     "g": 7,
+     "a": 6,
+     "p": 13,
+     "fp": 13
     }
    ],
-   "prv": []
-  },
-  "yakemchuk|carter": {
-   "cur": [
+   "prv": [
     {
      "lg": "NHL",
-     "tm": "OTT",
-     "gp": 15,
-     "fp": 5
+     "tm": "Boston Bruins",
+     "gp": 2,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 34,
+     "g": 23,
+     "a": 24,
+     "p": 47
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "USA U20",
+     "gp": 5,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    },
+    {
+     "lg": "AHL",
+     "tm": "Providence Bruins",
+     "gp": 6,
+     "g": 1,
+     "a": 3,
+     "p": 4
+    },
+    {
+     "lg": "WC",
+     "tm": "USA",
+     "gp": 7,
+     "g": 0,
+     "a": 1,
+     "p": 1
     }
-   ],
-   "prv": []
+   ]
   },
   "cossa|sebastian": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "UTA",
-     "gp": 11,
+     "tm": "Utah Mammoth",
+     "gp": 12,
+     "w": 6,
+     "sv": 0.870968,
      "fp": 13
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 39,
+     "w": 26,
+     "sv": 0.915
+    }
+   ]
   },
   "cullen|wyatt": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Univ. of Minnesota",
-     "gp": 12,
-     "g": 5,
+     "gp": 14,
+     "g": 6,
      "a": 2,
-     "p": 7
+     "p": 8
     }
    ],
    "prv": [
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U18 Team",
+     "gp": 40,
+     "g": 16,
+     "a": 29,
+     "p": 45
+    },
+    {
+     "lg": "USHL",
+     "tm": "USNTDP Juniors",
+     "gp": 15,
+     "g": 6,
+     "a": 10,
+     "p": 16
+    },
     {
      "lg": "Prospects Challenge",
      "tm": "Team USNTDP",
@@ -65,41 +125,481 @@
     }
    ]
   },
-  "reinbacher|david": {
+  "klepov|nikita": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "Montréal Canadiens",
-     "gp": 2,
+     "tm": "Anaheim Ducks",
+     "gp": 4,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "OHL",
+     "tm": "Saginaw Spirit",
+     "gp": 11,
+     "g": 8,
+     "a": 8,
+     "p": 16
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 1,
+     "a": 5,
+     "p": 6
+    },
+    {
+     "lg": "OHL",
+     "tm": "Saginaw Spirit",
+     "gp": 67,
+     "g": 37,
+     "a": 60,
+     "p": 97
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team CHL",
+     "gp": 3,
      "g": 0,
      "a": 0,
      "p": 0
+    }
+   ]
+  },
+  "ravensbergen|joshua": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 11,
+     "w": 6,
+     "sv": 0.937
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Prince George Cougars",
+     "gp": 46,
+     "w": 32,
+     "sv": 0.919
+    }
+   ]
+  },
+  "ritchie|ryder": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 15,
+     "g": 5,
+     "a": 6,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 36,
+     "g": 7,
+     "a": 10,
+     "p": 17
+    }
+   ]
+  },
+  "augustine|trey": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 13,
+     "w": 8,
+     "sv": 0.921
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 2,
+     "w": 0,
+     "sv": 0.878
+    },
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 34,
+     "w": 24,
+     "sv": 0.929
+    }
+   ]
+  },
+  "myatovic|nico": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Anaheim Ducks",
+     "gp": 8,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
     },
     {
      "lg": "AHL",
-     "tm": "Laval Rocket",
+     "tm": "San Diego Gulls",
+     "gp": 17,
+     "g": 10,
+     "a": 3,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 71,
+     "g": 7,
+     "a": 12,
+     "p": 19
+    }
+   ]
+  },
+  "nilsson|felix": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
+     "gp": 21,
+     "g": 4,
+     "a": 6,
+     "p": 10
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Rögle BK",
+     "gp": 52,
+     "g": 14,
+     "a": 26,
+     "p": 40
+    }
+   ]
+  },
+  "montgomery|blake": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Belleville Senators",
      "gp": 16,
-     "g": 3,
-     "a": 4,
+     "g": 4,
+     "a": 3,
      "p": 7
     }
    ],
    "prv": [
     {
-     "lg": "NHL",
-     "tm": "Montréal Canadiens",
-     "gp": 2,
-     "g": 0,
-     "a": 1,
-     "p": 1
+     "lg": "NCAA",
+     "tm": "Univ. of Wisconsin",
+     "gp": 38,
+     "g": 9,
+     "a": 8,
+     "p": 17
     },
     {
      "lg": "AHL",
-     "tm": "Laval Rocket",
-     "gp": 57,
-     "g": 5,
-     "a": 19,
-     "p": 24
+     "tm": "Belleville Senators",
+     "gp": 3,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    }
+   ]
+  },
+  "knowling|brady": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Saginaw Spirit",
+     "gp": 18,
+     "w": 9,
+     "sv": 0.885
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WJC-18",
+     "tm": "USA U18",
+     "gp": 3,
+     "w": 1,
+     "sv": 0.887
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "USA U20",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.821
+    },
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U18 Team",
+     "gp": 33,
+     "w": 15,
+     "sv": 0.88
+    },
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U17 Team",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.946
+    },
+    {
+     "lg": "USHL",
+     "tm": "USNTDP Juniors",
+     "gp": 15,
+     "w": 8,
+     "sv": 0.886
+    }
+   ]
+  },
+  "gauthier|ethan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 19,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 56,
+     "g": 12,
+     "a": 15,
+     "p": 27
+    }
+   ]
+  },
+  "obvintsev|timofei": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Cincinnati Cyclones",
+     "gp": 14,
+     "w": 9,
+     "sv": 0.881
+    }
+   ],
+   "prv": [
+    {
+     "lg": "VHL",
+     "tm": "Gornyak-UGMK",
+     "gp": 6,
+     "w": 1,
+     "sv": 0.899
+    }
+   ]
+  },
+  "klingsell|viktor": {
+   "cur": [
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "Kalmar HC",
+     "gp": 24,
+     "g": 10,
+     "a": 13,
+     "p": 23
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Skellefteå AIK U20",
+     "gp": 25,
+     "g": 17,
+     "a": 26,
+     "p": 43
+    },
+    {
+     "lg": "SHL",
+     "tm": "Skellefteå AIK",
+     "gp": 12,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "Östersunds IK",
+     "gp": 8,
+     "g": 1,
+     "a": 6,
+     "p": 7
+    }
+   ]
+  },
+  "plumins|patriks": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Chicoutimi SaguenÃ©ens",
+     "gp": 8,
+     "w": 4,
+     "sv": 0.871
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Latvia",
+     "tm": "Zemgale",
+     "gp": 16,
+     "w": 0,
+     "sv": 0.927
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Latvia U18",
+     "gp": 5,
+     "w": 2,
+     "sv": 0.947
+    },
+    {
+     "lg": "Latvia2",
+     "tm": "Zemgale Juniors",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "bennett|trenten": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Flint Firebirds",
+     "gp": 10,
+     "w": 5,
+     "sv": 0.9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Owen Sound Attack",
+     "gp": 27,
+     "w": 9,
+     "sv": 0.896
+    }
+   ]
+  },
+  "cournoyer|alexis": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Wisconsin",
+     "gp": 8,
+     "w": 6,
+     "sv": 0.937
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Cornell Univ.",
+     "gp": 28,
+     "w": 18,
+     "sv": 0.915
+    }
+   ]
+  },
+  "goos|mans": {
+   "cur": [
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "BIK Karlskoga",
+     "gp": 10,
+     "w": 5,
+     "sv": 0.882
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "FÃ¤rjestad BK",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.5
+    },
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "BIK Karlskoga",
+     "gp": 4,
+     "w": 2,
+     "sv": 0.917
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "FÃ¤rjestad BK U20",
+     "gp": 23,
+     "w": 13,
+     "sv": 0.904
+    }
+   ]
+  },
+  "fetterolf|ryder": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 6,
+     "w": 1,
+     "sv": 0.889
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Ottawa 67's",
+     "gp": 41,
+     "w": 29,
+     "sv": 0.923
+    }
+   ]
+  },
+  "terrance|carey": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 18,
+     "g": 3,
+     "a": 2,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 68,
+     "g": 8,
+     "a": 9,
+     "p": 17
     }
    ]
   },
@@ -107,8 +607,8 @@
    "cur": [
     {
      "lg": "SHL",
-     "tm": "Brynäs IF",
-     "gp": 15,
+     "tm": "BrynÃ¤s IF",
+     "gp": 17,
      "g": 2,
      "a": 1,
      "p": 3
@@ -138,13 +638,37 @@
     {
      "lg": "OHL",
      "tm": "Oshawa Generals",
-     "gp": 21,
+     "gp": 23,
      "g": 5,
-     "a": 16,
-     "p": 21
+     "a": 17,
+     "p": 22
     }
    ],
    "prv": [
+    {
+     "lg": "USA-S17",
+     "tm": "Michigan District",
+     "gp": 6,
+     "g": 3,
+     "a": 1,
+     "p": 4
+    },
+    {
+     "lg": "OHL",
+     "tm": "Oshawa Generals",
+     "gp": 46,
+     "g": 15,
+     "a": 27,
+     "p": 42
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    },
     {
      "lg": "WJC-18",
      "tm": "USA U18",
@@ -160,6 +684,76 @@
      "g": 1,
      "a": 3,
      "p": 4
+    }
+   ]
+  },
+  "sorensson|wiggo": {
+   "cur": [
+    {
+     "lg": "HockeyEttan",
+     "tm": "Boro/Vetlanda HC",
+     "gp": 17,
+     "g": 9,
+     "a": 10,
+     "p": 19
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "VÃ¤xjÃ¶ Lakers HC",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Div.1",
+     "tm": "Boro/Vetlanda HC U20",
+     "gp": 13,
+     "g": 32,
+     "a": 24,
+     "p": 56
+    },
+    {
+     "lg": "Division 2",
+     "tm": "Boro/Vetlanda HC",
+     "gp": 29,
+     "g": 20,
+     "a": 18,
+     "p": 38
+    },
+    {
+     "lg": "U18 Div.1",
+     "tm": "Boro/Vetlanda HC U18",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "U18 Nationell",
+     "tm": "Växjö Lakers HC U18",
+     "gp": 1,
+     "g": 0,
+     "a": 3,
+     "p": 3
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "Växjö Lakers HC U20",
+     "gp": 1,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Sweden U18",
+     "gp": 6,
+     "g": 4,
+     "a": 2,
+     "p": 6
     }
    ]
   },
@@ -190,12 +784,98 @@
     }
    ]
   },
+  "poltapov|prokhor": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "CSKA Moskva",
+     "gp": 31,
+     "g": 10,
+     "a": 18,
+     "p": 28
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "CSKA Moskva",
+     "gp": 68,
+     "g": 16,
+     "a": 24,
+     "p": 40
+    }
+   ]
+  },
+  "runtso|timofei": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Miami Univ. (Ohio)",
+     "gp": 12,
+     "g": 1,
+     "a": 5,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Victoria Royals",
+     "gp": 68,
+     "g": 11,
+     "a": 33,
+     "p": 44
+    }
+   ]
+  },
+  "ivanov|yuri": {
+   "cur": [
+    {
+     "lg": "MHL",
+     "tm": "MHK Spartak Moskva",
+     "gp": 12,
+     "w": 5,
+     "sv": 0.943
+    },
+    {
+     "lg": "MHL",
+     "tm": "MHK Spartak-MAH Moskva",
+     "gp": 10,
+     "w": 2,
+     "sv": 0.912
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "MHK Spartak Moskva",
+     "gp": 17,
+     "w": 13,
+     "sv": 0.924
+    },
+    {
+     "lg": "Russia U18",
+     "tm": "Spartak Moskva U18",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "MHL",
+     "tm": "MHK Spartak-MAH Moskva",
+     "gp": 9,
+     "w": 3,
+     "sv": 0.928
+    }
+   ]
+  },
   "miettinen|julius": {
    "cur": [
     {
      "lg": "AHL",
      "tm": "Coachella Valley Firebirds",
-     "gp": 18,
+     "gp": 21,
      "g": 3,
      "a": 6,
      "p": 9
@@ -220,16 +900,495 @@
     }
    ]
   },
+  "divincentiis|domenic": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 13,
+     "w": 7,
+     "sv": 0.92
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 34,
+     "w": 13,
+     "sv": 0.896
+    }
+   ]
+  },
+  "kulebiakin|oleg": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Halifax Mooseheads",
+     "gp": 17,
+     "g": 3,
+     "a": 11,
+     "p": 14
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Halifax Mooseheads",
+     "gp": 64,
+     "g": 29,
+     "a": 44,
+     "p": 73
+    }
+   ]
+  },
+  "prokhorov|daniil": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hamilton Hammers",
+     "gp": 19,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "MHK Dynamo Moskva",
+     "gp": 8,
+     "g": 3,
+     "a": 3,
+     "p": 6
+    },
+    {
+     "lg": "KHL",
+     "tm": "Dynamo Moskva",
+     "gp": 23,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "VHL",
+     "tm": "Dynamo St. Petersburg",
+     "gp": 25,
+     "g": 9,
+     "a": 9,
+     "p": 18
+    },
+    {
+     "lg": "AHL",
+     "tm": "Bridgeport Islanders",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "lewandowski|david": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Saskatoon Blades",
+     "gp": 22,
+     "g": 8,
+     "a": 21,
+     "p": 29
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Saskatoon Blades",
+     "gp": 57,
+     "g": 17,
+     "a": 48,
+     "p": 65
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Germany U20",
+     "gp": 5,
+     "g": 1,
+     "a": 3,
+     "p": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Bakersfield Condors",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ]
+  },
+  "kongsbakklyvo|mads": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "FrÃ¶lunda HC",
+     "gp": 14,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "FrÃ¶lunda HC U20",
+     "gp": 10,
+     "g": 7,
+     "a": 9,
+     "p": 16
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Frölunda HC U20",
+     "gp": 15,
+     "g": 4,
+     "a": 10,
+     "p": 14
+    },
+    {
+     "lg": "SHL",
+     "tm": "Frölunda HC",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "gojsic|hiroki": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Atlanta Gladiators",
+     "gp": 19,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Kelowna Rockets",
+     "gp": 55,
+     "g": 19,
+     "a": 22,
+     "p": 41
+    }
+   ]
+  },
+  "he|kevin": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 25,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Niagara IceDogs",
+     "gp": 28,
+     "g": 14,
+     "a": 17,
+     "p": 31
+    },
+    {
+     "lg": "OHL",
+     "tm": "Flint Firebirds",
+     "gp": 32,
+     "g": 25,
+     "a": 21,
+     "p": 46
+    }
+   ]
+  },
+  "clara|damian": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 10,
+     "w": 5,
+     "sv": 0.914
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "BrynÃ¤s IF",
+     "gp": 33,
+     "w": 17,
+     "sv": 0.887
+    },
+    {
+     "lg": "OG",
+     "tm": "Italy Olympics",
+     "gp": 4,
+     "w": 0,
+     "sv": 0.911
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 3,
+     "w": 1,
+     "sv": 0.868
+    }
+   ]
+  },
+  "persson|ludwig": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "South Carolina Stingrays",
+     "gp": 8,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 7,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "ECHL",
+     "tm": "South Carolina Stingrays",
+     "gp": 41,
+     "g": 9,
+     "a": 14,
+     "p": 23
+    }
+   ]
+  },
+  "meloche|samuel": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Saint John Sea Dogs",
+     "gp": 18,
+     "w": 13,
+     "sv": 0.882
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Rouyn-Noranda Huskies",
+     "gp": 50,
+     "w": 33,
+     "sv": 0.897
+    }
+   ]
+  },
+  "nemec|adam": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Sudbury Wolves",
+     "gp": 22,
+     "g": 10,
+     "a": 20,
+     "p": 30
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Slovakia",
+     "tm": "HK Nitra",
+     "gp": 28,
+     "g": 3,
+     "a": 12,
+     "p": 15
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Slovakia U20",
+     "gp": 5,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    },
+    {
+     "lg": "OHL",
+     "tm": "Sudbury Wolves",
+     "gp": 31,
+     "g": 14,
+     "a": 21,
+     "p": 35
+    }
+   ]
+  },
+  "griffin|owen": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 24,
+     "g": 11,
+     "a": 31,
+     "p": 42
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Oshawa Generals",
+     "gp": 66,
+     "g": 25,
+     "a": 42,
+     "p": 67
+    }
+   ]
+  },
+  "avramov|fyodor": {
+   "cur": [
+    {
+     "lg": "VHL",
+     "tm": "Khimik Voskresensk",
+     "gp": 28,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Kapitan Stupino",
+     "gp": 15,
+     "g": 10,
+     "a": 8,
+     "p": 18
+    },
+    {
+     "lg": "KHL",
+     "tm": "HK Sochi",
+     "gp": 36,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    },
+    {
+     "lg": "VHL",
+     "tm": "Yuzhny Ural Orsk",
+     "gp": 5,
+     "g": 0,
+     "a": 5,
+     "p": 5
+    }
+   ]
+  },
+  "sidorov|yegor": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 20,
+     "g": 3,
+     "a": 5,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 68,
+     "g": 15,
+     "a": 14,
+     "p": 29
+    }
+   ]
+  },
+  "cardwell|ethan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "San Jose Barracuda",
+     "gp": 21,
+     "g": 4,
+     "a": 12,
+     "p": 16
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "San Jose Sharks",
+     "gp": 7,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "fp": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Jose Barracuda",
+     "gp": 24,
+     "g": 7,
+     "a": 8,
+     "p": 15
+    }
+   ]
+  },
   "mckenna|gavin": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "TOR",
-     "gp": 26,
-     "fp": 20
+     "tm": "Toronto Maple Leafs",
+     "gp": 29,
+     "g": 8,
+     "a": 10,
+     "p": 18,
+     "fp": 25
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 35,
+     "g": 15,
+     "a": 36,
+     "p": 51
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Canada U20",
+     "gp": 7,
+     "g": 4,
+     "a": 10,
+     "p": 14
+    },
+    {
+     "lg": "International-Jr",
+     "tm": "Canada U20",
+     "gp": 1,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ]
   },
   "martin|brady": {
    "cur": [
@@ -243,6 +1402,15 @@
     }
    ],
    "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Nashville Predators",
+     "gp": 3,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
     {
      "lg": "OHL",
      "tm": "Soo Greyhounds",
@@ -261,37 +1429,154 @@
     }
    ]
   },
+  "eiserman|cole": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hamilton Hammers",
+     "gp": 10,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 32,
+     "g": 18,
+     "a": 10,
+     "p": 28
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "USA U20",
+     "gp": 5,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    },
+    {
+     "lg": "AHL",
+     "tm": "Bridgeport Islanders",
+     "gp": 12,
+     "g": 2,
+     "a": 7,
+     "p": 9
+    }
+   ]
+  },
   "geekie|conor": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "TB",
+     "tm": "Tampa Bay Lightning",
      "gp": 20,
+     "g": 4,
+     "a": 1,
+     "p": 5,
      "fp": 6
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Tampa Bay Lightning",
+     "gp": 14,
+     "g": 1,
+     "a": 2,
+     "p": 3,
+     "fp": 3
+    },
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 57,
+     "g": 17,
+     "a": 42,
+     "p": 59
+    }
+   ]
   },
   "mcqueen|roger": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "ANA",
-     "gp": 20,
-     "fp": 5
+     "tm": "Anaheim Ducks",
+     "gp": 23,
+     "g": 3,
+     "a": 2,
+     "p": 5,
+     "fp": 6
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 4,
+     "g": 3,
+     "a": 0,
+     "p": 3
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 36,
+     "g": 11,
+     "a": 16,
+     "p": 27
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 7,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ]
+  },
+  "basha|andrew": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Calgary Wranglers",
+     "gp": 23,
+     "g": 1,
+     "a": 5,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Calgary Wranglers",
+     "gp": 27,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    },
+    {
+     "lg": "WHL",
+     "tm": "Medicine Hat Tigers",
+     "gp": 32,
+     "g": 18,
+     "a": 32,
+     "p": 50
+    }
+   ]
   },
   "cerrato|charlie": {
    "cur": [
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 10,
-     "g": 1,
+     "gp": 12,
+     "g": 3,
      "a": 3,
-     "p": 4
+     "p": 6
     }
    ],
    "prv": [
@@ -313,14 +1598,630 @@
     }
    ]
   },
+  "lee|ryker": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 12,
+     "g": 3,
+     "a": 7,
+     "p": 10
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 35,
+     "g": 15,
+     "a": 15,
+     "p": 30
+    }
+   ]
+  },
+  "danielson|nate": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Detroit Red Wings",
+     "gp": 13,
+     "g": 0,
+     "a": 2,
+     "p": 2,
+     "fp": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 10,
+     "g": 3,
+     "a": 10,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Detroit Red Wings",
+     "gp": 28,
+     "g": 2,
+     "a": 5,
+     "p": 7,
+     "fp": 7
+    },
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 18,
+     "g": 3,
+     "a": 12,
+     "p": 15
+    }
+   ]
+  },
+  "hextall|jack": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 12,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USA-S17",
+     "tm": "Central District",
+     "gp": 6,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    },
+    {
+     "lg": "USHL",
+     "tm": "Youngstown Phantoms",
+     "gp": 59,
+     "g": 20,
+     "a": 38,
+     "p": 58
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    }
+   ]
+  },
+  "aaramolsen|niklas": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 16,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U18 Region",
+     "tm": "Örebro HK U18",
+     "gp": 1,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "Örebro HK U20",
+     "gp": 29,
+     "g": 20,
+     "a": 20,
+     "p": 40
+    },
+    {
+     "lg": "SHL",
+     "tm": "Örebro HK",
+     "gp": 16,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "WJC-20 D1A",
+     "tm": "Norway U20",
+     "gp": 5,
+     "g": 6,
+     "a": 4,
+     "p": 10
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Norway U18",
+     "gp": 5,
+     "g": 4,
+     "a": 0,
+     "p": 4
+    }
+   ]
+  },
+  "leenders|ryerson": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Owen Sound Attack",
+     "gp": 25,
+     "w": 10,
+     "sv": 0.894
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Brantford Bulldogs",
+     "gp": 39,
+     "w": 27,
+     "sv": 0.91
+    }
+   ]
+  },
+  "poirier|justin": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 15,
+     "g": 9,
+     "a": 8,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Maine",
+     "gp": 27,
+     "g": 18,
+     "a": 11,
+     "p": 29
+    }
+   ]
+  },
+  "mustard|john": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 14,
+     "g": 8,
+     "a": 9,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 36,
+     "g": 17,
+     "a": 12,
+     "p": 29
+    }
+   ]
+  },
+  "bystedt|filip": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "San Jose Sharks",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Jose Barracuda",
+     "gp": 15,
+     "g": 6,
+     "a": 5,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "San Jose Barracuda",
+     "gp": 65,
+     "g": 22,
+     "a": 38,
+     "p": 60
+    }
+   ]
+  },
+  "vyazovoi|semyon": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Salavat Yulaev Ufa",
+     "gp": 26,
+     "w": 13,
+     "sv": 0.913
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Salavat Yulaev Ufa",
+     "gp": 53,
+     "w": 27,
+     "sv": 0.931
+    }
+   ]
+  },
+  "harrington|chase": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 21,
+     "g": 10,
+     "a": 25,
+     "p": 35
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 61,
+     "g": 28,
+     "a": 29,
+     "p": 57
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team CHL",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "ignatavicius|simas": {
+   "cur": [
+    {
+     "lg": "NL",
+     "tm": "GenÃ¨ve-Servette HC",
+     "gp": 26,
+     "g": 3,
+     "a": 0,
+     "p": 3
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "GenÃ¨ve-Servette HC",
+     "gp": 8,
+     "g": 3,
+     "a": 0,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U21-Elit",
+     "tm": "Genève Future Hockey U21",
+     "gp": 4,
+     "g": 4,
+     "a": 3,
+     "p": 7
+    },
+    {
+     "lg": "NL",
+     "tm": "Genève-Servette HC",
+     "gp": 52,
+     "g": 7,
+     "a": 6,
+     "p": 13
+    },
+    {
+     "lg": "SL",
+     "tm": "HC Thurgau",
+     "gp": 8,
+     "g": 7,
+     "a": 4,
+     "p": 11
+    }
+   ]
+  },
+  "nobert|mateo": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Halifax Mooseheads",
+     "gp": 22,
+     "g": 10,
+     "a": 16,
+     "p": 26
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Blainville-Boisbriand Armada",
+     "gp": 62,
+     "g": 30,
+     "a": 48,
+     "p": 78
+    }
+   ]
+  },
+  "ludwinski|paul": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 7,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "ECHL",
+     "tm": "Indy Fuel",
+     "gp": 6,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 3,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ]
+  },
+  "stromgren|william": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Calgary Flames",
+     "gp": 6,
+     "g": 2,
+     "a": 0,
+     "p": 2,
+     "fp": 3
+    },
+    {
+     "lg": "AHL",
+     "tm": "Calgary Wranglers",
+     "gp": 17,
+     "g": 3,
+     "a": 14,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Calgary Flames",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Calgary Wranglers",
+     "gp": 66,
+     "g": 11,
+     "a": 36,
+     "p": 47
+    }
+   ]
+  },
+  "martin|owen": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 19,
+     "g": 13,
+     "a": 13,
+     "p": 26
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 65,
+     "g": 26,
+     "a": 30,
+     "p": 56
+    }
+   ]
+  },
+  "nelson|danny": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Notre Dame",
+     "gp": 16,
+     "g": 6,
+     "a": 9,
+     "p": 15
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Notre Dame",
+     "gp": 36,
+     "g": 13,
+     "a": 16,
+     "p": 29
+    }
+   ]
+  },
+  "wahlberg|anton": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 22,
+     "g": 6,
+     "a": 14,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rochester Americans",
+     "gp": 68,
+     "g": 9,
+     "a": 28,
+     "p": 37
+    }
+   ]
+  },
+  "hughes|jack": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 15,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 60,
+     "g": 5,
+     "a": 13,
+     "p": 18
+    }
+   ]
+  },
+  "chandler|cole": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Cape Breton Eagles",
+     "gp": 21,
+     "g": 9,
+     "a": 13,
+     "p": 22
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Shawinigan Cataractes",
+     "gp": 62,
+     "g": 20,
+     "a": 32,
+     "p": 52
+    }
+   ]
+  },
+  "marcel|marcel": {
+   "cur": [
+    {
+     "lg": "Czechia",
+     "tm": "RytÃ­Å™i Kladno",
+     "gp": 23,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 13,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "EHT",
+     "tm": "Czechia",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "Czechia",
+     "tm": "Rytiri Kladno",
+     "gp": 17,
+     "g": 2,
+     "a": 6,
+     "p": 8
+    }
+   ]
+  },
+  "boucher|tyler": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Ottawa Senators",
+     "gp": 2,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "fp": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Belleville Senators",
+     "gp": 19,
+     "g": 5,
+     "a": 5,
+     "p": 10
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Belleville Senators",
+     "gp": 47,
+     "g": 12,
+     "a": 14,
+     "p": 26
+    }
+   ]
+  },
   "leinonen|topias": {
    "cur": [
     {
      "lg": "ECHL",
      "tm": "Idaho Steelheads",
-     "gp": 4,
-     "w": 0,
-     "sv": 0.902
+     "gp": 6,
+     "w": 1,
+     "sv": 0.926
     }
    ],
    "prv": [
@@ -345,10 +2246,10 @@
     {
      "lg": "NCAA",
      "tm": "Boston Univ.",
-     "gp": 13,
+     "gp": 15,
      "g": 4,
-     "a": 6,
-     "p": 10
+     "a": 7,
+     "p": 11
     }
    ],
    "prv": [
@@ -381,87 +2282,444 @@
     }
    ]
   },
-  "morin|etienne": {
+  "zarubin|kirill": {
    "cur": [
     {
      "lg": "AHL",
-     "tm": "Utica Comets",
+     "tm": "Calgary Wranglers",
+     "gp": 11,
+     "w": 4,
+     "sv": 0.889
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "AKM Tula",
+     "gp": 48,
+     "w": 26,
+     "sv": 0.93
+    },
+    {
+     "lg": "VHL",
+     "tm": "AKM Tula Region",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.976
+    }
+   ]
+  },
+  "duke|dylan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 20,
+     "g": 3,
+     "a": 8,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Tampa Bay Lightning",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 72,
+     "g": 32,
+     "a": 27,
+     "p": 59
+    }
+   ]
+  },
+  "huckins|cole": {
+   "cur": [],
+   "prv": [
+    {
+     "lg": "USports",
+     "tm": "Univ. of New Brunswick",
+     "gp": 30,
+     "g": 15,
+     "a": 19,
+     "p": 34
+    }
+   ]
+  },
+  "ruohonen|heikki": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Harvard Univ.",
+     "gp": 10,
+     "g": 1,
+     "a": 5,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Harvard Univ.",
+     "gp": 28,
+     "g": 6,
+     "a": 13,
+     "p": 19
+    }
+   ]
+  },
+  "zavragin|egor": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Metallurg Magnitogorsk",
+     "gp": 13,
+     "w": 5,
+     "sv": 0.897
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "SKA St. Petersburg",
+     "gp": 12,
+     "w": 5,
+     "sv": 0.919
+    },
+    {
+     "lg": "VHL",
+     "tm": "SKA-VMF St. Petersburg",
+     "gp": 18,
+     "w": 10,
+     "sv": 0.949
+    },
+    {
+     "lg": "MHL",
+     "tm": "SKA-1946 St. Petersburg",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.914
+    }
+   ]
+  },
+  "nybeck|zion": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "LinkÃ¶ping HC",
+     "gp": 19,
+     "g": 3,
+     "a": 5,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Linköping HC",
+     "gp": 52,
+     "g": 5,
+     "a": 7,
+     "p": 12
+    }
+   ]
+  },
+  "kotkov|matvei": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Lokomotiv Yaroslavl",
+     "gp": 29,
+     "g": 6,
+     "a": 2,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Loko Yaroslavl",
+     "gp": 36,
+     "g": 14,
+     "a": 17,
+     "p": 31
+    },
+    {
+     "lg": "MHL",
+     "tm": "Loko-76 Yaroslavl",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "guite|emile": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of New Hampshire",
+     "gp": 15,
+     "g": 8,
+     "a": 4,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Chicoutimi Saguenéens",
+     "gp": 59,
+     "g": 32,
+     "a": 33,
+     "p": 65
+    }
+   ]
+  },
+  "fyodorov|mikhail": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Metallurg Magnitogorsk",
+     "gp": 30,
+     "g": 3,
+     "a": 5,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Stalnye Lisy Magnitogorsk",
      "gp": 1,
      "g": 0,
      "a": 0,
      "p": 0
     },
     {
-     "lg": "ECHL",
-     "tm": "Adirondack Thunder",
-     "gp": 2,
+     "lg": "VHL",
+     "tm": "Magnitka Magnitogorsk",
+     "gp": 4,
      "g": 0,
      "a": 1,
      "p": 1
+    },
+    {
+     "lg": "KHL",
+     "tm": "Metallurg Magnitogorsk",
+     "gp": 52,
+     "g": 7,
+     "a": 6,
+     "p": 13
+    }
+   ]
+  },
+  "krutov|andrey": {
+   "cur": [
+    {
+     "lg": "VHL",
+     "tm": "Metallurg Novokuznetsk",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "KHL",
+     "tm": "Amur Khabarovsk",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "VHL",
+     "tm": "Torpedo-Gorky NN",
+     "gp": 23,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    },
+    {
+     "lg": "KHL",
+     "tm": "Amur Khabarovsk",
+     "gp": 21,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    },
+    {
+     "lg": "MHL",
+     "tm": "Chaika Nizhny Novgorod",
+     "gp": 9,
+     "g": 3,
+     "a": 4,
+     "p": 7
+    },
+    {
+     "lg": "KHL",
+     "tm": "Torpedo Nizhny Novgorod",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "rehkopf|carson": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 22,
+     "g": 0,
+     "a": 2,
+     "p": 2
     }
    ],
    "prv": [
     {
      "lg": "AHL",
-     "tm": "Calgary Wranglers",
-     "gp": 42,
-     "g": 1,
+     "tm": "Coachella Valley Firebirds",
+     "gp": 69,
+     "g": 13,
      "a": 6,
-     "p": 7
-    },
-    {
-     "lg": "ECHL",
-     "tm": "Rapid City Rush",
-     "gp": 7,
-     "g": 1,
-     "a": 2,
-     "p": 3
+     "p": 19
     }
    ]
   },
-  "hensler|logan": {
+  "khanin|makar": {
    "cur": [
     {
-     "lg": "NCAA",
-     "tm": "Univ. of Wisconsin",
-     "gp": 12,
+     "lg": "VHL",
+     "tm": "AKM Tula Region",
+     "gp": 21,
      "g": 2,
-     "a": 8,
-     "p": 10
+     "a": 7,
+     "p": 9
+    },
+    {
+     "lg": "VHL",
+     "tm": "Khimik Voskresensk",
+     "gp": 6,
+     "g": 0,
+     "a": 2,
+     "p": 2
     }
    ],
    "prv": [
     {
-     "lg": "NCAA",
-     "tm": "Univ. of Wisconsin",
-     "gp": 23,
-     "g": 4,
-     "a": 8,
-     "p": 12
+     "lg": "VHL",
+     "tm": "Dynamo St. Petersburg",
+     "gp": 13,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    },
+    {
+     "lg": "VHL",
+     "tm": "SKA-VMF St. Petersburg",
+     "gp": 6,
+     "g": 0,
+     "a": 2,
+     "p": 2
     }
    ]
   },
-  "parekh|zayne": {
+  "luttsev|roman": {
+   "cur": [
+    {
+     "lg": "VHL",
+     "tm": "Molot Perm",
+     "gp": 24,
+     "g": 6,
+     "a": 2,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Loko Yaroslavl",
+     "gp": 16,
+     "g": 4,
+     "a": 6,
+     "p": 10
+    }
+   ]
+  },
+  "ungersorum|felix": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "CGY",
-     "gp": 25,
-     "fp": 12
+     "tm": "Carolina Hurricanes",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 17,
+     "g": 2,
+     "a": 9,
+     "p": 11
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Carolina Hurricanes",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 72,
+     "g": 17,
+     "a": 49,
+     "p": 66
+    }
+   ]
   },
   "yurov|danila": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "MIN",
-     "gp": 26,
-     "fp": 14
+     "tm": "Minnesota Wild",
+     "gp": 28,
+     "g": 9,
+     "a": 3,
+     "p": 12,
+     "fp": 15
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Minnesota Wild",
+     "gp": 73,
+     "g": 12,
+     "a": 15,
+     "p": 27,
+     "fp": 30
+    }
+   ]
   },
   "moore|william": {
    "cur": [
@@ -485,14 +2743,36 @@
     }
    ]
   },
+  "simpson|cooper": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 13,
+     "g": 5,
+     "a": 3,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USHL",
+     "tm": "Youngstown Phantoms",
+     "gp": 61,
+     "g": 34,
+     "a": 40,
+     "p": 74
+    }
+   ]
+  },
   "ivanov|sergei": {
    "cur": [
     {
      "lg": "KHL",
      "tm": "SKA St. Petersburg",
-     "gp": 14,
-     "w": 6,
-     "sv": 0.909
+     "gp": 15,
+     "w": 7,
+     "sv": 0.913
     }
    ],
    "prv": [
@@ -517,10 +2797,10 @@
     {
      "lg": "KHL",
      "tm": "CSKA Moskva",
-     "gp": 29,
-     "g": 9,
-     "a": 4,
-     "p": 13
+     "gp": 31,
+     "g": 10,
+     "a": 5,
+     "p": 15
     }
    ],
    "prv": [
@@ -534,15 +2814,45 @@
     }
    ]
   },
+  "locmelis|dans": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Providence Bruins",
+     "gp": 22,
+     "g": 6,
+     "a": 10,
+     "p": 16
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Providence Bruins",
+     "gp": 43,
+     "g": 15,
+     "a": 13,
+     "p": 28
+    },
+    {
+     "lg": "OG",
+     "tm": "Latvia",
+     "gp": 4,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    }
+   ]
+  },
   "korotky|matvei": {
    "cur": [
     {
      "lg": "KHL",
      "tm": "SKA St. Petersburg",
-     "gp": 26,
-     "g": 6,
-     "a": 12,
-     "p": 18
+     "gp": 29,
+     "g": 8,
+     "a": 13,
+     "p": 21
     },
     {
      "lg": "VHL",
@@ -564,52 +2874,235 @@
     }
    ]
   },
-  "poitras|matthew": {
+  "slukynsky|hampton": {
    "cur": [
     {
-     "lg": "NHL",
-     "tm": "BOS",
-     "gp": 17,
-     "fp": 7
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 6,
+     "w": 2,
+     "sv": 0.906
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Western Michigan Univ.",
+     "gp": 39,
+     "w": 27,
+     "sv": 0.915
+    },
+    {
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 2,
+     "w": 2,
+     "sv": 0.957
+    }
+   ]
   },
-  "sandinpellikka|axel": {
+  "volokhin|yevgeni": {
+   "cur": [
+    {
+     "lg": "VHL",
+     "tm": "Khimik Voskresensk",
+     "gp": 13,
+     "w": 5,
+     "sv": 0.92
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Spartak Moskva",
+     "gp": 4,
+     "w": 1,
+     "sv": 0.87
+    },
+    {
+     "lg": "VHL",
+     "tm": "Khimik Voskresensk",
+     "gp": 40,
+     "w": 25,
+     "sv": 0.948
+    }
+   ]
+  },
+  "ilyin|mikhail": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 22,
+     "g": 4,
+     "a": 10,
+     "p": 14
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Severstal Cherepovets",
+     "gp": 68,
+     "g": 14,
+     "a": 30,
+     "p": 44
+    },
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 5,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ]
+  },
+  "saarinen|kim": {
+   "cur": [
+    {
+     "lg": "Liiga",
+     "tm": "HPK",
+     "gp": 17,
+     "w": 6,
+     "sv": 0.911
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Liiga",
+     "tm": "HPK",
+     "gp": 38,
+     "w": 12,
+     "sv": 0.916
+    }
+   ]
+  },
+  "postava|michal": {
    "cur": [
     {
      "lg": "NHL",
      "tm": "Detroit Red Wings",
-     "gp": 7,
-     "g": 0,
-     "a": 1,
-     "p": 1
+     "gp": 2,
+     "w": 1,
+     "sv": 0.885714,
+     "fp": 2
     },
     {
      "lg": "AHL",
      "tm": "Grand Rapids Griffins",
-     "gp": 11,
-     "g": 3,
-     "a": 9,
-     "p": 12
+     "gp": 10,
+     "w": 9,
+     "sv": 0.93
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 25,
+     "w": 17,
+     "sv": 0.937
+    }
+   ]
+  },
+  "poitras|matthew": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Boston Bruins",
+     "gp": 20,
+     "g": 4,
+     "a": 3,
+     "p": 7,
+     "fp": 7
     }
    ],
    "prv": [
     {
      "lg": "NHL",
-     "tm": "Detroit Red Wings",
-     "gp": 68,
-     "g": 7,
-     "a": 14,
-     "p": 21
+     "tm": "Boston Bruins",
+     "gp": 3,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "fp": 1
     },
     {
      "lg": "AHL",
-     "tm": "Grand Rapids Griffins",
+     "tm": "Providence Bruins",
+     "gp": 69,
+     "g": 13,
+     "a": 31,
+     "p": 44
+    }
+   ]
+  },
+  "fink|aiden": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
+     "gp": 16,
+     "g": 3,
+     "a": 10,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 30,
+     "g": 10,
+     "a": 28,
+     "p": 38
+    },
+    {
+     "lg": "Spengler Cup",
+     "tm": "U.S. Collegiate Selects",
+     "gp": 4,
+     "g": 4,
+     "a": 4,
+     "p": 8
+    },
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
      "gp": 6,
-     "g": 2,
-     "a": 1,
-     "p": 3
+     "g": 3,
+     "a": 7,
+     "p": 10
+    }
+   ]
+  },
+  "drott|arvid": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Medicine Hat Tigers",
+     "gp": 20,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Djurgårdens IF U20",
+     "gp": 28,
+     "g": 15,
+     "a": 10,
+     "p": 25
+    },
+    {
+     "lg": "SHL",
+     "tm": "Djurgårdens IF",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
     }
    ]
   },
@@ -618,13 +3111,21 @@
     {
      "lg": "WHL",
      "tm": "Medicine Hat Tigers",
-     "gp": 21,
-     "g": 8,
+     "gp": 23,
+     "g": 9,
      "a": 21,
-     "p": 29
+     "p": 30
     }
    ],
    "prv": [
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    },
     {
      "lg": "WHL",
      "tm": "Medicine Hat Tigers",
@@ -648,10 +3149,10 @@
     {
      "lg": "WHL",
      "tm": "Medicine Hat Tigers",
-     "gp": 21,
+     "gp": 23,
      "g": 8,
-     "a": 25,
-     "p": 33
+     "a": 26,
+     "p": 34
     }
    ],
    "prv": [
@@ -694,13 +3195,29 @@
     {
      "lg": "HockeyAllsvenskan",
      "tm": "BIK Karlskoga",
-     "gp": 2,
-     "g": 1,
+     "gp": 4,
+     "g": 2,
      "a": 1,
-     "p": 2
+     "p": 3
     }
    ],
    "prv": [
+    {
+     "lg": "U18 Region",
+     "tm": "Örebro HK U18",
+     "gp": 1,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "Örebro HK U20",
+     "gp": 30,
+     "g": 17,
+     "a": 27,
+     "p": 44
+    },
     {
      "lg": "WJAC-19",
      "tm": "Sweden U18",
@@ -719,33 +3236,95 @@
     }
    ]
   },
-  "gustafsson|malte": {
+  "suvanto|oliver": {
    "cur": [
     {
-     "lg": "SHL",
-     "tm": "HV71",
-     "gp": 15,
-     "g": 0,
-     "a": 4,
-     "p": 4
+     "lg": "Liiga",
+     "tm": "Tappara",
+     "gp": 25,
+     "g": 3,
+     "a": 13,
+     "p": 16
     }
    ],
    "prv": [
     {
-     "lg": "WJAC-19",
-     "tm": "Sweden U18",
+     "lg": "U20 SM-sarja",
+     "tm": "Tappara U20",
      "gp": 3,
-     "g": 0,
+     "g": 3,
      "a": 0,
-     "p": 0
+     "p": 3
     },
     {
-     "lg": "Svenska Cupen U20",
-     "tm": "HV71 U20",
-     "gp": 1,
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Finland U18",
+     "gp": 5,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    },
+    {
+     "lg": "Liiga",
+     "tm": "Tappara",
+     "gp": 48,
+     "g": 2,
+     "a": 9,
+     "p": 11
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Finland U20",
+     "gp": 7,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    }
+   ]
+  },
+  "pugachyov|gleb": {
+   "cur": [
+    {
+     "lg": "MHL",
+     "tm": "Chaika Nizhny Novgorod",
+     "gp": 16,
+     "g": 6,
+     "a": 5,
+     "p": 11
+    },
+    {
+     "lg": "KHL",
+     "tm": "Torpedo Nizhny Novgorod",
+     "gp": 2,
      "g": 0,
      "a": 0,
      "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Chaika Nizhny Novgorod",
+     "gp": 33,
+     "g": 10,
+     "a": 14,
+     "p": 24
+    },
+    {
+     "lg": "VHL",
+     "tm": "Torpedo-Gorky NN",
+     "gp": 15,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    },
+    {
+     "lg": "KHL",
+     "tm": "Torpedo Nizhny Novgorod",
+     "gp": 13,
+     "g": 2,
+     "a": 1,
+     "p": 3
     }
    ]
   },
@@ -753,12 +3332,444 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "CGY",
-     "gp": 25,
+     "tm": "Calgary Flames",
+     "gp": 28,
+     "g": 6,
+     "a": 8,
+     "p": 14,
      "fp": 19
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Calgary Flames",
+     "gp": 37,
+     "g": 6,
+     "a": 14,
+     "p": 20,
+     "fp": 21
+    },
+    {
+     "lg": "AHL",
+     "tm": "Calgary Wranglers",
+     "gp": 37,
+     "g": 10,
+     "a": 20,
+     "p": 30
+    }
+   ]
+  },
+  "letourneau|dean": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 15,
+     "g": 13,
+     "a": 7,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 36,
+     "g": 22,
+     "a": 17,
+     "p": 39
+    }
+   ]
+  },
+  "trejbal|tobias": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Massachusetts",
+     "gp": 4,
+     "w": 1,
+     "sv": 0.899
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USHL",
+     "tm": "Youngstown Phantoms",
+     "gp": 42,
+     "w": 30,
+     "sv": 0.916
+    }
+   ]
+  },
+  "vanhanen|matias": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 11,
+     "g": 5,
+     "a": 7,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Everett Silvertips",
+     "gp": 62,
+     "g": 21,
+     "a": 66,
+     "p": 87
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Finland U20",
+     "gp": 7,
+     "g": 0,
+     "a": 6,
+     "p": 6
+    }
+   ]
+  },
+  "yegorov|mikhail": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 16,
+     "w": 8,
+     "sv": 0.905
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 35,
+     "w": 16,
+     "sv": 0.904
+    }
+   ]
+  },
+  "hendrickson|beckett": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 13,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 36,
+     "g": 7,
+     "a": 13,
+     "p": 20
+    }
+   ]
+  },
+  "bicker|kevin": {
+   "cur": [],
+   "prv": [
+    {
+     "lg": "DEL",
+     "tm": "Löwen Frankfurt",
+     "gp": 21,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    },
+    {
+     "lg": "DEL",
+     "tm": "Adler Mannheim",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "bjorklund|garin": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 1,
+     "w": 1,
+     "sv": 0.931
+    },
+    {
+     "lg": "ECHL",
+     "tm": "South Carolina Stingrays",
+     "gp": 6,
+     "w": 3,
+     "sv": 0.921
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 17,
+     "w": 5,
+     "sv": 0.876
+    },
+    {
+     "lg": "ECHL",
+     "tm": "South Carolina Stingrays",
+     "gp": 8,
+     "w": 5,
+     "sv": 0.935
+    }
+   ]
+  },
+  "cali|ryder": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 14,
+     "g": 7,
+     "a": 3,
+     "p": 10
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "North Bay Battalion",
+     "gp": 47,
+     "g": 16,
+     "a": 20,
+     "p": 36
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ]
+  },
+  "paupanekis|hayden": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "St. Cloud State Univ.",
+     "gp": 14,
+     "g": 3,
+     "a": 1,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Kelowna Rockets",
+     "gp": 57,
+     "g": 15,
+     "a": 22,
+     "p": 37
+    }
+   ]
+  },
+  "lefebvre|liam": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Cape Breton Eagles",
+     "gp": 23,
+     "g": 15,
+     "a": 17,
+     "p": 32
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Rimouski Océanic",
+     "gp": 34,
+     "g": 15,
+     "a": 14,
+     "p": 29
+    },
+    {
+     "lg": "QMJHL",
+     "tm": "Chicoutimi Saguenéens",
+     "gp": 25,
+     "g": 17,
+     "a": 13,
+     "p": 30
+    }
+   ]
+  },
+  "koivu|aatos": {
+   "cur": [
+    {
+     "lg": "Liiga",
+     "tm": "TPS",
+     "gp": 26,
+     "g": 3,
+     "a": 4,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Liiga",
+     "tm": "TPS",
+     "gp": 47,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    },
+    {
+     "lg": "U20 SM-sarja",
+     "tm": "TPS U20",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "shaiikov|danai": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Gatineau Olympiques",
+     "gp": 21,
+     "w": 11,
+     "sv": 0.899
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Gatineau Olympiques",
+     "gp": 50,
+     "w": 18,
+     "sv": 0.903
+    }
+   ]
+  },
+  "hrenak|samuel": {
+   "cur": [
+    {
+     "lg": "USHL",
+     "tm": "Fargo Force",
+     "gp": 19,
+     "w": 14,
+     "sv": 0.922
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USHL",
+     "tm": "Fargo Force",
+     "gp": 9,
+     "w": 7,
+     "sv": 0.918
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Slovakia U18",
+     "gp": 5,
+     "w": 4,
+     "sv": 0.925
+    },
+    {
+     "lg": "Slovakia U20",
+     "tm": "HK Dukla Trencin U20",
+     "gp": 11,
+     "w": 3,
+     "sv": 0.918
+    },
+    {
+     "lg": "Slovakia U20",
+     "tm": "Team Slovakia U18",
+     "gp": 12,
+     "w": 5,
+     "sv": 0.907
+    },
+    {
+     "lg": "Slovakia2",
+     "tm": "Team Slovakia U18",
+     "gp": 16,
+     "w": 0,
+     "sv": 0.888
+    }
+   ]
+  },
+  "rybkin|yegor": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Moncton Wildcats",
+     "gp": 12,
+     "w": 6,
+     "sv": 0.905
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Chaika Nizhny Novgorod",
+     "gp": 11,
+     "w": 5,
+     "sv": 0.915
+    }
+   ]
+  },
+  "sawyer|logan": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 14,
+     "g": 6,
+     "a": 14,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 35,
+     "g": 14,
+     "a": 14,
+     "p": 28
+    }
+   ]
+  },
+  "peksa|vyacheslav": {
+   "cur": [
+    {
+     "lg": "VHL",
+     "tm": "Neftyanik Almetievsk",
+     "gp": 15,
+     "w": 7,
+     "sv": 0.927
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Toronto Marlies",
+     "gp": 12,
+     "w": 4,
+     "sv": 0.869
+    }
+   ]
   },
   "luchanko|jett": {
    "cur": [
@@ -772,6 +3783,23 @@
     }
    ],
    "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Philadelphia Flyers",
+     "gp": 4,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 11,
+     "g": 2,
+     "a": 15,
+     "p": 17
+    },
     {
      "lg": "OHL",
      "tm": "Brantford Bulldogs",
@@ -820,12 +3848,64 @@
     }
    ]
   },
+  "salminen|samu": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Charlotte Checkers",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 43,
+     "g": 11,
+     "a": 18,
+     "p": 29
+    }
+   ]
+  },
+  "martino|ayrton": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 12,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Idaho Steelheads",
+     "gp": 3,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 41,
+     "g": 2,
+     "a": 10,
+     "p": 12
+    }
+   ]
+  },
   "mckinney|cole": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Univ. of Michigan",
-     "gp": 13,
+     "gp": 15,
      "g": 7,
      "a": 7,
      "p": 14
@@ -847,10 +3927,10 @@
     {
      "lg": "NCAA",
      "tm": "Boston College",
-     "gp": 13,
-     "g": 6,
-     "a": 3,
-     "p": 9
+     "gp": 15,
+     "g": 7,
+     "a": 7,
+     "p": 14
     }
    ],
    "prv": [
@@ -861,6 +3941,422 @@
      "g": 6,
      "a": 15,
      "p": 21
+    }
+   ]
+  },
+  "berglund|jack": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "FÃ¤rjestad BK",
+     "gp": 18,
+     "g": 6,
+     "a": 12,
+     "p": 18
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Färjestad BK",
+     "gp": 40,
+     "g": 7,
+     "a": 5,
+     "p": 12
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "Färjestad BK U20",
+     "gp": 2,
+     "g": 0,
+     "a": 3,
+     "p": 3
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Sweden U20",
+     "gp": 7,
+     "g": 3,
+     "a": 7,
+     "p": 10
+    },
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 5,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    }
+   ]
+  },
+  "gard|matthew": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Seattle Thunderbirds",
+     "gp": 24,
+     "g": 5,
+     "a": 9,
+     "p": 14
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Red Deer Rebels",
+     "gp": 23,
+     "g": 6,
+     "a": 4,
+     "p": 10
+    },
+    {
+     "lg": "WHL",
+     "tm": "Seattle Thunderbirds",
+     "gp": 32,
+     "g": 11,
+     "a": 12,
+     "p": 23
+    }
+   ]
+  },
+  "read|noah": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Niagara IceDogs",
+     "gp": 18,
+     "g": 7,
+     "a": 8,
+     "p": 15
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "London Knights",
+     "gp": 10,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    },
+    {
+     "lg": "OHL",
+     "tm": "Niagara IceDogs",
+     "gp": 50,
+     "g": 10,
+     "a": 10,
+     "p": 20
+    }
+   ]
+  },
+  "wilmott|benjamin": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Ohio State Univ.",
+     "gp": 14,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "London Knights",
+     "gp": 37,
+     "g": 12,
+     "a": 22,
+     "p": 34
+    },
+    {
+     "lg": "OHL",
+     "tm": "Barrie Colts",
+     "gp": 29,
+     "g": 15,
+     "a": 17,
+     "p": 32
+    }
+   ]
+  },
+  "moe|mason": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 12,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 33,
+     "g": 6,
+     "a": 6,
+     "p": 12
+    }
+   ]
+  },
+  "barabanov|egor": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Massachusetts",
+     "gp": 15,
+     "g": 2,
+     "a": 6,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Saginaw Spirit",
+     "gp": 68,
+     "g": 28,
+     "a": 63,
+     "p": 91
+    }
+   ]
+  },
+  "mukhanov|timur": {
+   "cur": [
+    {
+     "lg": "VHL",
+     "tm": "Dizel Penza",
+     "gp": 27,
+     "g": 7,
+     "a": 10,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Severstal Cherepovets",
+     "gp": 27,
+     "g": 3,
+     "a": 2,
+     "p": 5
+    },
+    {
+     "lg": "KHL",
+     "tm": "Torpedo Nizhny Novgorod",
+     "gp": 14,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    },
+    {
+     "lg": "MHL",
+     "tm": "Almaz Cherepovets",
+     "gp": 8,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    },
+    {
+     "lg": "VHL",
+     "tm": "HK Tambov",
+     "gp": 6,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ]
+  },
+  "mutryn|teddy": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 15,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Moncton Wildcats",
+     "gp": 54,
+     "g": 31,
+     "a": 37,
+     "p": 68
+    }
+   ]
+  },
+  "anderberg|morgan": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "VÃ¤xjÃ¶ Lakers HC",
+     "gp": 18,
+     "g": 0,
+     "a": 3,
+     "p": 3
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "VÃ¤xjÃ¶ Lakers HC",
+     "gp": 8,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Växjö Lakers HC U20",
+     "gp": 9,
+     "g": 2,
+     "a": 8,
+     "p": 10
+    },
+    {
+     "lg": "SHL",
+     "tm": "Växjö Lakers HC",
+     "gp": 39,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    },
+    {
+     "lg": "Svenska Cupen U20",
+     "tm": "Växjö Lakers HC U20",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ]
+  },
+  "jellvik|oskar": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "RÃ¶gle BK",
+     "gp": 21,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 9,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ]
+  },
+  "melanson|jacob": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Seattle Kraken",
+     "gp": 7,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Seattle Kraken",
+     "gp": 36,
+     "g": 2,
+     "a": 3,
+     "p": 5,
+     "fp": 5
+    },
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 28,
+     "g": 9,
+     "a": 10,
+     "p": 19
+    }
+   ]
+  },
+  "foster|aiden": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Prince George Cougars",
+     "gp": 4,
+     "g": 5,
+     "a": 0,
+     "p": 5
+    },
+    {
+     "lg": "WHL",
+     "tm": "Brandon Wheat Kings",
+     "gp": 8,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Prince George Cougars",
+     "gp": 65,
+     "g": 14,
+     "a": 21,
+     "p": 35
+    }
+   ]
+  },
+  "harvey|caden": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Windsor Spitfires",
+     "gp": 25,
+     "g": 8,
+     "a": 15,
+     "p": 23
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Windsor Spitfires",
+     "gp": 68,
+     "g": 11,
+     "a": 23,
+     "p": 34
+    },
+    {
+     "lg": "USA-S17",
+     "tm": "Mid-American District",
+     "gp": 6,
+     "g": 3,
+     "a": 5,
+     "p": 8
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 2,
+     "a": 0,
+     "p": 2
     }
    ]
   },
@@ -894,36 +4390,6 @@
     }
    ]
   },
-  "iorio|vincent": {
-   "cur": [
-    {
-     "lg": "AHL",
-     "tm": "Hartford Wolf Pack",
-     "gp": 15,
-     "g": 1,
-     "a": 0,
-     "p": 1
-    }
-   ],
-   "prv": [
-    {
-     "lg": "NHL",
-     "tm": "New York Rangers",
-     "gp": 6,
-     "g": 0,
-     "a": 0,
-     "p": 0
-    },
-    {
-     "lg": "AHL",
-     "tm": "San Jose Barracuda",
-     "gp": 6,
-     "g": 0,
-     "a": 7,
-     "p": 7
-    }
-   ]
-  },
   "grubbe|jayden": {
    "cur": [],
    "prv": [
@@ -945,88 +4411,81 @@
     }
    ]
   },
-  "ashton|luke": {
-   "cur": [
-    {
-     "lg": "NCAA",
-     "tm": "Cornell Univ.",
-     "gp": 8,
-     "g": 0,
-     "a": 2,
-     "p": 2
-    }
-   ],
-   "prv": [
-    {
-     "lg": "NCAA",
-     "tm": "Cornell Univ.",
-     "gp": 34,
-     "g": 3,
-     "a": 8,
-     "p": 11
-    }
-   ]
-  },
   "frondell|anton": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "CHI",
-     "gp": 23,
-     "fp": 12
-    }
-   ],
-   "prv": []
-  },
-  "brzustewicz|henry": {
-   "cur": [
-    {
-     "lg": "AHL",
-     "tm": "Ontario Reign",
-     "gp": 17,
-     "g": 1,
-     "a": 1,
-     "p": 2
+     "tm": "Chicago Blackhawks",
+     "gp": 27,
+     "g": 5,
+     "a": 9,
+     "p": 14,
+     "fp": 16
     }
    ],
    "prv": [
     {
-     "lg": "OHL",
-     "tm": "London Knights",
-     "gp": 59,
-     "g": 19,
-     "a": 35,
-     "p": 54
+     "lg": "NHL",
+     "tm": "Chicago Blackhawks",
+     "gp": 12,
+     "g": 3,
+     "a": 6,
+     "p": 9,
+     "fp": 9
     },
     {
-     "lg": "AHL",
-     "tm": "Ontario Reign",
-     "gp": 5,
-     "g": 0,
+     "lg": "SHL",
+     "tm": "Djurgårdens IF",
+     "gp": 43,
+     "g": 20,
+     "a": 8,
+     "p": 28
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Sweden U20",
+     "gp": 7,
+     "g": 5,
+     "a": 3,
+     "p": 8
+    },
+    {
+     "lg": "EHT",
+     "tm": "Sweden",
+     "gp": 3,
+     "g": 1,
      "a": 0,
-     "p": 0
+     "p": 1
     }
    ]
   },
-  "fiddler|blake": {
+  "schmidt|cameron": {
    "cur": [
     {
-     "lg": "NCAA",
-     "tm": "Univ. of Denver",
-     "gp": 14,
-     "g": 3,
-     "a": 1,
-     "p": 4
+     "lg": "WHL",
+     "tm": "Victoria Royals",
+     "gp": 18,
+     "g": 14,
+     "a": 13,
+     "p": 27
     }
    ],
    "prv": [
     {
      "lg": "WHL",
-     "tm": "Edmonton Oil Kings",
-     "gp": 63,
-     "g": 11,
-     "a": 25,
-     "p": 36
+     "tm": "Vancouver Giants",
+     "gp": 39,
+     "g": 27,
+     "a": 33,
+     "p": 60
+    },
+    {
+     "lg": "WHL",
+     "tm": "Seattle Thunderbirds",
+     "gp": 33,
+     "g": 24,
+     "a": 16,
+     "p": 40
     }
    ]
   },
@@ -1035,7 +4494,7 @@
     {
      "lg": "NCAA",
      "tm": "Boston Univ.",
-     "gp": 14,
+     "gp": 16,
      "g": 4,
      "a": 6,
      "p": 10
@@ -1052,15 +4511,157 @@
     }
    ]
   },
+  "epperson|kristian": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 16,
+     "g": 5,
+     "a": 10,
+     "p": 15
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 40,
+     "g": 11,
+     "a": 11,
+     "p": 22
+    }
+   ]
+  },
+  "hopkins|tyler": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 24,
+     "g": 14,
+     "a": 15,
+     "p": 29
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Kingston Frontenacs",
+     "gp": 29,
+     "g": 12,
+     "a": 13,
+     "p": 25
+    },
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 27,
+     "g": 13,
+     "a": 12,
+     "p": 25
+    }
+   ]
+  },
+  "jecho|adam": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Worcester Railers",
+     "gp": 5,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Edmonton Oil Kings",
+     "gp": 47,
+     "g": 10,
+     "a": 26,
+     "p": 36
+    }
+   ]
+  },
+  "rohrer|vinzenz": {
+   "cur": [
+    {
+     "lg": "NL",
+     "tm": "EV Zug",
+     "gp": 22,
+     "g": 13,
+     "a": 10,
+     "p": 23
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NL",
+     "tm": "ZSC Lions",
+     "gp": 41,
+     "g": 4,
+     "a": 8,
+     "p": 12
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "ZSC Lions",
+     "gp": 4,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 1,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    },
+    {
+     "lg": "WC",
+     "tm": "Austria",
+     "gp": 6,
+     "g": 3,
+     "a": 1,
+     "p": 4
+    }
+   ]
+  },
+  "thorpe|tyler": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 18,
+     "g": 4,
+     "a": 1,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 68,
+     "g": 4,
+     "a": 12,
+     "p": 16
+    }
+   ]
+  },
   "lakovic|lynden": {
    "cur": [
     {
      "lg": "AHL",
      "tm": "Hershey Bears",
-     "gp": 18,
-     "g": 4,
-     "a": 9,
-     "p": 13
+     "gp": 21,
+     "g": 6,
+     "a": 10,
+     "p": 16
     }
    ],
    "prv": [
@@ -1101,12 +4702,19 @@
     {
      "lg": "AHL",
      "tm": "Ontario Reign",
-     "gp": 7,
+     "gp": 8,
      "w": 5,
-     "sv": 0.932
+     "sv": 0.928
     }
    ],
    "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Soo Greyhounds",
+     "gp": 24,
+     "w": 13,
+     "sv": 0.913
+    },
     {
      "lg": "OHL",
      "tm": "Owen Sound Attack",
@@ -1123,56 +4731,12 @@
     }
    ]
   },
-  "molendyk|tanner": {
-   "cur": [
-    {
-     "lg": "AHL",
-     "tm": "Milwaukee Admirals",
-     "gp": 15,
-     "g": 0,
-     "a": 6,
-     "p": 6
-    }
-   ],
-   "prv": [
-    {
-     "lg": "AHL",
-     "tm": "Milwaukee Admirals",
-     "gp": 60,
-     "g": 4,
-     "a": 19,
-     "p": 23
-    }
-   ]
-  },
-  "heimosalmi|aleksi": {
-   "cur": [
-    {
-     "lg": "AHL",
-     "tm": "Chicago Wolves",
-     "gp": 18,
-     "g": 4,
-     "a": 3,
-     "p": 7
-    }
-   ],
-   "prv": [
-    {
-     "lg": "AHL",
-     "tm": "Chicago Wolves",
-     "gp": 52,
-     "g": 4,
-     "a": 13,
-     "p": 17
-    }
-   ]
-  },
   "moldenhauer|nicholas": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Univ. of Michigan",
-     "gp": 12,
+     "gp": 14,
      "g": 2,
      "a": 10,
      "p": 12
@@ -1201,6 +4765,14 @@
    ],
    "prv": [
     {
+     "lg": "NHL",
+     "tm": "Anaheim Ducks",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.769231,
+     "fp": 0
+    },
+    {
      "lg": "ECHL",
      "tm": "Tulsa Oilers",
      "gp": 44,
@@ -1220,40 +4792,46 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "SJ",
-     "gp": 26,
-     "fp": 22
-    }
-   ],
-   "prv": []
-  },
-  "reid|chase": {
-   "cur": [
-    {
-     "lg": "NCAA",
-     "tm": "Michigan State Univ.",
-     "gp": 12,
-     "g": 1,
-     "a": 8,
-     "p": 9
+     "tm": "San Jose Sharks",
+     "gp": 29,
+     "g": 9,
+     "a": 9,
+     "p": 18,
+     "fp": 24
     }
    ],
    "prv": [
     {
-     "lg": "Prospects Challenge",
-     "tm": "Team CHL",
-     "gp": 3,
-     "g": 1,
-     "a": 0,
-     "p": 1
+     "lg": "SHL",
+     "tm": "Frölunda HC",
+     "gp": 43,
+     "g": 11,
+     "a": 22,
+     "p": 33
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "Frölunda HC",
+     "gp": 12,
+     "g": 2,
+     "a": 1,
+     "p": 3
     },
     {
      "lg": "WJC-20",
-     "tm": "USA U20",
+     "tm": "Sweden U20",
+     "gp": 7,
+     "g": 4,
+     "a": 6,
+     "p": 10
+    },
+    {
+     "lg": "EHT",
+     "tm": "Sweden",
      "gp": 5,
      "g": 2,
-     "a": 2,
-     "p": 4
+     "a": 3,
+     "p": 5
     }
    ]
   },
@@ -1261,22 +4839,59 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "SJ",
-     "gp": 26,
-     "fp": 16
+     "tm": "San Jose Sharks",
+     "gp": 29,
+     "g": 6,
+     "a": 10,
+     "p": 16,
+     "fp": 17
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "San Jose Sharks",
+     "gp": 45,
+     "g": 9,
+     "a": 12,
+     "p": 21,
+     "fp": 24
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Jose Barracuda",
+     "gp": 2,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Canada U20",
+     "gp": 7,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    },
+    {
+     "lg": "International-Jr",
+     "tm": "Canada U20",
+     "gp": 2,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ]
   },
   "zharovsky|alexander": {
    "cur": [
     {
      "lg": "KHL",
      "tm": "Salavat Yulaev Ufa",
-     "gp": 28,
+     "gp": 30,
      "g": 8,
-     "a": 15,
-     "p": 23
+     "a": 16,
+     "p": 24
     }
    ],
    "prv": [
@@ -1290,37 +4905,500 @@
     }
    ]
   },
+  "reschny|cole": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 15,
+     "g": 8,
+     "a": 9,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 36,
+     "g": 6,
+     "a": 29,
+     "p": 35
+    }
+   ]
+  },
+  "hage|michael": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 15,
+     "g": 6,
+     "a": 22,
+     "p": 28
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 39,
+     "g": 13,
+     "a": 39,
+     "p": 52
+    }
+   ]
+  },
+  "roobroeck|ryan": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 24,
+     "g": 21,
+     "a": 25,
+     "p": 46
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Niagara IceDogs",
+     "gp": 49,
+     "g": 30,
+     "a": 28,
+     "p": 58
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team CHL",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "hrabal|michael": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Tucson Roadrunners",
+     "gp": 11,
+     "w": 8,
+     "sv": 0.932
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "UMass",
+     "gp": 29,
+     "w": 19,
+     "sv": 0.937
+    },
+    {
+     "lg": "AHL",
+     "tm": "Tucson Roadrunners",
+     "gp": 5,
+     "w": 3,
+     "sv": 0.897
+    }
+   ]
+  },
+  "chrenko|tomas": {
+   "cur": [
+    {
+     "lg": "Champions HL",
+     "tm": "HK Nitra",
+     "gp": 4,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Slovakia",
+     "tm": "HK Nitra",
+     "gp": 44,
+     "g": 9,
+     "a": 22,
+     "p": 31
+    },
+    {
+     "lg": "Slovakia U20",
+     "tm": "HK Nitra U20",
+     "gp": 4,
+     "g": 3,
+     "a": 7,
+     "p": 10
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Slovakia U20",
+     "gp": 5,
+     "g": 5,
+     "a": 3,
+     "p": 8
+    }
+   ]
+  },
+  "wyttenbach|ethan": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Quinnipiac Univ.",
+     "gp": 14,
+     "g": 6,
+     "a": 14,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Quinnipiac Univ.",
+     "gp": 40,
+     "g": 25,
+     "a": 34,
+     "p": 59
+    }
+   ]
+  },
   "kantserov|roman": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "CHI",
-     "gp": 24,
-     "fp": 22
+     "tm": "Chicago Blackhawks",
+     "gp": 28,
+     "g": 15,
+     "a": 7,
+     "p": 22,
+     "fp": 28
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Metallurg Magnitogorsk",
+     "gp": 63,
+     "g": 36,
+     "a": 28,
+     "p": 64
+    }
+   ]
+  },
+  "gajan|adam": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Indy Fuel",
+     "gp": 14,
+     "w": 5,
+     "sv": 0.898
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.923
+    },
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota-Duluth",
+     "gp": 33,
+     "w": 19,
+     "sv": 0.908
+    }
+   ]
+  },
+  "huuhtanen|niko": {
+   "cur": [
+    {
+     "lg": "Liiga",
+     "tm": "HIFK",
+     "gp": 24,
+     "g": 7,
+     "a": 12,
+     "p": 19
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 5,
+     "g": 0,
+     "a": 3,
+     "p": 3
+    },
+    {
+     "lg": "ECHL",
+     "tm": "Orlando Solar Bears",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "NL",
+     "tm": "EHC Biel-Bienne",
+     "gp": 10,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    },
+    {
+     "lg": "Spengler Cup",
+     "tm": "HC Davos",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "psohlavec|martin": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Saskatoon Blades",
+     "gp": 17,
+     "w": 10,
+     "sv": 0.891
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WJC-18",
+     "tm": "Czechia U18",
+     "gp": 4,
+     "w": 3,
+     "sv": 0.926
+    },
+    {
+     "lg": "Czechia U20",
+     "tm": "HC Energie Karlovy Vary U20",
+     "gp": 42,
+     "w": 31,
+     "sv": 0.928
+    }
+   ]
+  },
+  "gashilov|lavr": {
+   "cur": [
+    {
+     "lg": "MHL",
+     "tm": "Avto Yekaterinburg",
+     "gp": 15,
+     "g": 2,
+     "a": 17,
+     "p": 19
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Avto Yekaterinburg",
+     "gp": 51,
+     "g": 16,
+     "a": 53,
+     "p": 69
+    },
+    {
+     "lg": "VHL",
+     "tm": "Gornyak-UGMK",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "KHL",
+     "tm": "Avtomobilist Yekaterinburg",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "beckman|lucas": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Cape Breton Eagles",
+     "gp": 18,
+     "w": 10,
+     "sv": 0.913
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Chicoutimi SaguenÃ©ens",
+     "gp": 15,
+     "w": 13,
+     "sv": 0.94
+    },
+    {
+     "lg": "QMJHL",
+     "tm": "Baie-Comeau Drakkar",
+     "gp": 23,
+     "w": 4,
+     "sv": 0.905
+    }
+   ]
+  },
+  "idzan|bruno": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Wisconsin",
+     "gp": 13,
+     "g": 7,
+     "a": 5,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Wisconsin",
+     "gp": 20,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ]
+  },
+  "quinn|nathan": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "QuÃ©bec Remparts",
+     "gp": 24,
+     "g": 12,
+     "a": 17,
+     "p": 29
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Québec Remparts",
+     "gp": 58,
+     "g": 34,
+     "a": 39,
+     "p": 73
+    }
+   ]
+  },
+  "paquette|charlie": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 19,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 36,
+     "g": 17,
+     "a": 19,
+     "p": 36
+    },
+    {
+     "lg": "OHL",
+     "tm": "Brantford Bulldogs",
+     "gp": 29,
+     "g": 12,
+     "a": 15,
+     "p": 27
+    }
+   ]
+  },
+  "mignosa|marco": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 11,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Soo Greyhounds",
+     "gp": 65,
+     "g": 35,
+     "a": 54,
+     "p": 89
+    }
+   ]
   },
   "vilmanis|sandis": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "FLA",
-     "gp": 21,
+     "tm": "Florida Panthers",
+     "gp": 24,
+     "g": 4,
+     "a": 6,
+     "p": 10,
      "fp": 12
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Florida Panthers",
+     "gp": 19,
+     "g": 3,
+     "a": 2,
+     "p": 5,
+     "fp": 5
+    },
+    {
+     "lg": "AHL",
+     "tm": "Charlotte Checkers",
+     "gp": 48,
+     "g": 17,
+     "a": 21,
+     "p": 38
+    },
+    {
+     "lg": "OG",
+     "tm": "Latvia",
+     "gp": 4,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
   },
   "malhotra|caleb": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Boston Univ.",
-     "gp": 14,
-     "g": 6,
-     "a": 7,
-     "p": 13
+     "gp": 16,
+     "g": 7,
+     "a": 8,
+     "p": 15
     }
    ],
    "prv": [
@@ -1347,10 +5425,10 @@
     {
      "lg": "AHL",
      "tm": "Milwaukee Admirals",
-     "gp": 18,
-     "g": 6,
+     "gp": 21,
+     "g": 8,
      "a": 8,
-     "p": 14
+     "p": 16
     }
    ],
    "prv": [
@@ -1360,7 +5438,8 @@
      "gp": 16,
      "g": 1,
      "a": 2,
-     "p": 3
+     "p": 3,
+     "fp": 3
     },
     {
      "lg": "AHL",
@@ -1369,36 +5448,6 @@
      "g": 10,
      "a": 19,
      "p": 29
-    }
-   ]
-  },
-  "carels|carson": {
-   "cur": [
-    {
-     "lg": "NCAA",
-     "tm": "Univ. of North Dakota",
-     "gp": 10,
-     "g": 0,
-     "a": 4,
-     "p": 4
-    }
-   ],
-   "prv": [
-    {
-     "lg": "Prospects Challenge",
-     "tm": "Team CHL",
-     "gp": 3,
-     "g": 0,
-     "a": 2,
-     "p": 2
-    },
-    {
-     "lg": "WJC-20",
-     "tm": "Canada U20",
-     "gp": 5,
-     "g": 0,
-     "a": 1,
-     "p": 1
     }
    ]
   },
@@ -1414,6 +5463,14 @@
     }
    ],
    "prv": [
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 4,
+     "a": 3,
+     "p": 7
+    },
     {
      "lg": "OHL",
      "tm": "Windsor Spitfires",
@@ -1432,26 +5489,410 @@
     }
    ]
   },
-  "luneau|tristan": {
+  "lambert|brad": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "ANA",
-     "gp": 25,
-     "fp": 15
+     "tm": "Winnipeg Jets",
+     "gp": 11,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 7,
+     "g": 0,
+     "a": 2,
+     "p": 2
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Winnipeg Jets",
+     "gp": 25,
+     "g": 3,
+     "a": 3,
+     "p": 6,
+     "fp": 6
+    },
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 34,
+     "g": 6,
+     "a": 7,
+     "p": 13
+    }
+   ]
+  },
+  "novotny|adam": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Peterborough Petes",
+     "gp": 25,
+     "g": 17,
+     "a": 14,
+     "p": 31
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Peterborough Petes",
+     "gp": 58,
+     "g": 34,
+     "a": 31,
+     "p": 65
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team CHL",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Czechia U20",
+     "gp": 7,
+     "g": 0,
+     "a": 3,
+     "p": 3
+    }
+   ]
+  },
+  "oreilly|sam": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Tampa Bay Lightning",
+     "gp": 9,
+     "g": 2,
+     "a": 1,
+     "p": 3,
+     "fp": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 12,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "London Knights",
+     "gp": 28,
+     "g": 12,
+     "a": 16,
+     "p": 28
+    },
+    {
+     "lg": "OHL",
+     "tm": "Kitchener Rangers",
+     "gp": 28,
+     "g": 17,
+     "a": 26,
+     "p": 43
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Canada U20",
+     "gp": 7,
+     "g": 4,
+     "a": 4,
+     "p": 8
+    }
+   ]
+  },
+  "stillman|chase": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 9,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Abbotsford Canucks",
+     "gp": 24,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    }
+   ]
+  },
+  "honzek|samuel": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Calgary Flames",
+     "gp": 4,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Calgary Wranglers",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Calgary Flames",
+     "gp": 18,
+     "g": 2,
+     "a": 2,
+     "p": 4,
+     "fp": 4
+    }
+   ]
+  },
+  "ihswozniak|jakob": {
+   "cur": [
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "Kalmar HC",
+     "gp": 24,
+     "g": 8,
+     "a": 6,
+     "p": 14
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Luleå HF",
+     "gp": 17,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "Luleå HF",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "U20 Nationell",
+     "tm": "Luleå HF U20",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "IF Björklöven",
+     "gp": 36,
+     "g": 9,
+     "a": 14,
+     "p": 23
+    }
+   ]
+  },
+  "howe|tanner": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 6,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 27,
+     "g": 8,
+     "a": 8,
+     "p": 16
+    }
+   ]
+  },
+  "behm|nathan": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Arizona State Univ.",
+     "gp": 14,
+     "g": 7,
+     "a": 4,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Kamloops Blazers",
+     "gp": 67,
+     "g": 38,
+     "a": 48,
+     "p": 86
+    }
+   ]
+  },
+  "andreyanov|pyotr": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "HK Sochi",
+     "gp": 20,
+     "w": 5,
+     "sv": 0.896
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Krasnaya Armiya Moskva",
+     "gp": 26,
+     "w": 13,
+     "sv": 0.919
+    },
+    {
+     "lg": "VHL",
+     "tm": "Zvezda Moskva",
+     "gp": 13,
+     "w": 4,
+     "sv": 0.918
+    }
+   ]
+  },
+  "pikkarainen|kasper": {
+   "cur": [
+    {
+     "lg": "Liiga",
+     "tm": "TPS",
+     "gp": 23,
+     "g": 4,
+     "a": 2,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Liiga",
+     "tm": "TPS",
+     "gp": 45,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    },
+    {
+     "lg": "U20 SM-sarja",
+     "tm": "TPS U20",
+     "gp": 1,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    }
+   ]
+  },
+  "lorenz|rieger": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Minnesota Wild",
+     "gp": 6,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Iowa Wild",
+     "gp": 14,
+     "g": 5,
+     "a": 2,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 43,
+     "g": 17,
+     "a": 18,
+     "p": 35
+    },
+    {
+     "lg": "AHL",
+     "tm": "Iowa Wild",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "gay|cooper": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Colorado Eagles",
+     "gp": 21,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Utah Grizzlies",
+     "gp": 4,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Colorado Eagles",
+     "gp": 11,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ]
   },
   "desnoyers|caleb": {
    "cur": [
     {
      "lg": "AHL",
      "tm": "Tucson Roadrunners",
-     "gp": 18,
+     "gp": 21,
      "g": 3,
-     "a": 5,
-     "p": 8
+     "a": 8,
+     "p": 11
     }
    ],
    "prv": [
@@ -1470,10 +5911,10 @@
     {
      "lg": "AHL",
      "tm": "Tucson Roadrunners",
-     "gp": 18,
-     "g": 2,
+     "gp": 21,
+     "g": 3,
      "a": 7,
-     "p": 9
+     "p": 10
     }
    ],
    "prv": [
@@ -1499,25 +5940,69 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "WPG",
-     "gp": 25,
+     "tm": "Winnipeg Jets",
+     "gp": 29,
+     "g": 2,
+     "a": 5,
+     "p": 7,
      "fp": 7
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Djurgårdens IF U20",
+     "gp": 4,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    },
+    {
+     "lg": "SHL",
+     "tm": "Djurgårdens IF",
+     "gp": 42,
+     "g": 6,
+     "a": 9,
+     "p": 15
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Sweden U20",
+     "gp": 7,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    },
+    {
+     "lg": "EHT",
+     "tm": "Sweden",
+     "gp": 5,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    }
+   ]
   },
   "lawrence|tynan": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Boston Univ.",
-     "gp": 14,
+     "gp": 16,
      "g": 9,
-     "a": 6,
-     "p": 15
+     "a": 8,
+     "p": 17
     }
    ],
    "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 18,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    },
     {
      "lg": "Hlinka Gretzky Cup",
      "tm": "Canada U18",
@@ -1536,40 +6021,71 @@
     }
    ]
   },
-  "dickinson|sam": {
-   "cur": [
-    {
-     "lg": "NHL",
-     "tm": "SJ",
-     "gp": 24,
-     "fp": 4
-    }
-   ],
-   "prv": []
-  },
   "connelly|trevor": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "VGK",
-     "gp": 26,
-     "fp": 21
+     "tm": "Vegas Golden Knights",
+     "gp": 28,
+     "g": 10,
+     "a": 11,
+     "p": 21,
+     "fp": 24
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Henderson Silver Knights",
+     "gp": 46,
+     "g": 14,
+     "a": 35,
+     "p": 49
+    }
+   ]
+  },
+  "lysell|fabian": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Colorado Eagles",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Providence Bruins",
+     "gp": 57,
+     "g": 17,
+     "a": 25,
+     "p": 42
+    }
+   ]
   },
   "dagenais|maddox": {
    "cur": [
     {
      "lg": "QMJHL",
-     "tm": "Québec Remparts",
-     "gp": 21,
-     "g": 12,
-     "a": 10,
-     "p": 22
+     "tm": "QuÃ©bec Remparts",
+     "gp": 23,
+     "g": 13,
+     "a": 11,
+     "p": 24
     }
    ],
    "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Québec Remparts",
+     "gp": 62,
+     "g": 30,
+     "a": 32,
+     "p": 62
+    },
     {
      "lg": "Prospects Challenge",
      "tm": "Team CHL",
@@ -1588,37 +6104,443 @@
     }
    ]
   },
+  "nesbitt|jack": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 13,
+     "g": 4,
+     "a": 2,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Windsor Spitfires",
+     "gp": 55,
+     "g": 25,
+     "a": 33,
+     "p": 58
+    }
+   ]
+  },
+  "zonnon|bill": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 22,
+     "g": 8,
+     "a": 3,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Blainville-Boisbriand Armada",
+     "gp": 35,
+     "g": 14,
+     "a": 32,
+     "p": 46
+    }
+   ]
+  },
   "schaefer|reid": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "NSH",
-     "gp": 16,
+     "tm": "Nashville Predators",
+     "gp": 19,
+     "g": 2,
+     "a": 2,
+     "p": 4,
      "fp": 4
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Nashville Predators",
+     "gp": 47,
+     "g": 6,
+     "a": 2,
+     "p": 8,
+     "fp": 9
+    },
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
+     "gp": 33,
+     "g": 15,
+     "a": 13,
+     "p": 28
+    }
+   ]
   },
-  "jiricek|adam": {
+  "artamonov|nikita": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Severstal Cherepovets",
+     "gp": 16,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    },
+    {
+     "lg": "VHL",
+     "tm": "HK Tambov",
+     "gp": 4,
+     "g": 4,
+     "a": 1,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Torpedo Nizhny Novgorod",
+     "gp": 16,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "KHL",
+     "tm": "Neftekhimik Nizhnekamsk",
+     "gp": 37,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    },
+    {
+     "lg": "VHL",
+     "tm": "Torpedo-Gorky NN",
+     "gp": 8,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ]
+  },
+  "steiner|lars": {
+   "cur": [
+    {
+     "lg": "Champions HL",
+     "tm": "HC Davos",
+     "gp": 7,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Rouyn-Noranda Huskies",
+     "gp": 44,
+     "g": 30,
+     "a": 25,
+     "p": 55
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Switzerland U20",
+     "gp": 5,
+     "g": 1,
+     "a": 3,
+     "p": 4
+    }
+   ]
+  },
+  "borichev|dmitri": {
+   "cur": [
+    {
+     "lg": "MHL",
+     "tm": "Loko-76 Yaroslavl",
+     "gp": 13,
+     "w": 5,
+     "sv": 0.915
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Loko Yaroslavl",
+     "gp": 5,
+     "w": 2,
+     "sv": 0.934
+    },
+    {
+     "lg": "MHL",
+     "tm": "Loko-76 Yaroslavl",
+     "gp": 24,
+     "w": 12,
+     "sv": 0.929
+    }
+   ]
+  },
+  "battaglia|jacob": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 15,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Kingston Frontenacs",
+     "gp": 36,
+     "g": 14,
+     "a": 13,
+     "p": 27
+    },
+    {
+     "lg": "OHL",
+     "tm": "Flint Firebirds",
+     "gp": 28,
+     "g": 12,
+     "a": 9,
+     "p": 21
+    }
+   ]
+  },
+  "miroshnichenko|ivan": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "STL",
-     "gp": 17,
-     "fp": 3
+     "tm": "Washington Capitals",
+     "gp": 7,
+     "g": 2,
+     "a": 2,
+     "p": 4,
+     "fp": 5
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Washington Capitals",
+     "gp": 13,
+     "g": 2,
+     "a": 1,
+     "p": 3,
+     "fp": 3
+    },
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 41,
+     "g": 14,
+     "a": 20,
+     "p": 34
+    }
+   ]
+  },
+  "stockselius|theo": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "DjurgÃ¥rdens IF",
+     "gp": 21,
+     "g": 3,
+     "a": 3,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Djurgårdens IF U20",
+     "gp": 11,
+     "g": 4,
+     "a": 12,
+     "p": 16
+    },
+    {
+     "lg": "SHL",
+     "tm": "Djurgårdens IF",
+     "gp": 16,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ]
+  },
+  "kidney|riley": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Allen Americans",
+     "gp": 19,
+     "g": 8,
+     "a": 12,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Trois-Rivières Lions",
+     "gp": 46,
+     "g": 11,
+     "a": 22,
+     "p": 33
+    },
+    {
+     "lg": "AHL",
+     "tm": "Belleville Senators",
+     "gp": 5,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 6,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ]
+  },
+  "neuenschwander|elijah": {
+   "cur": [
+    {
+     "lg": "SL",
+     "tm": "HC Thurgau",
+     "gp": 18,
+     "w": 9,
+     "sv": 0.91
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SL",
+     "tm": "EHC Chur",
+     "gp": 14,
+     "w": 10,
+     "sv": 0.913
+    },
+    {
+     "lg": "NL",
+     "tm": "HC Fribourg-GottÃ©ron",
+     "gp": 1,
+     "w": 1,
+     "sv": 0.909
+    },
+    {
+     "lg": "U21-Elit",
+     "tm": "HC Fribourg-GottÃ©ron U21",
+     "gp": 2,
+     "w": 2,
+     "sv": null
+    }
+   ]
+  },
+  "gaucher|nathan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 18,
+     "g": 3,
+     "a": 4,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Anaheim Ducks",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 62,
+     "g": 15,
+     "a": 14,
+     "p": 29
+    }
+   ]
+  },
+  "grebenkin|nikita": {
+   "cur": [],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Philadelphia Flyers",
+     "gp": 55,
+     "g": 4,
+     "a": 10,
+     "p": 14,
+     "fp": 14
+    }
+   ]
+  },
+  "tkachtkachenko|ivan": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Sarnia Sting",
+     "gp": 19,
+     "w": 7,
+     "sv": 0.877
+    }
+   ],
+   "prv": [
+    {
+     "lg": "MHL",
+     "tm": "Tolpar Ufa",
+     "gp": 27,
+     "w": 14,
+     "sv": 0.894
+    }
+   ]
+  },
+  "blomqvist|joel": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 12,
+     "w": 3,
+     "sv": 0.881
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 26,
+     "w": 16,
+     "sv": 0.913
+    }
+   ]
   },
   "hemming|oscar": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Boston College",
-     "gp": 12,
-     "g": 3,
+     "gp": 14,
+     "g": 5,
      "a": 8,
-     "p": 11
+     "p": 13
     }
    ],
    "prv": [
@@ -1644,22 +6566,43 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "VGK",
-     "gp": 26,
+     "tm": "Vegas Golden Knights",
+     "gp": 28,
+     "g": 5,
+     "a": 4,
+     "p": 9,
      "fp": 12
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Vegas Golden Knights",
+     "gp": 54,
+     "g": 8,
+     "a": 18,
+     "p": 26,
+     "fp": 30
+    },
+    {
+     "lg": "AHL",
+     "tm": "Henderson Silver Knights",
+     "gp": 20,
+     "g": 12,
+     "a": 14,
+     "p": 26
+    }
+   ]
   },
   "vanhatalo|vilho": {
    "cur": [
     {
      "lg": "Liiga",
      "tm": "Tappara",
-     "gp": 12,
-     "g": 1,
+     "gp": 14,
+     "g": 2,
      "a": 2,
-     "p": 3
+     "p": 4
     },
     {
      "lg": "U20 SM-sarja",
@@ -1671,6 +6614,14 @@
     }
    ],
    "prv": [
+    {
+     "lg": "U20 SM-sarja",
+     "tm": "Tappara U20",
+     "gp": 38,
+     "g": 10,
+     "a": 9,
+     "p": 19
+    },
     {
      "lg": "Hlinka Gretzky Cup",
      "tm": "Finland U18",
@@ -1694,10 +6645,10 @@
     {
      "lg": "AHL",
      "tm": "Bakersfield Condors",
-     "gp": 18,
-     "g": 7,
-     "a": 5,
-     "p": 12
+     "gp": 20,
+     "g": 9,
+     "a": 6,
+     "p": 15
     }
    ],
    "prv": [
@@ -1707,7 +6658,8 @@
      "gp": 4,
      "g": 1,
      "a": 0,
-     "p": 1
+     "p": 1,
+     "fp": 2
     },
     {
      "lg": "AHL",
@@ -1741,15 +6693,46 @@
     }
    ]
   },
+  "pinchuk|vitali": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Nashville Predators",
+     "gp": 13,
+     "g": 1,
+     "a": 1,
+     "p": 2,
+     "fp": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Dinamo Minsk",
+     "gp": 65,
+     "g": 31,
+     "a": 35,
+     "p": 66
+    }
+   ]
+  },
   "hurlbert|jp": {
    "cur": [
     {
      "lg": "NCAA",
      "tm": "Univ. of Michigan",
-     "gp": 13,
-     "g": 5,
-     "a": 4,
-     "p": 9
+     "gp": 15,
+     "g": 7,
+     "a": 5,
+     "p": 12
     }
    ],
    "prv": [
@@ -1775,12 +6758,33 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "BUF",
+     "tm": "Buffalo Sabres",
      "gp": 11,
+     "g": 1,
+     "a": 2,
+     "p": 3,
      "fp": 3
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Buffalo Sabres",
+     "gp": 9,
+     "g": 1,
+     "a": 3,
+     "p": 4,
+     "fp": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Rochester Americans",
+     "gp": 63,
+     "g": 21,
+     "a": 42,
+     "p": 63
+    }
+   ]
   },
   "musty|quentin": {
    "cur": [],
@@ -1795,36 +6799,6 @@
     }
    ]
   },
-  "smits|albert": {
-   "cur": [
-    {
-     "lg": "NHL",
-     "tm": "New York Rangers",
-     "gp": 17,
-     "g": 0,
-     "a": 0,
-     "p": 0
-    }
-   ],
-   "prv": [
-    {
-     "lg": "OG",
-     "tm": "Latvia",
-     "gp": 4,
-     "g": 0,
-     "a": 2,
-     "p": 2
-    },
-    {
-     "lg": "DEL",
-     "tm": "EHC München",
-     "gp": 5,
-     "g": 0,
-     "a": 1,
-     "p": 1
-    }
-   ]
-  },
   "lardis|nick": {
    "cur": [
     {
@@ -1833,12 +6807,13 @@
      "gp": 6,
      "g": 0,
      "a": 2,
-     "p": 2
+     "p": 2,
+     "fp": 2
     },
     {
      "lg": "AHL",
      "tm": "Rockford IceHogs",
-     "gp": 9,
+     "gp": 10,
      "g": 3,
      "a": 4,
      "p": 7
@@ -1851,7 +6826,8 @@
      "gp": 41,
      "g": 10,
      "a": 5,
-     "p": 15
+     "p": 15,
+     "fp": 17
     },
     {
      "lg": "AHL",
@@ -1863,38 +6839,351 @@
     }
    ]
   },
+  "perron|jayden": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 15,
+     "g": 15,
+     "a": 14,
+     "p": 29
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 40,
+     "g": 18,
+     "a": 23,
+     "p": 41
+    }
+   ]
+  },
+  "trikozov|gleb": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Greensboro Gargoyles",
+     "gp": 17,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 46,
+     "g": 7,
+     "a": 4,
+     "p": 11
+    }
+   ]
+  },
+  "pastujov|sasha": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 21,
+     "g": 12,
+     "a": 7,
+     "p": 19
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 71,
+     "g": 21,
+     "a": 36,
+     "p": 57
+    }
+   ]
+  },
+  "misa|luke": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 12,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Penn State Univ.",
+     "gp": 37,
+     "g": 8,
+     "a": 11,
+     "p": 19
+    }
+   ]
+  },
+  "masse|maxim": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Massachusetts",
+     "gp": 15,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Chicoutimi Saguenéens",
+     "gp": 63,
+     "g": 51,
+     "a": 51,
+     "p": 102
+    }
+   ]
+  },
+  "halttunen|kasper": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Belleville Senators",
+     "gp": 23,
+     "g": 14,
+     "a": 6,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "San Jose Barracuda",
+     "gp": 69,
+     "g": 16,
+     "a": 19,
+     "p": 35
+    }
+   ]
+  },
+  "holinka|miroslav": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Toronto Marlies",
+     "gp": 14,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Edmonton Oil Kings",
+     "gp": 59,
+     "g": 37,
+     "a": 43,
+     "p": 80
+    },
+    {
+     "lg": "AHL",
+     "tm": "Toronto Marlies",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    }
+   ]
+  },
+  "neuchev|viktor": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 20,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rochester Americans",
+     "gp": 34,
+     "g": 6,
+     "a": 10,
+     "p": 16
+    },
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 30,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    }
+   ]
+  },
+  "diiorio|alessandro": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Sarnia Sting",
+     "gp": 24,
+     "g": 11,
+     "a": 14,
+     "p": 25
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    },
+    {
+     "lg": "OHL",
+     "tm": "Sarnia Sting",
+     "gp": 45,
+     "g": 12,
+     "a": 19,
+     "p": 31
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team CHL",
+     "gp": 3,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    }
+   ]
+  },
+  "fiskermolgaard|oscar": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 6,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Seattle Kraken",
+     "gp": 13,
+     "g": 0,
+     "a": 2,
+     "p": 2,
+     "fp": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 49,
+     "g": 10,
+     "a": 24,
+     "p": 34
+    },
+    {
+     "lg": "OG",
+     "tm": "Denmark",
+     "gp": 4,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ]
+  },
   "murashov|sergei": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "PIT",
-     "gp": 9,
-     "fp": 5
+     "tm": "Pittsburgh Penguins",
+     "gp": 11,
+     "w": 3,
+     "sv": 0.88685,
+     "fp": 7
     }
    ],
-   "prv": []
-  },
-  "pohlkamp|eric": {
-   "cur": [
+   "prv": [
     {
      "lg": "NHL",
-     "tm": "SJ",
-     "gp": 10,
-     "fp": 3
+     "tm": "Pittsburgh Penguins",
+     "gp": 5,
+     "w": 1,
+     "sv": 0.896552,
+     "fp": 7
+    },
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 38,
+     "w": 24,
+     "sv": 0.919
     }
-   ],
-   "prv": []
+   ]
   },
   "eklund|victor": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "NYI",
-     "gp": 23,
-     "fp": 14
+     "tm": "New York Islanders",
+     "gp": 26,
+     "g": 8,
+     "a": 4,
+     "p": 12,
+     "fp": 15
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "New York Islanders",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "SHL",
+     "tm": "Djurgårdens IF",
+     "gp": 43,
+     "g": 6,
+     "a": 18,
+     "p": 24
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Sweden U20",
+     "gp": 7,
+     "g": 2,
+     "a": 6,
+     "p": 8
+    },
+    {
+     "lg": "AHL",
+     "tm": "Bridgeport Islanders",
+     "gp": 9,
+     "g": 3,
+     "a": 7,
+     "p": 10
+    }
+   ]
   },
   "lindstrom|cayden": {
    "cur": [
@@ -1923,7 +7212,7 @@
     {
      "lg": "AHL",
      "tm": "Laval Rocket",
-     "gp": 20,
+     "gp": 22,
      "g": 6,
      "a": 4,
      "p": 10
@@ -1945,7 +7234,7 @@
     {
      "lg": "AHL",
      "tm": "Hershey Bears",
-     "gp": 5,
+     "gp": 7,
      "g": 1,
      "a": 0,
      "p": 1
@@ -1966,25 +7255,71 @@
    "cur": [
     {
      "lg": "NHL",
-     "tm": "STL",
-     "gp": 24,
+     "tm": "St. Louis Blues",
+     "gp": 26,
+     "g": 6,
+     "a": 2,
+     "p": 8,
      "fp": 8
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "St. Louis Blues",
+     "gp": 71,
+     "g": 12,
+     "a": 9,
+     "p": 21,
+     "fp": 26
+    },
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 6,
+     "g": 3,
+     "a": 2,
+     "p": 5
+    },
+    {
+     "lg": "OG",
+     "tm": "Slovakia",
+     "gp": 6,
+     "g": 3,
+     "a": 3,
+     "p": 6
+    }
+   ]
   },
   "cootes|braeden": {
    "cur": [
     {
      "lg": "AHL",
      "tm": "Abbotsford Canucks",
-     "gp": 12,
-     "g": 3,
-     "a": 5,
-     "p": 8
+     "gp": 13,
+     "g": 5,
+     "a": 7,
+     "p": 12
     }
    ],
    "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Vancouver Canucks",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "WHL",
+     "tm": "Seattle Thunderbirds",
+     "gp": 17,
+     "g": 10,
+     "a": 13,
+     "p": 23
+    },
     {
      "lg": "WHL",
      "tm": "Prince Albert Raiders",
@@ -2008,13 +7343,29 @@
     {
      "lg": "WHL",
      "tm": "Vancouver Giants",
-     "gp": 21,
-     "g": 21,
-     "a": 14,
-     "p": 35
+     "gp": 23,
+     "g": 22,
+     "a": 17,
+     "p": 39
     }
    ],
    "prv": [
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 4,
+     "a": 3,
+     "p": 7
+    },
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 36,
+     "g": 14,
+     "a": 18,
+     "p": 32
+    },
     {
      "lg": "Prospects Challenge",
      "tm": "Team CHL",
@@ -2033,71 +7384,1544 @@
     }
    ]
   },
+  "marques|miguel": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Northeastern Univ.",
+     "gp": 12,
+     "g": 5,
+     "a": 10,
+     "p": 15
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Maine",
+     "gp": 33,
+     "g": 10,
+     "a": 13,
+     "p": 23
+    }
+   ]
+  },
+  "west|mason": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 12,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USHL",
+     "tm": "Fargo Force",
+     "gp": 38,
+     "g": 10,
+     "a": 15,
+     "p": 25
+    }
+   ]
+  },
+  "ekberg|filip": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Ottawa 67's",
+     "gp": 17,
+     "g": 6,
+     "a": 15,
+     "p": 21
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Ottawa 67's",
+     "gp": 59,
+     "g": 24,
+     "a": 22,
+     "p": 46
+    }
+   ]
+  },
+  "vansaghi|shane": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 11,
+     "g": 3,
+     "a": 0,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 35,
+     "g": 4,
+     "a": 7,
+     "p": 11
+    }
+   ]
+  },
+  "lennox|tristan": {
+   "cur": [],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Worcester Railers",
+     "gp": 18,
+     "w": 5,
+     "sv": 0.883
+    }
+   ]
+  },
+  "nilson|eric": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 12,
+     "g": 3,
+     "a": 8,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 35,
+     "g": 3,
+     "a": 8,
+     "p": 11
+    }
+   ]
+  },
+  "cristall|andrew": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 21,
+     "g": 3,
+     "a": 18,
+     "p": 21
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 72,
+     "g": 20,
+     "a": 40,
+     "p": 60
+    }
+   ]
+  },
   "perreault|gabe": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "NYR",
-     "gp": 23,
+     "tm": "New York Rangers",
+     "gp": 24,
+     "g": 7,
+     "a": 4,
+     "p": 11,
      "fp": 12
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "New York Rangers",
+     "gp": 49,
+     "g": 12,
+     "a": 15,
+     "p": 27,
+     "fp": 33
+    },
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 20,
+     "g": 10,
+     "a": 7,
+     "p": 17
+    }
+   ]
   },
   "ostlund|noah": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "BUF",
-     "gp": 24,
-     "fp": 17
+     "tm": "Buffalo Sabres",
+     "gp": 25,
+     "g": 5,
+     "a": 10,
+     "p": 15,
+     "fp": 18
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Buffalo Sabres",
+     "gp": 60,
+     "g": 11,
+     "a": 16,
+     "p": 27,
+     "fp": 30
+    },
+    {
+     "lg": "AHL",
+     "tm": "Rochester Americans",
+     "gp": 7,
+     "g": 3,
+     "a": 7,
+     "p": 10
+    }
+   ]
+  },
+  "cover|jaxon": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "London Knights",
+     "gp": 22,
+     "g": 11,
+     "a": 9,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "London Knights",
+     "gp": 67,
+     "g": 20,
+     "a": 32,
+     "p": 52
+    }
+   ]
+  },
+  "hemming|emil": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 15,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "OHL",
+     "tm": "Barrie Colts",
+     "gp": 46,
+     "g": 26,
+     "a": 37,
+     "p": 63
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Finland U20",
+     "gp": 7,
+     "g": 3,
+     "a": 0,
+     "p": 3
+    }
+   ]
+  },
+  "gardner|evan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Cleveland Monsters",
+     "gp": 10,
+     "w": 6,
+     "sv": 0.889
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Saskatoon Blades",
+     "gp": 52,
+     "w": 25,
+     "sv": 0.902
+    }
+   ]
   },
   "fowler|jacob": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "MON",
-     "gp": 15,
-     "fp": 24
+     "tm": "Montréal Canadiens",
+     "gp": 17,
+     "w": 10,
+     "sv": 0.913223,
+     "fp": 29
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 2,
+     "w": 1,
+     "sv": 0.945
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Montréal Canadiens",
+     "gp": 17,
+     "w": 9,
+     "sv": 0.908482,
+     "fp": 23
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 27,
+     "w": 19,
+     "sv": 0.916
+    }
+   ]
+  },
+  "heidt|riley": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Iowa Wild",
+     "gp": 22,
+     "g": 3,
+     "a": 4,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Iowa Wild",
+     "gp": 71,
+     "g": 8,
+     "a": 17,
+     "p": 25
+    }
+   ]
+  },
+  "pinelli|luca": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Cleveland Monsters",
+     "gp": 20,
+     "g": 9,
+     "a": 9,
+     "p": 18
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Columbus Blue Jackets",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Cleveland Monsters",
+     "gp": 68,
+     "g": 14,
+     "a": 32,
+     "p": 46
+    }
+   ]
+  },
+  "sale|eduard": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 23,
+     "g": 7,
+     "a": 3,
+     "p": 10
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 58,
+     "g": 13,
+     "a": 14,
+     "p": 27
+    }
+   ]
+  },
+  "plante|victor": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota-Duluth",
+     "gp": 18,
+     "g": 3,
+     "a": 9,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U18 Team",
+     "gp": 57,
+     "g": 21,
+     "a": 27,
+     "p": 48
+    },
+    {
+     "lg": "USHL",
+     "tm": "USNTDP Juniors",
+     "gp": 20,
+     "g": 8,
+     "a": 10,
+     "p": 18
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team USNTDP",
+     "gp": 3,
+     "g": 2,
+     "a": 0,
+     "p": 2
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    }
+   ]
+  },
+  "zielinski|blake": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 14,
+     "g": 4,
+     "a": 1,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USA-S17",
+     "tm": "Atlantic District",
+     "gp": 6,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    },
+    {
+     "lg": "USHL",
+     "tm": "Des Moines Buccaneers",
+     "gp": 53,
+     "g": 25,
+     "a": 30,
+     "p": 55
+    },
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U18 Team",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team USNTDP",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "WJAC-19",
+     "tm": "USA U19",
+     "gp": 5,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ]
+  },
+  "mutryn|casey": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 15,
+     "g": 1,
+     "a": 8,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U18 Team",
+     "gp": 62,
+     "g": 18,
+     "a": 28,
+     "p": 46
+    },
+    {
+     "lg": "USHL",
+     "tm": "USNTDP Juniors",
+     "gp": 25,
+     "g": 7,
+     "a": 9,
+     "p": 16
+    },
+    {
+     "lg": "Prospects Challenge",
+     "tm": "Team USNTDP",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "NTDP",
+     "tm": "U.S. National U17 Team",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "USA U18",
+     "gp": 5,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ]
   },
   "hameenaho|lenni": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "NJ",
+     "tm": "New Jersey Devils",
      "gp": 4,
+     "g": 2,
+     "a": 3,
+     "p": 5,
      "fp": 5
+    },
+    {
+     "lg": "AHL",
+     "tm": "Utica Comets",
+     "gp": 13,
+     "g": 6,
+     "a": 6,
+     "p": 12
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "New Jersey Devils",
+     "gp": 33,
+     "g": 2,
+     "a": 6,
+     "p": 8,
+     "fp": 8
+    },
+    {
+     "lg": "AHL",
+     "tm": "Utica Comets",
+     "gp": 37,
+     "g": 10,
+     "a": 16,
+     "p": 26
+    }
+   ]
   },
   "beck|owen": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "MON",
-     "gp": 11,
+     "tm": "Montréal Canadiens",
+     "gp": 14,
+     "g": 2,
+     "a": 2,
+     "p": 4,
      "fp": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 5,
+     "g": 1,
+     "a": 1,
+     "p": 2
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Montréal Canadiens",
+     "gp": 15,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 58,
+     "g": 13,
+     "a": 20,
+     "p": 33
+    }
+   ]
+  },
+  "milic|thomas": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 12,
+     "w": 9,
+     "sv": 0.918
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Winnipeg Jets",
+     "gp": 3,
+     "w": 0,
+     "sv": 0.870968,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 41,
+     "w": 20,
+     "sv": 0.905
+    }
+   ]
+  },
+  "mbuyi|pierce": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Owen Sound Attack",
+     "gp": 27,
+     "g": 18,
+     "a": 15,
+     "p": 33
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Canada U18",
+     "gp": 4,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "OHL",
+     "tm": "Owen Sound Attack",
+     "gp": 68,
+     "g": 32,
+     "a": 43,
+     "p": 75
+    }
+   ]
+  },
+  "swanson|mac": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 15,
+     "g": 2,
+     "a": 11,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 40,
+     "g": 11,
+     "a": 17,
+     "p": 28
+    }
+   ]
+  },
+  "khazheyev|ruslan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.765
+    },
+    {
+     "lg": "ECHL",
+     "tm": "Greensboro Gargoyles",
+     "gp": 9,
+     "w": 4,
+     "sv": 0.924
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 1,
+     "w": 1,
+     "sv": 0.909
+    },
+    {
+     "lg": "ECHL",
+     "tm": "Greensboro Gargoyles",
+     "gp": 41,
+     "w": 8,
+     "sv": 0.894
+    }
+   ]
+  },
+  "pitre|coulson": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 10,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    },
+    {
+     "lg": "ECHL",
+     "tm": "Tulsa Oilers",
+     "gp": 3,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Tulsa Oilers",
+     "gp": 26,
+     "g": 5,
+     "a": 16,
+     "p": 21
+    },
+    {
+     "lg": "AHL",
+     "tm": "San Diego Gulls",
+     "gp": 25,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ]
+  },
+  "shaugabay|jayson": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota-Duluth",
+     "gp": 18,
+     "g": 3,
+     "a": 18,
+     "p": 21
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota-Duluth",
+     "gp": 40,
+     "g": 11,
+     "a": 32,
+     "p": 43
+    }
+   ]
+  },
+  "radkov|arseni": {
+   "cur": [
+    {
+     "lg": "QMJHL",
+     "tm": "Val-d'Or Foreurs",
+     "gp": 13,
+     "w": 9,
+     "sv": 0.91
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Saint John Sea Dogs",
+     "gp": 17,
+     "w": 5,
+     "sv": 0.882
+    },
+    {
+     "lg": "QMJHL",
+     "tm": "Blainville-Boisbriand Armada",
+     "gp": 23,
+     "w": 12,
+     "sv": 0.894
+    }
+   ]
+  },
+  "powell|noah": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 13,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Arizona State Univ.",
+     "gp": 34,
+     "g": 7,
+     "a": 5,
+     "p": 12
+    },
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 16,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ]
+  },
+  "caswell|clarke": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 16,
+     "g": 3,
+     "a": 19,
+     "p": 22
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 43,
+     "g": 8,
+     "a": 26,
+     "p": 34
+    }
+   ]
+  },
+  "mrsic|tomas": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Colorado College",
+     "gp": 16,
+     "g": 0,
+     "a": 5,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Colorado College",
+     "gp": 36,
+     "g": 5,
+     "a": 5,
+     "p": 10
+    }
+   ]
+  },
+  "rykov|alexander": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Traktor Chelyabinsk",
+     "gp": 18,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    },
+    {
+     "lg": "VHL",
+     "tm": "Chelmet Chelyabinsk",
+     "gp": 4,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Traktor Chelyabinsk",
+     "gp": 56,
+     "g": 8,
+     "a": 7,
+     "p": 15
+    },
+    {
+     "lg": "VHL",
+     "tm": "Chelmet Chelyabinsk",
+     "gp": 4,
+     "g": 3,
+     "a": 2,
+     "p": 5
+    }
+   ]
   },
   "kaskimaki|aleksanteri": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "STL",
-     "gp": 13,
-     "fp": 4
+     "tm": "St. Louis Blues",
+     "gp": 16,
+     "g": 2,
+     "a": 4,
+     "p": 6,
+     "fp": 8
+    },
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 6,
+     "g": 2,
+     "a": 5,
+     "p": 7
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "St. Louis Blues",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 64,
+     "g": 20,
+     "a": 24,
+     "p": 44
+    }
+   ]
+  },
+  "hayes|gavin": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 22,
+     "g": 9,
+     "a": 14,
+     "p": 23
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 57,
+     "g": 13,
+     "a": 13,
+     "p": 26
+    }
+   ]
+  },
+  "ingram|adam": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Kalamazoo Wings",
+     "gp": 9,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "St. Cloud State Univ.",
+     "gp": 25,
+     "g": 3,
+     "a": 10,
+     "p": 13
+    },
+    {
+     "lg": "ECHL",
+     "tm": "Idaho Steelheads",
+     "gp": 6,
+     "g": 0,
+     "a": 2,
+     "p": 2
+    }
+   ]
+  },
+  "suzdalev|alexander": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 14,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Hershey Bears",
+     "gp": 41,
+     "g": 10,
+     "a": 14,
+     "p": 24
+    }
+   ]
+  },
+  "lipkin|sam": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Allen Americans",
+     "gp": 19,
+     "g": 12,
+     "a": 8,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Tucson Roadrunners",
+     "gp": 44,
+     "g": 1,
+     "a": 7,
+     "p": 8
+    }
+   ]
+  },
+  "pepoy|brody": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Saginaw Spirit",
+     "gp": 27,
+     "g": 16,
+     "a": 11,
+     "p": 27
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USA-S17",
+     "tm": "Michigan District",
+     "gp": 6,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "OHL",
+     "tm": "Saginaw Spirit",
+     "gp": 67,
+     "g": 16,
+     "a": 13,
+     "p": 29
+    }
+   ]
+  },
+  "sparks|tyus": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 20,
+     "g": 9,
+     "a": 17,
+     "p": 26
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Vancouver Giants",
+     "gp": 40,
+     "g": 16,
+     "a": 21,
+     "p": 37
+    },
+    {
+     "lg": "WHL",
+     "tm": "Spokane Chiefs",
+     "gp": 29,
+     "g": 12,
+     "a": 16,
+     "p": 28
+    }
+   ]
+  },
+  "cihar|vojtech": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 8,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "WHL",
+     "tm": "Kelowna Rockets",
+     "gp": 7,
+     "g": 1,
+     "a": 6,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Czechia",
+     "tm": "HC Energie Karlovy Vary",
+     "gp": 27,
+     "g": 4,
+     "a": 4,
+     "p": 8
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Czechia U20",
+     "gp": 7,
+     "g": 4,
+     "a": 8,
+     "p": 12
+    },
+    {
+     "lg": "WHL",
+     "tm": "Kelowna Rockets",
+     "gp": 31,
+     "g": 12,
+     "a": 19,
+     "p": 31
+    }
+   ]
+  },
+  "pekarcik|juraj": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 20,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 69,
+     "g": 11,
+     "a": 24,
+     "p": 35
+    }
+   ]
+  },
+  "fernstrom|melvin": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 19,
+     "g": 3,
+     "a": 3,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Örebro HK",
+     "gp": 36,
+     "g": 3,
+     "a": 1,
+     "p": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 14,
+     "g": 2,
+     "a": 6,
+     "p": 8
+    }
+   ]
+  },
+  "cataford|mathieu": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Henderson Silver Knights",
+     "gp": 18,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Henderson Silver Knights",
+     "gp": 59,
+     "g": 3,
+     "a": 10,
+     "p": 13
+    }
+   ]
+  },
+  "ciernik|alex": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 14,
+     "g": 2,
+     "a": 2,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Liiga",
+     "tm": "Pelicans",
+     "gp": 19,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    },
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "Nybro Vikings IF",
+     "gp": 21,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ]
+  },
+  "lind|kalan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
+     "gp": 7,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Atlanta Gladiators",
+     "gp": 34,
+     "g": 5,
+     "a": 11,
+     "p": 16
+    },
+    {
+     "lg": "AHL",
+     "tm": "Milwaukee Admirals",
+     "gp": 26,
+     "g": 5,
+     "a": 3,
+     "p": 8
+    }
+   ]
+  },
+  "julien|jacob": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 24,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Norfolk Admirals",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Manitoba Moose",
+     "gp": 31,
+     "g": 3,
+     "a": 4,
+     "p": 7
+    }
+   ]
+  },
+  "mcconnellbarker|bryce": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 12,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 69,
+     "g": 14,
+     "a": 11,
+     "p": 25
+    }
+   ]
+  },
+  "seminoff|matthew": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Dallas Stars",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 22,
+     "g": 8,
+     "a": 10,
+     "p": 18
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 72,
+     "g": 24,
+     "a": 26,
+     "p": 50
+    }
+   ]
+  },
+  "morrison|logan": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 17,
+     "g": 5,
+     "a": 13,
+     "p": 18
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Coachella Valley Firebirds",
+     "gp": 68,
+     "g": 29,
+     "a": 32,
+     "p": 61
+    }
+   ]
+  },
+  "ruzicka|filip": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Brandon Wheat Kings",
+     "gp": 19,
+     "w": 11,
+     "sv": 0.909
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Brandon Wheat Kings",
+     "gp": 42,
+     "w": 26,
+     "sv": 0.906
+    }
+   ]
+  },
+  "henriquez|roberto": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 2,
+     "w": 0,
+     "sv": 0.758
+    }
+   ],
+   "prv": [
+    {
+     "lg": "USHL",
+     "tm": "Green Bay Gamblers",
+     "gp": 37,
+     "w": 21,
+     "sv": 0.921
+    }
+   ]
+  },
+  "wheatcroft|chase": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 20,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Texas Stars",
+     "gp": 8,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "gidlof|marcus": {
+   "cur": [
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "Leksands IF",
+     "gp": 11,
+     "w": 8,
+     "sv": 0.908
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Leksands IF",
+     "gp": 26,
+     "w": 10,
+     "sv": 0.892
+    }
+   ]
+  },
+  "maggio|matthew": {
+   "cur": [
+    {
+     "lg": "KHL",
+     "tm": "Salavat Yulaev Ufa",
+     "gp": 28,
+     "g": 7,
+     "a": 10,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Bridgeport Islanders",
+     "gp": 63,
+     "g": 12,
+     "a": 21,
+     "p": 33
+    }
+   ]
   },
   "obrien|jake": {
    "cur": [],
@@ -2112,15 +8936,53 @@
     }
    ]
   },
+  "hermansson|elton": {
+   "cur": [
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "MoDo Hockey",
+     "gp": 23,
+     "g": 6,
+     "a": 6,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "MoDo Hockey U20",
+     "gp": 13,
+     "g": 3,
+     "a": 6,
+     "p": 9
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Sweden U18",
+     "gp": 5,
+     "g": 6,
+     "a": 5,
+     "p": 11
+    },
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "MoDo Hockey",
+     "gp": 38,
+     "g": 11,
+     "a": 10,
+     "p": 21
+    }
+   ]
+  },
   "bear|carter": {
    "cur": [
     {
      "lg": "AHL",
      "tm": "Grand Rapids Griffins",
-     "gp": 19,
-     "g": 6,
-     "a": 14,
-     "p": 20
+     "gp": 22,
+     "g": 7,
+     "a": 16,
+     "p": 23
     }
    ],
    "prv": [
@@ -2142,26 +9004,46 @@
     }
    ]
   },
-  "simashev|dmitri": {
+  "ryabkin|ivan": {
    "cur": [
     {
-     "lg": "NHL",
-     "tm": "UTA",
-     "gp": 25,
-     "fp": 9
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 20,
+     "g": 4,
+     "a": 11,
+     "p": 15
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 31,
+     "g": 1,
+     "a": 9,
+     "p": 10
+    },
+    {
+     "lg": "QMJHL",
+     "tm": "Charlottetown Islanders",
+     "gp": 20,
+     "g": 13,
+     "a": 29,
+     "p": 42
+    }
+   ]
   },
   "yager|brayden": {
    "cur": [
     {
      "lg": "NHL",
      "tm": "Winnipeg Jets",
-     "gp": 10,
+     "gp": 14,
      "g": 1,
      "a": 1,
-     "p": 2
+     "p": 2,
+     "fp": 3
     },
     {
      "lg": "AHL",
@@ -2179,7 +9061,8 @@
      "gp": 3,
      "g": 0,
      "a": 0,
-     "p": 0
+     "p": 0,
+     "fp": 0
     },
     {
      "lg": "AHL",
@@ -2191,88 +9074,670 @@
     }
    ]
   },
-  "delmastro|ethan": {
+  "plante|max": {
    "cur": [
     {
-     "lg": "NHL",
-     "tm": "CHI",
-     "gp": 14,
-     "fp": 3
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota-Duluth",
+     "gp": 3,
+     "g": 0,
+     "a": 2,
+     "p": 2
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota-Duluth",
+     "gp": 40,
+     "g": 25,
+     "a": 27,
+     "p": 52
+    }
+   ]
   },
-  "hinds|tyson": {
+  "milota|jakub": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Ohio State Univ.",
+     "gp": 12,
+     "w": 4,
+     "sv": 0.888
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Blainville-Boisbriand Armada",
+     "gp": 3,
+     "w": 2,
+     "sv": 0.986
+    }
+   ]
+  },
+  "bjarnason|carson": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 8,
+     "w": 3,
+     "sv": 0.848
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Reading Royals",
+     "gp": 2,
+     "w": 1,
+     "sv": 0.881
+    },
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 32,
+     "w": 14,
+     "sv": 0.877
+    }
+   ]
+  },
+  "jonsson|samuel": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Fort Wayne Komets",
+     "gp": 1,
+     "w": 0,
+     "sv": 0.857
+    }
+   ],
+   "prv": [
+    {
+     "lg": "ECHL",
+     "tm": "Fort Wayne Komets",
+     "gp": 33,
+     "w": 21,
+     "sv": 0.91
+    }
+   ]
+  },
+  "moore|javon": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 13,
+     "g": 4,
+     "a": 3,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 36,
+     "g": 8,
+     "a": 13,
+     "p": 21
+    }
+   ]
+  },
+  "pridham|jack": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Denver",
+     "gp": 16,
+     "g": 5,
+     "a": 8,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Kitchener Rangers",
+     "gp": 65,
+     "g": 46,
+     "a": 44,
+     "p": 90
+    }
+   ]
+  },
+  "humphreys|christian": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 14,
+     "g": 7,
+     "a": 4,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Kitchener Rangers",
+     "gp": 63,
+     "g": 27,
+     "a": 58,
+     "p": 85
+    }
+   ]
+  },
+  "ziemer|brodie": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 14,
+     "g": 8,
+     "a": 5,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 36,
+     "g": 23,
+     "a": 13,
+     "p": 36
+    }
+   ]
+  },
+  "devine|jack": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "ANA",
-     "gp": 16,
-     "fp": 2
+     "tm": "Florida Panthers",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Charlotte Checkers",
+     "gp": 20,
+     "g": 12,
+     "a": 6,
+     "p": 18
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Florida Panthers",
+     "gp": 6,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Charlotte Checkers",
+     "gp": 63,
+     "g": 18,
+     "a": 25,
+     "p": 43
+    }
+   ]
+  },
+  "moroz|vadim": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Tucson Roadrunners",
+     "gp": 21,
+     "g": 7,
+     "a": 5,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "KHL",
+     "tm": "Dinamo Minsk",
+     "gp": 54,
+     "g": 14,
+     "a": 15,
+     "p": 29
+    }
+   ]
+  },
+  "duran|riley": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Providence Bruins",
+     "gp": 22,
+     "g": 4,
+     "a": 13,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Providence Bruins",
+     "gp": 72,
+     "g": 7,
+     "a": 12,
+     "p": 19
+    }
+   ]
+  },
+  "berard|brett": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Montréal Canadiens",
+     "gp": 3,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Laval Rocket",
+     "gp": 18,
+     "g": 7,
+     "a": 4,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "New York Rangers",
+     "gp": 13,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 41,
+     "g": 6,
+     "a": 16,
+     "p": 22
+    }
+   ]
+  },
+  "cloutier|louka": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 14,
+     "w": 7,
+     "sv": 0.908
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston College",
+     "gp": 33,
+     "w": 19,
+     "sv": 0.91
+    }
+   ]
+  },
+  "zellers|will": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 15,
+     "g": 6,
+     "a": 8,
+     "p": 14
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of North Dakota",
+     "gp": 38,
+     "g": 18,
+     "a": 16,
+     "p": 34
+    }
+   ]
+  },
+  "kiiskinen|jesse": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 24,
+     "g": 10,
+     "a": 11,
+     "p": 21
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Liiga",
+     "tm": "HPK",
+     "gp": 54,
+     "g": 17,
+     "a": 11,
+     "p": 28
+    },
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 3,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ]
+  },
+  "thompson|aidan": {
+   "cur": [],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 40,
+     "g": 6,
+     "a": 9,
+     "p": 15
+    },
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 18,
+     "g": 2,
+     "a": 5,
+     "p": 7
+    }
+   ]
+  },
+  "bump|alex": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Philadelphia Flyers",
+     "gp": 8,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 16,
+     "g": 10,
+     "a": 2,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Philadelphia Flyers",
+     "gp": 17,
+     "g": 5,
+     "a": 4,
+     "p": 9,
+     "fp": 10
+    },
+    {
+     "lg": "AHL",
+     "tm": "Lehigh Valley Phantoms",
+     "gp": 36,
+     "g": 11,
+     "a": 15,
+     "p": 26
+    }
+   ]
   },
   "halliday|stephen": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "OTT",
-     "gp": 25,
-     "fp": 16
+     "tm": "Ottawa Senators",
+     "gp": 29,
+     "g": 5,
+     "a": 7,
+     "p": 12,
+     "fp": 17
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Ottawa Senators",
+     "gp": 30,
+     "g": 4,
+     "a": 7,
+     "p": 11,
+     "fp": 11
+    },
+    {
+     "lg": "AHL",
+     "tm": "Belleville Senators",
+     "gp": 29,
+     "g": 2,
+     "a": 27,
+     "p": 29
+    }
+   ]
   },
   "hughes|tj": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "COL",
-     "gp": 23,
-     "fp": 11
+     "tm": "Colorado Avalanche",
+     "gp": 26,
+     "g": 3,
+     "a": 14,
+     "p": 17,
+     "fp": 17
     }
    ],
-   "prv": []
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 40,
+     "g": 22,
+     "a": 35,
+     "p": 57
+    },
+    {
+     "lg": "Spengler Cup",
+     "tm": "U.S. Collegiate Selects",
+     "gp": 4,
+     "g": 0,
+     "a": 4,
+     "p": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Colorado Eagles",
+     "gp": 2,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ]
+  },
+  "smith|gabe": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Tucson Roadrunners",
+     "gp": 19,
+     "g": 1,
+     "a": 10,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Moncton Wildcats",
+     "gp": 60,
+     "g": 34,
+     "a": 43,
+     "p": 77
+    }
+   ]
+  },
+  "gill|justin": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Merrimack College",
+     "gp": 15,
+     "g": 3,
+     "a": 10,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Merrimack College",
+     "gp": 36,
+     "g": 16,
+     "a": 19,
+     "p": 35
+    }
+   ]
+  },
+  "chromiak|martin": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Los Angeles Kings",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 17,
+     "g": 10,
+     "a": 3,
+     "p": 13
+    }
+   ],
+   "prv": [
+    {
+     "lg": "AHL",
+     "tm": "Ontario Reign",
+     "gp": 71,
+     "g": 28,
+     "a": 28,
+     "p": 56
+    },
+    {
+     "lg": "WC",
+     "tm": "Slovakia",
+     "gp": 7,
+     "g": 4,
+     "a": 2,
+     "p": 6
+    }
+   ]
+  },
+  "robidas|justin": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 13,
+     "g": 3,
+     "a": 1,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Carolina Hurricanes",
+     "gp": 2,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "fp": 1
+    },
+    {
+     "lg": "AHL",
+     "tm": "Chicago Wolves",
+     "gp": 58,
+     "g": 23,
+     "a": 37,
+     "p": 60
+    }
+   ]
   },
   "martone|porter": {
    "cur": [
     {
      "lg": "NHL",
-     "tm": "PHA",
-     "gp": 26,
-     "fp": 11
-    }
-   ],
-   "prv": []
-  },
-  "rudolph|daxon": {
-   "cur": [
-    {
-     "lg": "NCAA",
-     "tm": "Univ. of Denver",
-     "gp": 14,
-     "g": 8,
+     "tm": "Philadelphia Flyers",
+     "gp": 30,
+     "g": 4,
      "a": 7,
-     "p": 15
+     "p": 11,
+     "fp": 15
     }
    ],
    "prv": [
     {
-     "lg": "WHL",
-     "tm": "Prince Albert Raiders",
-     "gp": 68,
-     "g": 28,
-     "a": 50,
-     "p": 78
+     "lg": "NHL",
+     "tm": "Philadelphia Flyers",
+     "gp": 9,
+     "g": 4,
+     "a": 6,
+     "p": 10,
+     "fp": 13
     },
     {
-     "lg": "Prospects Challenge",
-     "tm": "Team CHL",
-     "gp": 3,
-     "g": 0,
-     "a": 2,
-     "p": 2
+     "lg": "NCAA",
+     "tm": "Michigan State Univ.",
+     "gp": 35,
+     "g": 25,
+     "a": 25,
+     "p": 50
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Canada U20",
+     "gp": 7,
+     "g": 6,
+     "a": 3,
+     "p": 9
+    },
+    {
+     "lg": "WC",
+     "tm": "Canada",
+     "gp": 10,
+     "g": 1,
+     "a": 4,
+     "p": 5
     }
    ]
   },
@@ -2309,20 +9774,104 @@
     }
    ]
   },
+  "vanacker|marek": {
+   "cur": [
+    {
+     "lg": "AHL",
+     "tm": "Rockford IceHogs",
+     "gp": 22,
+     "g": 3,
+     "a": 3,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Brantford Bulldogs",
+     "gp": 60,
+     "g": 47,
+     "a": 35,
+     "p": 82
+    }
+   ]
+  },
+  "stenberg|otto": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "St. Louis Blues",
+     "gp": 6,
+     "g": 0,
+     "a": 2,
+     "p": 2,
+     "fp": 2
+    },
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 15,
+     "g": 3,
+     "a": 3,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "St. Louis Blues",
+     "gp": 32,
+     "g": 3,
+     "a": 7,
+     "p": 10,
+     "fp": 10
+    },
+    {
+     "lg": "AHL",
+     "tm": "Springfield Thunderbirds",
+     "gp": 36,
+     "g": 4,
+     "a": 13,
+     "p": 17
+    }
+   ]
+  },
+  "spence|malcolm": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 15,
+     "g": 9,
+     "a": 11,
+     "p": 20
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 40,
+     "g": 10,
+     "a": 15,
+     "p": 25
+    }
+   ]
+  },
   "lagerberghoen|jonas": {
    "cur": [
     {
      "lg": "HockeyAllsvenskan",
      "tm": "Leksands IF",
-     "gp": 6,
-     "g": 2,
+     "gp": 7,
+     "g": 4,
      "a": 3,
-     "p": 5
+     "p": 7
     },
     {
      "lg": "U20 Nationell",
      "tm": "Leksands IF U20",
-     "gp": 8,
+     "gp": 9,
      "g": 3,
      "a": 5,
      "p": 8
@@ -2347,6 +9896,116 @@
     }
    ]
   },
+  "nordmark|marcus": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "London Knights",
+     "gp": 21,
+     "g": 12,
+     "a": 11,
+     "p": 23
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Djurgårdens IF U20",
+     "gp": 25,
+     "g": 14,
+     "a": 24,
+     "p": 38
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Sweden U18",
+     "gp": 5,
+     "g": 7,
+     "a": 5,
+     "p": 12
+    },
+    {
+     "lg": "U18 Region",
+     "tm": "Djurgårdens IF U18",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "SHL",
+     "tm": "Djurgårdens IF",
+     "gp": 8,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "WJAC-19",
+     "tm": "Sweden U18",
+     "gp": 5,
+     "g": 1,
+     "a": 4,
+     "p": 5
+    },
+    {
+     "lg": "Svenska Cupen U20",
+     "tm": "Djurgårdens IF U20",
+     "gp": 1,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    },
+    {
+     "lg": "U18 Nationell",
+     "tm": "Djurgårdens IF U18",
+     "gp": 1,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ]
+  },
+  "mcgroarty|rutger": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "Pittsburgh Penguins",
+     "gp": 11,
+     "g": 1,
+     "a": 3,
+     "p": 4,
+     "fp": 4
+    },
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 9,
+     "g": 6,
+     "a": 6,
+     "p": 12
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NHL",
+     "tm": "Pittsburgh Penguins",
+     "gp": 24,
+     "g": 3,
+     "a": 3,
+     "p": 6,
+     "fp": 6
+    },
+    {
+     "lg": "AHL",
+     "tm": "Wilkes-Barre/Scranton Penguins",
+     "gp": 30,
+     "g": 10,
+     "a": 24,
+     "p": 34
+    }
+   ]
+  },
   "but|danil": {
    "cur": [
     {
@@ -2357,6 +10016,461 @@
     }
    ],
    "prv": []
+  },
+  "beaudoin|cole": {
+   "cur": [
+    {
+     "lg": "NHL",
+     "tm": "New York Rangers",
+     "gp": 4,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
+     "lg": "AHL",
+     "tm": "Hartford Wolf Pack",
+     "gp": 10,
+     "g": 1,
+     "a": 6,
+     "p": 7
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Barrie Colts",
+     "gp": 54,
+     "g": 33,
+     "a": 55,
+     "p": 88
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Canada U20",
+     "gp": 7,
+     "g": 3,
+     "a": 4,
+     "p": 7
+    }
+   ]
+  },
+  "vinni|eemil": {
+   "cur": [
+    {
+     "lg": "ECHL",
+     "tm": "Fort Wayne Komets",
+     "gp": 6,
+     "w": 2,
+     "sv": 0.904
+    }
+   ],
+   "prv": [
+    {
+     "lg": "Mestis",
+     "tm": "JoKP",
+     "gp": 17,
+     "w": 8,
+     "sv": 0.884
+    },
+    {
+     "lg": "Mestis",
+     "tm": "KetterÃ¤",
+     "gp": 4,
+     "w": 2,
+     "sv": 0.951
+    }
+   ]
+  },
+  "czata|ethan": {
+   "cur": [
+    {
+     "lg": "OHL",
+     "tm": "Guelph Storm",
+     "gp": 22,
+     "g": 11,
+     "a": 10,
+     "p": 21
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Niagara IceDogs",
+     "gp": 63,
+     "g": 25,
+     "a": 28,
+     "p": 53
+    },
+    {
+     "lg": "AHL",
+     "tm": "Syracuse Crunch",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ]
+  },
+  "ivankovic|jack": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 15,
+     "w": 13,
+     "sv": 0.921
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 35,
+     "w": 25,
+     "sv": 0.921
+    }
+   ]
+  },
+  "fondrk|conrad": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 7,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Boston Univ.",
+     "gp": 25,
+     "g": 3,
+     "a": 5,
+     "p": 8
+    }
+   ]
+  },
+  "valentini|adam": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 13,
+     "g": 4,
+     "a": 5,
+     "p": 9
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Michigan",
+     "gp": 40,
+     "g": 11,
+     "a": 16,
+     "p": 27
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 2,
+     "a": 3,
+     "p": 5
+    }
+   ]
+  },
+  "boilard|raoul": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Lake Superior State Univ.",
+     "gp": 8,
+     "g": 1,
+     "a": 3,
+     "p": 4
+    }
+   ],
+   "prv": [
+    {
+     "lg": "QMJHL",
+     "tm": "Shawinigan Cataractes",
+     "gp": 33,
+     "g": 7,
+     "a": 16,
+     "p": 23
+    },
+    {
+     "lg": "QMJHL",
+     "tm": "Cape Breton Eagles",
+     "gp": 28,
+     "g": 9,
+     "a": 5,
+     "p": 14
+    }
+   ]
+  },
+  "pillar|josh": {
+   "cur": [],
+   "prv": [
+    {
+     "lg": "USports",
+     "tm": "Univ. of Saskatchewan",
+     "gp": 22,
+     "g": 6,
+     "a": 5,
+     "p": 11
+    }
+   ]
+  },
+  "lafreniere|tommy": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Western Michigan Univ.",
+     "gp": 13,
+     "g": 3,
+     "a": 8,
+     "p": 11
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Kamloops Blazers",
+     "gp": 67,
+     "g": 41,
+     "a": 36,
+     "p": 77
+    },
+    {
+     "lg": "AHL",
+     "tm": "Bakersfield Condors",
+     "gp": 5,
+     "g": 1,
+     "a": 1,
+     "p": 2
+    }
+   ]
+  },
+  "bartholdsson|nils": {
+   "cur": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "RÃ¶gle BK U20",
+     "gp": 6,
+     "g": 7,
+     "a": 6,
+     "p": 13
+    },
+    {
+     "lg": "Champions HL",
+     "tm": "RÃ¶gle BK",
+     "gp": 7,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    },
+    {
+     "lg": "SHL",
+     "tm": "RÃ¶gle BK",
+     "gp": 16,
+     "g": 0,
+     "a": 1,
+     "p": 1
+    },
+    {
+     "lg": "HockeyAllsvenskan",
+     "tm": "Almtuna IS",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    }
+   ],
+   "prv": [
+    {
+     "lg": "U20 Nationell",
+     "tm": "Rögle BK U20",
+     "gp": 32,
+     "g": 23,
+     "a": 19,
+     "p": 42
+    },
+    {
+     "lg": "Hlinka Gretzky Cup",
+     "tm": "Sweden U18",
+     "gp": 5,
+     "g": 2,
+     "a": 4,
+     "p": 6
+    },
+    {
+     "lg": "SHL",
+     "tm": "Rögle BK",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "p": 0
+    },
+    {
+     "lg": "WJAC-19",
+     "tm": "Sweden U18",
+     "gp": 5,
+     "g": 3,
+     "a": 2,
+     "p": 5
+    },
+    {
+     "lg": "Svenska Cupen U20",
+     "tm": "Rögle BK U20",
+     "gp": 2,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    },
+    {
+     "lg": "U18 Nationell",
+     "tm": "Rögle BK U18",
+     "gp": 8,
+     "g": 8,
+     "a": 5,
+     "p": 13
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Sweden U18",
+     "gp": 7,
+     "g": 4,
+     "a": 0,
+     "p": 4
+    }
+   ]
+  },
+  "vanek|blake": {
+   "cur": [
+    {
+     "lg": "WHL",
+     "tm": "Calgary Hitmen",
+     "gp": 23,
+     "g": 5,
+     "a": 9,
+     "p": 14
+    }
+   ],
+   "prv": [
+    {
+     "lg": "WHL",
+     "tm": "Wenatchee Wild",
+     "gp": 37,
+     "g": 8,
+     "a": 10,
+     "p": 18
+    },
+    {
+     "lg": "WHL",
+     "tm": "Calgary Hitmen",
+     "gp": 32,
+     "g": 11,
+     "a": 7,
+     "p": 18
+    }
+   ]
+  },
+  "ludtke|tanner": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 14,
+     "g": 1,
+     "a": 7,
+     "p": 8
+    }
+   ],
+   "prv": [
+    {
+     "lg": "NCAA",
+     "tm": "Univ. of Minnesota",
+     "gp": 31,
+     "g": 6,
+     "a": 8,
+     "p": 14
+    }
+   ]
+  },
+  "genborg|eddie": {
+   "cur": [
+    {
+     "lg": "SHL",
+     "tm": "TimrÃ¥ IK",
+     "gp": 20,
+     "g": 8,
+     "a": 9,
+     "p": 17
+    }
+   ],
+   "prv": [
+    {
+     "lg": "SHL",
+     "tm": "Timrå IK",
+     "gp": 43,
+     "g": 9,
+     "a": 16,
+     "p": 25
+    },
+    {
+     "lg": "WJC-20",
+     "tm": "Sweden U20",
+     "gp": 7,
+     "g": 3,
+     "a": 5,
+     "p": 8
+    },
+    {
+     "lg": "AHL",
+     "tm": "Grand Rapids Griffins",
+     "gp": 11,
+     "g": 1,
+     "a": 2,
+     "p": 3
+    }
+   ]
+  },
+  "vandenberg|thomas": {
+   "cur": [
+    {
+     "lg": "NCAA",
+     "tm": "Providence College",
+     "gp": 12,
+     "g": 2,
+     "a": 1,
+     "p": 3
+    }
+   ],
+   "prv": [
+    {
+     "lg": "OHL",
+     "tm": "Ottawa 67's",
+     "gp": 59,
+     "g": 25,
+     "a": 25,
+     "p": 50
+    },
+    {
+     "lg": "WJC-18",
+     "tm": "Canada U18",
+     "gp": 5,
+     "g": 1,
+     "a": 0,
+     "p": 1
+    }
+   ]
   }
  }
 }
