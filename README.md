@@ -31,4 +31,4 @@ Claude requests use `claude-opus-5-5` with structured JSON output and server-sid
 
 Settings > Pages > Build and deployment: **Deploy from a branch**, branch `main`, folder `/ (root)`. The site will then be at https://dpaq7.github.io/hockey_prospects/.
 
-The stats job needs write access: Settings > Actions > General > Workflow permissions > **Read and write permissions**.
+If the stats job ever fails at the "Commit" step with a permission error, set Settings > Actions > General > Workflow permissions to **Read and write permissions**.
