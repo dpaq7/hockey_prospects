@@ -1,0 +1,7705 @@
+{
+ "week": "Week 8 (Nov 16 Superpack)",
+ "season": "20262027",
+ "teams": [
+  {
+   "code": "CON",
+   "name": "Condors",
+   "rank": 1,
+   "gm": "Chris Mortimer"
+  },
+  {
+   "code": "PIS",
+   "name": "Pistols",
+   "rank": 2,
+   "gm": "Phil Bennett"
+  },
+  {
+   "code": "HIT",
+   "name": "Hitmen",
+   "rank": 3,
+   "gm": "Brett Rayne"
+  },
+  {
+   "code": "TA",
+   "name": "Tartan Army",
+   "rank": 4,
+   "gm": "Gavin Whillans",
+   "mine": true
+  },
+  {
+   "code": "MC",
+   "name": "Midlife Crisis",
+   "rank": 5,
+   "gm": "Mike Stuart"
+  },
+  {
+   "code": "SLA",
+   "name": "Slackers",
+   "rank": 6,
+   "gm": "Jay Moore"
+  },
+  {
+   "code": "LAD",
+   "name": "Lard Lads",
+   "rank": 7,
+   "gm": "Darren Spreadbury"
+  },
+  {
+   "code": "BOM",
+   "name": "Bombers",
+   "rank": 8,
+   "gm": "Geoff Bongard"
+  },
+  {
+   "code": "BER",
+   "name": "Berserkers",
+   "rank": 9,
+   "gm": "Rob Manger"
+  },
+  {
+   "code": "BAS",
+   "name": "Bassholes",
+   "rank": 10,
+   "gm": "Scott Anderson"
+  },
+  {
+   "code": "CHI",
+   "name": "The Chill",
+   "rank": 11,
+   "gm": "Jon LePage"
+  },
+  {
+   "code": "WAS",
+   "name": "Washups",
+   "rank": 12,
+   "gm": "Kevin Washer"
+  },
+  {
+   "code": "FLA",
+   "name": "Flames",
+   "rank": 13,
+   "gm": "Arvind Saxena"
+  },
+  {
+   "code": "NOR",
+   "name": "Northmen",
+   "rank": 14,
+   "gm": "Jayde Gibbs"
+  },
+  {
+   "code": "SS",
+   "name": "Super Snipers",
+   "rank": 15,
+   "gm": "Liam McCavanaugh"
+  },
+  {
+   "code": "GK",
+   "name": "Gens Keepers",
+   "rank": 16,
+   "gm": "Paul Gabourie"
+  },
+  {
+   "code": "NYL",
+   "name": "Nylanderthals",
+   "rank": 17,
+   "gm": "Jeff Shadwick"
+  },
+  {
+   "code": "WER",
+   "name": "Werewolves",
+   "rank": 18,
+   "gm": "Jamison Hanzal"
+  },
+  {
+   "code": "EAG",
+   "name": "Eagles",
+   "rank": 19,
+   "gm": "James Reinsma"
+  },
+  {
+   "code": "CRE",
+   "name": "Cretins",
+   "rank": 20,
+   "gm": "Chris Willemse"
+  }
+ ],
+ "players": [
+  {
+   "k": "hagens|james",
+   "n": "Hagens, James",
+   "t": "BAS",
+   "nhl": "BOS",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    7
+   ]
+  },
+  {
+   "k": "yakemchuk|carter",
+   "n": "Yakemchuk, Carter",
+   "t": "BAS",
+   "nhl": "OTT",
+   "age": 20,
+   "pos": "D",
+   "sal": 1.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    7
+   ]
+  },
+  {
+   "k": "cossa|sebastian",
+   "n": "Cossa, Sebastian",
+   "t": "BAS",
+   "nhl": "UTA",
+   "age": 23,
+   "pos": "G",
+   "sal": 1.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "cullen|wyatt",
+   "n": "Cullen, Wyatt",
+   "t": "BAS",
+   "nhl": "NSH",
+   "age": 18,
+   "pos": "R",
+   "sal": 1.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    10
+   ]
+  },
+  {
+   "k": "klepov|nikita",
+   "n": "Klepov, Nikita",
+   "t": "BAS",
+   "nhl": "ANA",
+   "age": 18,
+   "pos": "L",
+   "sal": 1.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    15
+   ]
+  },
+  {
+   "k": "reinbacher|david",
+   "n": "Reinbacher, David",
+   "t": "BAS",
+   "nhl": "MON",
+   "age": 21,
+   "pos": "D",
+   "sal": 1.25,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    5
+   ]
+  },
+  {
+   "k": "ravensbergen|joshua",
+   "n": "Ravensbergen, Joshua",
+   "t": "BAS",
+   "nhl": "SJ",
+   "age": 19,
+   "pos": "G",
+   "sal": 1.25,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    30
+   ]
+  },
+  {
+   "k": "lin|ryan",
+   "n": "Lin, Ryan",
+   "t": "BAS",
+   "nhl": "SJ",
+   "age": 18,
+   "pos": "D",
+   "sal": 1.25,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    21
+   ]
+  },
+  {
+   "k": "nabokov|ilya",
+   "n": "Nabokov, Ilya",
+   "t": "BAS",
+   "nhl": "COL",
+   "age": 20,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    38
+   ]
+  },
+  {
+   "k": "silayev|anton",
+   "n": "Silayev, Anton",
+   "t": "BAS",
+   "nhl": "NJ",
+   "age": 20,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    10
+   ]
+  },
+  {
+   "k": "ritchie|ryder",
+   "n": "Ritchie, Ryder",
+   "t": "BAS",
+   "nhl": "MIN",
+   "age": 20,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    45
+   ]
+  },
+  {
+   "k": "kiviharju|aron",
+   "n": "Kiviharju, Aron",
+   "t": "BAS",
+   "nhl": "MIN",
+   "age": 20,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    122
+   ]
+  },
+  {
+   "k": "augustine|trey",
+   "n": "Augustine, Trey",
+   "t": "BAS",
+   "nhl": "DET",
+   "age": 21,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    41
+   ]
+  },
+  {
+   "k": "smith|jackson",
+   "n": "Smith, Jackson",
+   "t": "BAS",
+   "nhl": "CLB",
+   "age": 19,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    14
+   ]
+  },
+  {
+   "k": "bleyl|tommy",
+   "n": "Bleyl, Tommy",
+   "t": "BAS",
+   "nhl": "NSH",
+   "age": 18,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    31
+   ]
+  },
+  {
+   "k": "villeneuve|xavier",
+   "n": "Villeneuve, Xavier",
+   "t": "BAS",
+   "nhl": "CHI",
+   "age": 18,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    34
+   ]
+  },
+  {
+   "k": "elick|charlie",
+   "n": "Elick, Charlie",
+   "t": "BAS",
+   "nhl": "CLB",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    36
+   ]
+  },
+  {
+   "k": "myatovic|nico",
+   "n": "Myatovic, Nico",
+   "t": "BAS",
+   "nhl": "ANA",
+   "age": 21,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    33
+   ]
+  },
+  {
+   "k": "gibson|andrew",
+   "n": "Gibson, Andrew",
+   "t": "BAS",
+   "nhl": "NSH",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    42
+   ]
+  },
+  {
+   "k": "casey|seamus",
+   "n": "Casey, Seamus",
+   "t": "BAS",
+   "nhl": "NJ",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    46
+   ]
+  },
+  {
+   "k": "kokko|niklas",
+   "n": "Kokko, Niklas",
+   "t": "BAS",
+   "nhl": "SEA",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    58
+   ]
+  },
+  {
+   "k": "nilsson|felix",
+   "n": "Nilsson, Felix",
+   "t": "BAS",
+   "nhl": "NSH",
+   "age": 21,
+   "pos": "LCR",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    43
+   ]
+  },
+  {
+   "k": "strbak|maxim",
+   "n": "Strbak, Maxim",
+   "t": "BAS",
+   "nhl": "BUF",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    45
+   ]
+  },
+  {
+   "k": "brunicke|harrison",
+   "n": "Brunicke, Harrison",
+   "t": "BAS",
+   "nhl": "PIT",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    44
+   ]
+  },
+  {
+   "k": "petterson|lucas",
+   "n": "Petterson, Lucas",
+   "t": "BAS",
+   "nhl": "ANA",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "fransen|noel",
+   "n": "Fransen, Noel",
+   "t": "BAS",
+   "nhl": "CAR",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    69
+   ]
+  },
+  {
+   "k": "danford|ben",
+   "n": "Danford, Ben",
+   "t": "BAS",
+   "nhl": "TOR",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    31
+   ]
+  },
+  {
+   "k": "montgomery|blake",
+   "n": "Montgomery, Blake",
+   "t": "BAS",
+   "nhl": "OTT",
+   "age": 21,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    117
+   ]
+  },
+  {
+   "k": "knowling|brady",
+   "n": "Knowling, Brady",
+   "t": "BAS",
+   "nhl": "SJ",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    127
+   ]
+  },
+  {
+   "k": "gauthier|ethan",
+   "n": "Gauthier, Ethan",
+   "t": "BAS",
+   "nhl": "TB",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    37
+   ]
+  },
+  {
+   "k": "obvintsev|timofei",
+   "n": "Obvintsev, Timofei",
+   "t": "BAS",
+   "nhl": "TOR",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    157
+   ]
+  },
+  {
+   "k": "klingsell|viktor",
+   "n": "Klingsell, Viktor",
+   "t": "BAS",
+   "nhl": "WPG",
+   "age": 19,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    156
+   ]
+  },
+  {
+   "k": "plumins|patriks",
+   "n": "Plumins, Patriks",
+   "t": "BAS",
+   "nhl": "TOR",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    114
+   ]
+  },
+  {
+   "k": "bennett|trenten",
+   "n": "Bennett, Trenten",
+   "t": "BAS",
+   "nhl": "NJ",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    99
+   ]
+  },
+  {
+   "k": "cournoyer|alexis",
+   "n": "Cournoyer, Alexis",
+   "t": "BAS",
+   "nhl": "MON",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    145
+   ]
+  },
+  {
+   "k": "goos|mans",
+   "n": "Goos, Mans",
+   "t": "BAS",
+   "nhl": "DAL",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    158
+   ]
+  },
+  {
+   "k": "fetterolf|ryder",
+   "n": "Fetterolf, Ryder",
+   "t": "BAS",
+   "nhl": "CAR",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    125
+   ]
+  },
+  {
+   "k": "terrance|carey",
+   "n": "Terrance, Carey",
+   "t": "BAS",
+   "nhl": "NYR",
+   "age": 21,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    59
+   ]
+  },
+  {
+   "k": "gastrin|milton",
+   "n": "Gastrin, Milton",
+   "t": "BER",
+   "nhl": "STL",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    37
+   ]
+  },
+  {
+   "k": "rogowski|brooks",
+   "n": "Rogowski, Brooks",
+   "t": "BER",
+   "nhl": "VAN",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    33
+   ]
+  },
+  {
+   "k": "vanecek|jakub",
+   "n": "Vanecek, Jakub",
+   "t": "BER",
+   "nhl": "DAL",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    59
+   ]
+  },
+  {
+   "k": "sorensson|wiggo",
+   "n": "Sorensson, Wiggo",
+   "t": "BER",
+   "nhl": "CAR",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    61
+   ]
+  },
+  {
+   "k": "frolov|semyon",
+   "n": "Frolov, Semyon",
+   "t": "BER",
+   "nhl": "CAR",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    41
+   ]
+  },
+  {
+   "k": "poltapov|prokhor",
+   "n": "Poltapov, Prokhor",
+   "t": "BER",
+   "nhl": "BUF",
+   "age": 23,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "runtso|timofei",
+   "n": "Runtso, Timofei",
+   "t": "BER",
+   "nhl": "MON",
+   "age": 18,
+   "pos": "",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    57
+   ]
+  },
+  {
+   "k": "ivanov|yuri",
+   "n": "Ivanov, Yuri",
+   "t": "BER",
+   "nhl": "BOS",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    56
+   ]
+  },
+  {
+   "k": "miettinen|julius",
+   "n": "Miettinen, Julius",
+   "t": "BER",
+   "nhl": "SEA",
+   "age": 20,
+   "pos": "LC",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    40
+   ]
+  },
+  {
+   "k": "divincentiis|domenic",
+   "n": "DiVincentiis, Domenic",
+   "t": "BER",
+   "nhl": "WPG",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    7,
+    207
+   ]
+  },
+  {
+   "k": "kulebiakin|oleg",
+   "n": "Kulebiakin, Oleg",
+   "t": "BER",
+   "nhl": "TB",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    52
+   ]
+  },
+  {
+   "k": "prokhorov|daniil",
+   "n": "Prokhorov, Daniil",
+   "t": "BER",
+   "nhl": "NYI",
+   "age": 19,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    42
+   ]
+  },
+  {
+   "k": "lewandowski|david",
+   "n": "Lewandowski, David",
+   "t": "BER",
+   "nhl": "EDM",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    117
+   ]
+  },
+  {
+   "k": "kongsbakklyvo|mads",
+   "n": "Kongsbak Klyvo, Mads",
+   "t": "BER",
+   "nhl": "FLA",
+   "age": 19,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "gojsic|hiroki",
+   "n": "Gojsic, Hiroki",
+   "t": "BER",
+   "nhl": "NSH",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    94
+   ]
+  },
+  {
+   "k": "he|kevin",
+   "n": "He, Kevin",
+   "t": "BER",
+   "nhl": "WPG",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    109
+   ]
+  },
+  {
+   "k": "clara|damian",
+   "n": "Clara, Damian",
+   "t": "BER",
+   "nhl": "ANA",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    60
+   ]
+  },
+  {
+   "k": "persson|ludwig",
+   "n": "Persson, Ludwig",
+   "t": "BER",
+   "nhl": "WSH",
+   "age": 22,
+   "pos": "LC",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    85
+   ]
+  },
+  {
+   "k": "meloche|samuel",
+   "n": "Meloche, Samuel",
+   "t": "BER",
+   "nhl": "BUF",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    116
+   ]
+  },
+  {
+   "k": "nemec|adam",
+   "n": "Nemec, Adam",
+   "t": "BER",
+   "nhl": "OTT",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    72
+   ]
+  },
+  {
+   "k": "griffin|owen",
+   "n": "Griffin, Owen",
+   "t": "BER",
+   "nhl": "CLB",
+   "age": 19,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    160
+   ]
+  },
+  {
+   "k": "avramov|fyodor",
+   "n": "Avramov, Fyodor",
+   "t": "BER",
+   "nhl": "",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    6,
+    188
+   ]
+  },
+  {
+   "k": "sidorov|yegor",
+   "n": "Sidorov, Yegor",
+   "t": "BER",
+   "nhl": "ANA",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    85
+   ]
+  },
+  {
+   "k": "cardwell|ethan",
+   "n": "Cardwell, Ethan",
+   "t": "BER",
+   "nhl": "SJ",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "lane|aiden",
+   "n": "Lane, Aiden",
+   "t": "BER",
+   "nhl": "CGY",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    6,
+    176
+   ]
+  },
+  {
+   "k": "marrelli|luca",
+   "n": "Marrelli, Luca",
+   "t": "BER",
+   "nhl": "CLB",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    86
+   ]
+  },
+  {
+   "k": "mckenna|gavin",
+   "n": "McKenna, Gavin",
+   "t": "BOM",
+   "nhl": "TOR",
+   "age": 18,
+   "pos": "L",
+   "sal": 1.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    1
+   ]
+  },
+  {
+   "k": "martin|brady",
+   "n": "Martin, Brady",
+   "t": "BOM",
+   "nhl": "NSH",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    5
+   ]
+  },
+  {
+   "k": "eiserman|cole",
+   "n": "Eiserman, Cole",
+   "t": "BOM",
+   "nhl": "NYI",
+   "age": 20,
+   "pos": "L",
+   "sal": 1.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    20
+   ]
+  },
+  {
+   "k": "geekie|conor",
+   "n": "Geekie, Conor",
+   "t": "BOM",
+   "nhl": "TB",
+   "age": 22,
+   "pos": "C",
+   "sal": 1.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    11
+   ]
+  },
+  {
+   "k": "mcqueen|roger",
+   "n": "McQueen, Roger",
+   "t": "BOM",
+   "nhl": "ANA",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    10
+   ]
+  },
+  {
+   "k": "basha|andrew",
+   "n": "Basha, Andrew",
+   "t": "BOM",
+   "nhl": "CGY",
+   "age": 20,
+   "pos": "L",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    41
+   ]
+  },
+  {
+   "k": "cerrato|charlie",
+   "n": "Cerrato, Charlie",
+   "t": "BOM",
+   "nhl": "CAR",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    49
+   ]
+  },
+  {
+   "k": "lee|ryker",
+   "n": "Lee, Ryker",
+   "t": "BOM",
+   "nhl": "NSH",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    26
+   ]
+  },
+  {
+   "k": "danielson|nate",
+   "n": "Danielson, Nate",
+   "t": "BOM",
+   "nhl": "DET",
+   "age": 21,
+   "pos": "CR",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2023,
+    1,
+    9
+   ]
+  },
+  {
+   "k": "jiricek|david",
+   "n": "Jiricek, David",
+   "t": "BOM",
+   "nhl": "PHA",
+   "age": 22,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    6
+   ]
+  },
+  {
+   "k": "hextall|jack",
+   "n": "Hextall, Jack",
+   "t": "BOM",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    30
+   ]
+  },
+  {
+   "k": "aaramolsen|niklas",
+   "n": "Aaram-Olsen, Niklas",
+   "t": "BOM",
+   "nhl": "VAN",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    41
+   ]
+  },
+  {
+   "k": "leenders|ryerson",
+   "n": "Leenders, Ryerson",
+   "t": "BOM",
+   "nhl": "BUF",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    7,
+    219
+   ]
+  },
+  {
+   "k": "poirier|justin",
+   "n": "Poirier, Justin",
+   "t": "BOM",
+   "nhl": "CAR",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    156
+   ]
+  },
+  {
+   "k": "mustard|john",
+   "n": "Mustard, John",
+   "t": "BOM",
+   "nhl": "CHI",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    67
+   ]
+  },
+  {
+   "k": "bystedt|filip",
+   "n": "Bystedt, Filip",
+   "t": "BOM",
+   "nhl": "SJ",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    27
+   ]
+  },
+  {
+   "k": "vyazovoi|semyon",
+   "n": "Vyazovoi, Semyon",
+   "t": "BOM",
+   "nhl": "SEA",
+   "age": 23,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "harrington|chase",
+   "n": "Harrington, Chase",
+   "t": "BOM",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    36
+   ]
+  },
+  {
+   "k": "ignatavicius|simas",
+   "n": "Ignatavicius, Simas",
+   "t": "BOM",
+   "nhl": "FLA",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    40
+   ]
+  },
+  {
+   "k": "nobert|mateo",
+   "n": "Nobert, Mateo",
+   "t": "BOM",
+   "nhl": "VGK",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    85
+   ]
+  },
+  {
+   "k": "moyesvich|pavel",
+   "n": "Moyesvich, Pavel",
+   "t": "BOM",
+   "nhl": "VGK",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ludwinski|paul",
+   "n": "Ludwinski, Paul",
+   "t": "BOM",
+   "nhl": "CHI",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    39
+   ]
+  },
+  {
+   "k": "ostapchuk|zach",
+   "n": "Ostapchuk, Zach",
+   "t": "BOM",
+   "nhl": "SJ",
+   "age": 23,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "stromgren|william",
+   "n": "Stromgren, William",
+   "t": "BOM",
+   "nhl": "CGY",
+   "age": 23,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "martin|owen",
+   "n": "Martin, Owen",
+   "t": "BOM",
+   "nhl": "WPG",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    92
+   ]
+  },
+  {
+   "k": "nelson|danny",
+   "n": "Nelson, Danny",
+   "t": "BOM",
+   "nhl": "NYI",
+   "age": 21,
+   "pos": "LCR",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    49
+   ]
+  },
+  {
+   "k": "wahlberg|anton",
+   "n": "Wahlberg, Anton",
+   "t": "BOM",
+   "nhl": "ANA",
+   "age": 21,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    39
+   ]
+  },
+  {
+   "k": "hughes|jack",
+   "n": "Hughes, Jack",
+   "t": "BOM",
+   "nhl": "",
+   "age": 22,
+   "pos": "LC",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    51
+   ]
+  },
+  {
+   "k": "orlov|daniil",
+   "n": "Orlov, Daniil",
+   "t": "BOM",
+   "nhl": "NJ",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2022,
+    4,
+    110
+   ]
+  },
+  {
+   "k": "alalauri|samu",
+   "n": "Alalauri, Samu",
+   "t": "BOM",
+   "nhl": "CHI",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    66
+   ]
+  },
+  {
+   "k": "chandler|cole",
+   "n": "Chandler, Cole",
+   "t": "BOM",
+   "nhl": "BOS",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    133
+   ]
+  },
+  {
+   "k": "marcel|marcel",
+   "n": "Marcel, Marcel",
+   "t": "BOM",
+   "nhl": "",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    5,
+    131
+   ]
+  },
+  {
+   "k": "sardaryan|stiven",
+   "n": "Sardaryan, Stiven",
+   "t": "BOM",
+   "nhl": "BUF",
+   "age": 23,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "boucher|tyler",
+   "n": "Boucher, Tyler",
+   "t": "BOM",
+   "nhl": "OTT",
+   "age": 23,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "leinonen|topias",
+   "n": "Leinonen, Topias",
+   "t": "CHI",
+   "nhl": "BUF",
+   "age": 22,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    41
+   ]
+  },
+  {
+   "k": "bednarik|kamil",
+   "n": "Bednarik, Kamil",
+   "t": "CHI",
+   "nhl": "NYI",
+   "age": 20,
+   "pos": "LC",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    61
+   ]
+  },
+  {
+   "k": "shaikhlisamov|alan",
+   "n": "Shaikhlisamov, Alan",
+   "t": "CHI",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "daigle|gabriel",
+   "n": "D'Aigle, Gabriel",
+   "t": "CHI",
+   "nhl": "PIT",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    84
+   ]
+  },
+  {
+   "k": "villeneauve|nathan",
+   "n": "Villeneauve, Nathan",
+   "t": "CHI",
+   "nhl": "SEA",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "zarubin|kirill",
+   "n": "Zarubin, Kirill",
+   "t": "CHI",
+   "nhl": "CGY",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    84
+   ]
+  },
+  {
+   "k": "morin|etienne",
+   "n": "Morin, Etienne",
+   "t": "CHI",
+   "nhl": "CGY",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    48
+   ]
+  },
+  {
+   "k": "duke|dylan",
+   "n": "Duke, Dylan",
+   "t": "CHI",
+   "nhl": "TB",
+   "age": 23,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "huckins|cole",
+   "n": "Huckins, Cole",
+   "t": "CHI",
+   "nhl": "",
+   "age": 23,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "hensler|logan",
+   "n": "Hensler, Logan",
+   "t": "CHI",
+   "nhl": "OTT",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    23
+   ]
+  },
+  {
+   "k": "curran|max",
+   "n": "Curran, Max",
+   "t": "CHI",
+   "nhl": "CGY",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    161
+   ]
+  },
+  {
+   "k": "ruohonen|heikki",
+   "n": "Ruohonen, Heikki",
+   "t": "CHI",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    107
+   ]
+  },
+  {
+   "k": "zavragin|egor",
+   "n": "Zavragin, Egor",
+   "t": "CHI",
+   "nhl": "PHA",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    87
+   ]
+  },
+  {
+   "k": "nybeck|zion",
+   "n": "Nybeck, Zion",
+   "t": "CHI",
+   "nhl": "",
+   "age": 24,
+   "pos": "LR",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "kotkov|matvei",
+   "n": "Kotkov, Matvei",
+   "t": "CHI",
+   "nhl": "BOS",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2028+",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    104
+   ]
+  },
+  {
+   "k": "guite|emile",
+   "n": "Guite, Emile",
+   "t": "CHI",
+   "nhl": "ANA",
+   "age": 19,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    159
+   ]
+  },
+  {
+   "k": "fyodorov|mikhail",
+   "n": "Fyodorov, Mikhail",
+   "t": "CHI",
+   "nhl": "STL",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    147
+   ]
+  },
+  {
+   "k": "loponen|marcus",
+   "n": "Loponen, Marcus",
+   "t": "CHI",
+   "nhl": "WPG",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    155
+   ]
+  },
+  {
+   "k": "krutov|andrey",
+   "n": "Krutov, Andrey",
+   "t": "CHI",
+   "nhl": "CAR",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    7,
+    220
+   ]
+  },
+  {
+   "k": "rehkopf|carson",
+   "n": "Rehkopf, Carson",
+   "t": "CHI",
+   "nhl": "SEA",
+   "age": 21,
+   "pos": "LC",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    50
+   ]
+  },
+  {
+   "k": "woo|jonas",
+   "n": "Woo, Jonas",
+   "t": "CHI",
+   "nhl": "CLB",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    6,
+    185
+   ]
+  },
+  {
+   "k": "khanin|makar",
+   "n": "Khanin, Makar",
+   "t": "CHI",
+   "nhl": "MON",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    7,
+    210
+   ]
+  },
+  {
+   "k": "luttsev|roman",
+   "n": "Luttsev, Roman",
+   "t": "CHI",
+   "nhl": "TB",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    7,
+    206
+   ]
+  },
+  {
+   "k": "ungersorum|felix",
+   "n": "Unger Sorum, Felix",
+   "t": "CHI",
+   "nhl": "CAR",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    62
+   ]
+  },
+  {
+   "k": "tourigny|miguel",
+   "n": "Tourigny, Miguel",
+   "t": "CHI",
+   "nhl": "",
+   "age": 24,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    7,
+    216
+   ]
+  },
+  {
+   "k": "parekh|zayne",
+   "n": "Parekh, Zayne",
+   "t": "CON",
+   "nhl": "CGY",
+   "age": 20,
+   "pos": "D",
+   "sal": 1.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    9
+   ]
+  },
+  {
+   "k": "yurov|danila",
+   "n": "Yurov, Danila",
+   "t": "CON",
+   "nhl": "MIN",
+   "age": 22,
+   "pos": "LCR",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    24
+   ]
+  },
+  {
+   "k": "moore|william",
+   "n": "Moore, William",
+   "t": "CON",
+   "nhl": "BOS",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    51
+   ]
+  },
+  {
+   "k": "simpson|cooper",
+   "n": "Simpson, Cooper",
+   "t": "CON",
+   "nhl": "BOS",
+   "age": 19,
+   "pos": "LR",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    79
+   ]
+  },
+  {
+   "k": "ivanov|sergei",
+   "n": "Ivanov, Sergei",
+   "t": "CON",
+   "nhl": "CLB",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2022,
+    5,
+    138
+   ]
+  },
+  {
+   "k": "buchelnikov|dmitri",
+   "n": "Buchelnikov, Dmitri",
+   "t": "CON",
+   "nhl": "STL",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    52
+   ]
+  },
+  {
+   "k": "locmelis|dans",
+   "n": "Locmelis, Dans",
+   "t": "CON",
+   "nhl": "BOS",
+   "age": 22,
+   "pos": "LC",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    4,
+    119
+   ]
+  },
+  {
+   "k": "korotky|matvei",
+   "n": "Korotky, Matvei",
+   "t": "CON",
+   "nhl": "STL",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2024,
+    7,
+    211
+   ]
+  },
+  {
+   "k": "gamzin|dmitri",
+   "n": "Gamzin, Dmitri",
+   "t": "CON",
+   "nhl": "NYI",
+   "age": 23,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    115
+   ]
+  },
+  {
+   "k": "slukynsky|hampton",
+   "n": "Slukynsky, Hampton",
+   "t": "CON",
+   "nhl": "LA",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2023,
+    4,
+    118
+   ]
+  },
+  {
+   "k": "volokhin|yevgeni",
+   "n": "Volokhin, Yevgeni",
+   "t": "CON",
+   "nhl": "MON",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    5,
+    144
+   ]
+  },
+  {
+   "k": "ilyin|mikhail",
+   "n": "Ilyin, Mikhail",
+   "t": "CON",
+   "nhl": "PIT",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2023,
+    5,
+    142
+   ]
+  },
+  {
+   "k": "saarinen|kim",
+   "n": "Saarinen, Kim",
+   "t": "CON",
+   "nhl": "SEA",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2024,
+    3,
+    88
+   ]
+  },
+  {
+   "k": "postava|michal",
+   "n": "Postava, Michal",
+   "t": "CON",
+   "nhl": "DET",
+   "age": 24,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "moore|ian",
+   "n": "Moore, Ian",
+   "t": "CON",
+   "nhl": "ANA",
+   "age": 24,
+   "pos": "RD",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "pickering|owen",
+   "n": "Pickering, Owen",
+   "t": "CON",
+   "nhl": "PIT",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2022,
+    1,
+    21
+   ]
+  },
+  {
+   "k": "poitras|matthew",
+   "n": "Poitras, Matthew",
+   "t": "CON",
+   "nhl": "BOS",
+   "age": 22,
+   "pos": "CR",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    54
+   ]
+  },
+  {
+   "k": "pieniniemi|emil",
+   "n": "Pieniniemi, Emil",
+   "t": "CON",
+   "nhl": "FLA",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    91
+   ]
+  },
+  {
+   "k": "fink|aiden",
+   "n": "Fink, Aiden",
+   "t": "CON",
+   "nhl": "NSH",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2023,
+    7,
+    218
+   ]
+  },
+  {
+   "k": "muggli|leon",
+   "n": "Muggli, Leon",
+   "t": "CON",
+   "nhl": "WSH",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    52
+   ]
+  },
+  {
+   "k": "drott|arvid",
+   "n": "Drott, Arvid",
+   "t": "CON",
+   "nhl": "FLA",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    6,
+    192
+   ]
+  },
+  {
+   "k": "sandinpellikka|axel",
+   "n": "Sandin Pellikka, Axel",
+   "t": "CRE",
+   "nhl": "DET",
+   "age": 21,
+   "pos": "D",
+   "sal": 1.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    17
+   ]
+  },
+  {
+   "k": "ruck|liam",
+   "n": "Ruck, Liam",
+   "t": "CRE",
+   "nhl": "PIT",
+   "age": 18,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    22
+   ]
+  },
+  {
+   "k": "ruck|markus",
+   "n": "Ruck, Markus",
+   "t": "CRE",
+   "nhl": "PIT",
+   "age": 18,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    39
+   ]
+  },
+  {
+   "k": "nestrisil|vaclav",
+   "n": "Nestrisil, Vaclav",
+   "t": "CRE",
+   "nhl": "CHI",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "command|alexander",
+   "n": "Command, Alexander",
+   "t": "CRE",
+   "nhl": "WPG",
+   "age": 18,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    12
+   ]
+  },
+  {
+   "k": "suvanto|oliver",
+   "n": "Suvanto, Oliver",
+   "t": "CRE",
+   "nhl": "WSH",
+   "age": 18,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    18
+   ]
+  },
+  {
+   "k": "pugachyov|gleb",
+   "n": "Pugachyov, Gleb",
+   "t": "CRE",
+   "nhl": "MON",
+   "age": 18,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    26
+   ]
+  },
+  {
+   "k": "gustafsson|malte",
+   "n": "Gustafsson, Malte",
+   "t": "CRE",
+   "nhl": "NYI",
+   "age": 18,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    13
+   ]
+  },
+  {
+   "k": "galvas|tomas",
+   "n": "Galvas, Tomas",
+   "t": "CRE",
+   "nhl": "PIT",
+   "age": 18,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    54
+   ]
+  },
+  {
+   "k": "gridin|matvei",
+   "n": "Gridin, Matvei",
+   "t": "CRE",
+   "nhl": "CGY",
+   "age": 20,
+   "pos": "LR",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    28
+   ]
+  },
+  {
+   "k": "letourneau|dean",
+   "n": "Letourneau, Dean",
+   "t": "CRE",
+   "nhl": "BOS",
+   "age": 20,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    25
+   ]
+  },
+  {
+   "k": "trejbal|tobias",
+   "n": "Trejbal, Tobias",
+   "t": "CRE",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    42
+   ]
+  },
+  {
+   "k": "vanhanen|matias",
+   "n": "Vanhanen, Matias",
+   "t": "CRE",
+   "nhl": "NJ",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    37
+   ]
+  },
+  {
+   "k": "yegorov|mikhail",
+   "n": "Yegorov, Mikhail",
+   "t": "CRE",
+   "nhl": "NJ",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    49
+   ]
+  },
+  {
+   "k": "pickford|bryce",
+   "n": "Pickford, Bryce",
+   "t": "CRE",
+   "nhl": "MON",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2025,
+    3,
+    81
+   ]
+  },
+  {
+   "k": "hendrickson|beckett",
+   "n": "Hendrickson, Beckett",
+   "t": "CRE",
+   "nhl": "",
+   "age": 21,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    4,
+    124
+   ]
+  },
+  {
+   "k": "bicker|kevin",
+   "n": "Bicker, Kevin",
+   "t": "CRE",
+   "nhl": "DET",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    5,
+    147
+   ]
+  },
+  {
+   "k": "burns|quinton",
+   "n": "Burns, Quinton",
+   "t": "CRE",
+   "nhl": "STL",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    74
+   ]
+  },
+  {
+   "k": "bjorklund|garin",
+   "n": "Bjorklund, Garin",
+   "t": "CRE",
+   "nhl": "WSH",
+   "age": 24,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "cali|ryder",
+   "n": "Cali, Ryder",
+   "t": "CRE",
+   "nhl": "FLA",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    48
+   ]
+  },
+  {
+   "k": "paupanekis|hayden",
+   "n": "Paupanekis, Hayden",
+   "t": "CRE",
+   "nhl": "MON",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    69
+   ]
+  },
+  {
+   "k": "lefebvre|liam",
+   "n": "Lefebvre, Liam",
+   "t": "CRE",
+   "nhl": "LA",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    46
+   ]
+  },
+  {
+   "k": "koivu|aatos",
+   "n": "Koivu, Aatos",
+   "t": "CRE",
+   "nhl": "MON",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    70
+   ]
+  },
+  {
+   "k": "shaiikov|danai",
+   "n": "Shaiikov, Danai",
+   "t": "CRE",
+   "nhl": "NYR",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    67
+   ]
+  },
+  {
+   "k": "hrenak|samuel",
+   "n": "Hrenak, Samuel",
+   "t": "CRE",
+   "nhl": "WPG",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    71
+   ]
+  },
+  {
+   "k": "rybkin|yegor",
+   "n": "Rybkin, Yegor",
+   "t": "CRE",
+   "nhl": "LA",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    89
+   ]
+  },
+  {
+   "k": "sawyer|logan",
+   "n": "Sawyer, Logan",
+   "t": "CRE",
+   "nhl": "",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    78
+   ]
+  },
+  {
+   "k": "dowernilsson|noah",
+   "n": "Dower-Nilsson, Noah",
+   "t": "CRE",
+   "nhl": "DET",
+   "age": 21,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    73
+   ]
+  },
+  {
+   "k": "engstrom|adam",
+   "n": "Engstrom, Adam",
+   "t": "CRE",
+   "nhl": "MON",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    92
+   ]
+  },
+  {
+   "k": "peksa|vyacheslav",
+   "n": "Peksa, Vyacheslav",
+   "t": "CRE",
+   "nhl": "TOR",
+   "age": 24,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "hunt|daemon",
+   "n": "Hunt, Daemon",
+   "t": "CRE",
+   "nhl": "MIN",
+   "age": 24,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "minnetian|aram",
+   "n": "Minnetian, Aram",
+   "t": "CRE",
+   "nhl": "DAL",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    4,
+    125
+   ]
+  },
+  {
+   "k": "hanzel|jeremy",
+   "n": "Hanzel, Jeremy",
+   "t": "CRE",
+   "nhl": "NJ",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    6,
+    187
+   ]
+  },
+  {
+   "k": "peart|jack",
+   "n": "Peart, Jack",
+   "t": "CRE",
+   "nhl": "MIN",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "luchanko|jett",
+   "n": "Luchanko, Jett",
+   "t": "EAG",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    13
+   ]
+  },
+  {
+   "k": "morrow|scott",
+   "n": "Morrow, Scott",
+   "t": "EAG",
+   "nhl": "NYR",
+   "age": 23,
+   "pos": "D",
+   "sal": 1.25,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "iginla|joe",
+   "n": "Iginla, Joe",
+   "t": "EAG",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    65
+   ]
+  },
+  {
+   "k": "salminen|samu",
+   "n": "Salminen, Samu",
+   "t": "EAG",
+   "nhl": "",
+   "age": 23,
+   "pos": "LC",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "martino|ayrton",
+   "n": "Martino, Ayrton",
+   "t": "EAG",
+   "nhl": "DAL",
+   "age": 23,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "mckinney|cole",
+   "n": "McKinney, Cole",
+   "t": "EAG",
+   "nhl": "SJ",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    53
+   ]
+  },
+  {
+   "k": "stiga|teddy",
+   "n": "Stiga, Teddy",
+   "t": "EAG",
+   "nhl": "NSH",
+   "age": 20,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    55
+   ]
+  },
+  {
+   "k": "berglund|jack",
+   "n": "Berglund, Jack",
+   "t": "EAG",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    51
+   ]
+  },
+  {
+   "k": "gard|matthew",
+   "n": "Gard, Matthew",
+   "t": "EAG",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    57
+   ]
+  },
+  {
+   "k": "read|noah",
+   "n": "Read, Noah",
+   "t": "EAG",
+   "nhl": "ANA",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    72
+   ]
+  },
+  {
+   "k": "wilmott|benjamin",
+   "n": "Wilmott, Benjamin",
+   "t": "EAG",
+   "nhl": "VGK",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    92
+   ]
+  },
+  {
+   "k": "bourque|louisfelix",
+   "n": "Bourque, Louis-Felix",
+   "t": "EAG",
+   "nhl": "OTT",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    91
+   ]
+  },
+  {
+   "k": "pradal|michael",
+   "n": "Pradal, Michael",
+   "t": "EAG",
+   "nhl": "DET",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "moe|mason",
+   "n": "Moe, Mason",
+   "t": "EAG",
+   "nhl": "NJ",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    90
+   ]
+  },
+  {
+   "k": "barabanov|egor",
+   "n": "Barabanov, Egor",
+   "t": "EAG",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    100
+   ]
+  },
+  {
+   "k": "mukhanov|timur",
+   "n": "Mukhanov, Timur",
+   "t": "EAG",
+   "nhl": "CAR",
+   "age": 21,
+   "pos": "LC",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    6,
+    163
+   ]
+  },
+  {
+   "k": "petrov|matvei",
+   "n": "Petrov, Matvei",
+   "t": "EAG",
+   "nhl": "EDM",
+   "age": 22,
+   "pos": "LR",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "mutryn|teddy",
+   "n": "Mutryn, Teddy",
+   "t": "EAG",
+   "nhl": "SJ",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    95
+   ]
+  },
+  {
+   "k": "anderberg|morgan",
+   "n": "Anderberg, Morgan",
+   "t": "EAG",
+   "nhl": "TB",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    5,
+    134
+   ]
+  },
+  {
+   "k": "miller|ryan",
+   "n": "Miller, Ryan",
+   "t": "EAG",
+   "nhl": "",
+   "age": 24,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    130
+   ]
+  },
+  {
+   "k": "jellvik|oskar",
+   "n": "Jellvik, Oskar",
+   "t": "EAG",
+   "nhl": "BOS",
+   "age": 23,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "melanson|jacob",
+   "n": "Melanson, Jacob",
+   "t": "EAG",
+   "nhl": "SEA",
+   "age": 23,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "foster|aiden",
+   "n": "Foster, Aiden",
+   "t": "EAG",
+   "nhl": "TB",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    127
+   ]
+  },
+  {
+   "k": "harvey|caden",
+   "n": "Harvey, Caden",
+   "t": "EAG",
+   "nhl": "EDM",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": false,
+   "dr": [
+    2026,
+    6,
+    180
+   ]
+  },
+  {
+   "k": "greentree|liam",
+   "n": "Greentree, Liam",
+   "t": "FLA",
+   "nhl": "NYR",
+   "age": 20,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    26
+   ]
+  },
+  {
+   "k": "iorio|vincent",
+   "n": "Iorio, Vincent",
+   "t": "FLA",
+   "nhl": "WSH",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2021,
+    2,
+    55
+   ]
+  },
+  {
+   "k": "grubbe|jayden",
+   "n": "Grubbe, Jayden",
+   "t": "FLA",
+   "nhl": "VAN",
+   "age": 23,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2021,
+    3,
+    65
+   ]
+  },
+  {
+   "k": "ashton|luke",
+   "n": "Ashton, Luke",
+   "t": "FLA",
+   "nhl": "",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    6,
+    165
+   ]
+  },
+  {
+   "k": "frondell|anton",
+   "n": "Frondell, Anton",
+   "t": "GK",
+   "nhl": "CHI",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    3
+   ]
+  },
+  {
+   "k": "carboneauu|justin",
+   "n": "Carboneauu, Justin",
+   "t": "GK",
+   "nhl": "STL",
+   "age": 19,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "schmidt|cameron",
+   "n": "Schmidt, Cameron",
+   "t": "GK",
+   "nhl": "DAL",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    94
+   ]
+  },
+  {
+   "k": "brzustewicz|henry",
+   "n": "Brzustewicz, Henry",
+   "t": "GK",
+   "nhl": "LA",
+   "age": 19,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    31
+   ]
+  },
+  {
+   "k": "fiddler|blake",
+   "n": "Fiddler, Blake",
+   "t": "GK",
+   "nhl": "SEA",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    36
+   ]
+  },
+  {
+   "k": "murtagh|jack",
+   "n": "Murtagh, Jack",
+   "t": "GK",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    40
+   ]
+  },
+  {
+   "k": "epperson|kristian",
+   "n": "Epperson, Kristian",
+   "t": "GK",
+   "nhl": "LA",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    88
+   ]
+  },
+  {
+   "k": "hopkins|tyler",
+   "n": "Hopkins, Tyler",
+   "t": "GK",
+   "nhl": "TOR",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    86
+   ]
+  },
+  {
+   "k": "dellelce|francesco",
+   "n": "Dell'Elce, Francesco",
+   "t": "GK",
+   "nhl": "COL",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    77
+   ]
+  },
+  {
+   "k": "jecho|adam",
+   "n": "Jecho, Adam",
+   "t": "GK",
+   "nhl": "STL",
+   "age": 20,
+   "pos": "CR",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    95
+   ]
+  },
+  {
+   "k": "rohrer|vinzenz",
+   "n": "Rohrer, Vinzenz",
+   "t": "GK",
+   "nhl": "MON",
+   "age": 21,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    75
+   ]
+  },
+  {
+   "k": "thorpe|tyler",
+   "n": "Thorpe, Tyler",
+   "t": "GK",
+   "nhl": "MON",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    130
+   ]
+  },
+  {
+   "k": "lakovic|lynden",
+   "n": "Lakovic, Lynden",
+   "t": "HIT",
+   "nhl": "WSH",
+   "age": 19,
+   "pos": "R",
+   "sal": 1.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    27
+   ]
+  },
+  {
+   "k": "potter|cullen",
+   "n": "Potter, Cullen",
+   "t": "HIT",
+   "nhl": "CGY",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    32
+   ]
+  },
+  {
+   "k": "george|carter",
+   "n": "George, Carter",
+   "t": "HIT",
+   "nhl": "LA",
+   "age": 20,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    57
+   ]
+  },
+  {
+   "k": "molendyk|tanner",
+   "n": "Molendyk, Tanner",
+   "t": "HIT",
+   "nhl": "NSH",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    24
+   ]
+  },
+  {
+   "k": "bilecki|alexander",
+   "n": "Bilecki, Alexander",
+   "t": "HIT",
+   "nhl": "TOR",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    60
+   ]
+  },
+  {
+   "k": "heimosalmi|aleksi",
+   "n": "Heimosalmi, Aleksi",
+   "t": "LAD",
+   "nhl": "CAR",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2021,
+    2,
+    44
+   ]
+  },
+  {
+   "k": "moldenhauer|nicholas",
+   "n": "Moldenhauer, Nicholas",
+   "t": "LAD",
+   "nhl": "TOR",
+   "age": 22,
+   "pos": "CR",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    95
+   ]
+  },
+  {
+   "k": "buteyets|vyacheslav",
+   "n": "Buteyets, Vyacheslav",
+   "t": "LAD",
+   "nhl": "ANA",
+   "age": 24,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    6,
+    178
+   ]
+  },
+  {
+   "k": "stenberg|ivar",
+   "n": "Stenberg, Ivar",
+   "t": "MC",
+   "nhl": "SJ",
+   "age": 18,
+   "pos": "L",
+   "sal": 1.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    2
+   ]
+  },
+  {
+   "k": "reid|chase",
+   "n": "Reid, Chase",
+   "t": "MC",
+   "nhl": "SEA",
+   "age": 18,
+   "pos": "D",
+   "sal": 1.75,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    7
+   ]
+  },
+  {
+   "k": "misa|michael",
+   "n": "Misa, Michael",
+   "t": "MC",
+   "nhl": "SJ",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    2
+   ]
+  },
+  {
+   "k": "zharovsky|alexander",
+   "n": "Zharovsky, Alexander",
+   "t": "MC",
+   "nhl": "MON",
+   "age": 19,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    34
+   ]
+  },
+  {
+   "k": "reschny|cole",
+   "n": "Reschny, Cole",
+   "t": "MC",
+   "nhl": "CGY",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    18
+   ]
+  },
+  {
+   "k": "hage|michael",
+   "n": "Hage, Michael",
+   "t": "MC",
+   "nhl": "MON",
+   "age": 20,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    21
+   ]
+  },
+  {
+   "k": "roobroeck|ryan",
+   "n": "Roobroeck, Ryan",
+   "t": "MC",
+   "nhl": "CHI",
+   "age": 18,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    35
+   ]
+  },
+  {
+   "k": "mrtka|radim",
+   "n": "Mrtka, Radim",
+   "t": "MC",
+   "nhl": "BUF",
+   "age": 19,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    9
+   ]
+  },
+  {
+   "k": "hrabal|michael",
+   "n": "Hrabal, Michael",
+   "t": "MC",
+   "nhl": "UTA",
+   "age": 21,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    38
+   ]
+  },
+  {
+   "k": "cagnoni|luca",
+   "n": "Cagnoni, Luca",
+   "t": "MC",
+   "nhl": "SJ",
+   "age": 21,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    4,
+    123
+   ]
+  },
+  {
+   "k": "chrenko|tomas",
+   "n": "Chrenko, Tomas",
+   "t": "MC",
+   "nhl": "NYR",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    81
+   ]
+  },
+  {
+   "k": "medvedev|alexei",
+   "n": "Medvedev, Alexei",
+   "t": "MC",
+   "nhl": "VAN",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    47
+   ]
+  },
+  {
+   "k": "wyttenbach|ethan",
+   "n": "Wyttenbach, Ethan",
+   "t": "MC",
+   "nhl": "CGY",
+   "age": 19,
+   "pos": "LR",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2025,
+    5,
+    144
+   ]
+  },
+  {
+   "k": "kantserov|roman",
+   "n": "Kantserov, Roman",
+   "t": "MC",
+   "nhl": "CHI",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    44
+   ]
+  },
+  {
+   "k": "gajan|adam",
+   "n": "Gajan, Adam",
+   "t": "MC",
+   "nhl": "CHI",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    35
+   ]
+  },
+  {
+   "k": "huuhtanen|niko",
+   "n": "Huuhtanen, Niko",
+   "t": "MC",
+   "nhl": "TB",
+   "age": 23,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "psohlavec|martin",
+   "n": "Psohlavec, Martin",
+   "t": "MC",
+   "nhl": "PHA",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    62
+   ]
+  },
+  {
+   "k": "gashilov|lavr",
+   "n": "Gashilov, Lavr",
+   "t": "MC",
+   "nhl": "NJ",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    119
+   ]
+  },
+  {
+   "k": "eriksen|mickel",
+   "n": "Eriksen, Mickel",
+   "t": "MC",
+   "nhl": "NYR",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    111
+   ]
+  },
+  {
+   "k": "beckman|lucas",
+   "n": "Beckman, Lucas",
+   "t": "MC",
+   "nhl": "OTT",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    97
+   ]
+  },
+  {
+   "k": "huang|alex",
+   "n": "Huang, Alex",
+   "t": "MC",
+   "nhl": "NSH",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2025,
+    4,
+    122
+   ]
+  },
+  {
+   "k": "idzan|bruno",
+   "n": "Idzan, Bruno",
+   "t": "MC",
+   "nhl": "OTT",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    6,
+    181
+   ]
+  },
+  {
+   "k": "quinn|nathan",
+   "n": "Quinn, Nathan",
+   "t": "MC",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2025,
+    6,
+    164
+   ]
+  },
+  {
+   "k": "paquette|charlie",
+   "n": "Paquette, Charlie",
+   "t": "MC",
+   "nhl": "DAL",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    7,
+    222
+   ]
+  },
+  {
+   "k": "mignosa|marco",
+   "n": "Mignosa, Marco",
+   "t": "MC",
+   "nhl": "TB",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    7,
+    215
+   ]
+  },
+  {
+   "k": "behrens|sean",
+   "n": "Behrens, Sean",
+   "t": "MC",
+   "nhl": "COL",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "vilmanis|sandis",
+   "n": "Vilmanis, Sandis",
+   "t": "MC",
+   "nhl": "FLA",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2022,
+    5,
+    157
+   ]
+  },
+  {
+   "k": "malhotra|caleb",
+   "n": "Malhotra, Caleb",
+   "t": "NOR",
+   "nhl": "VAN",
+   "age": 18,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    3
+   ]
+  },
+  {
+   "k": "kemell|joakim",
+   "n": "Kemell, Joakim",
+   "t": "NOR",
+   "nhl": "NSH",
+   "age": 22,
+   "pos": "R",
+   "sal": 1.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    17
+   ]
+  },
+  {
+   "k": "carels|carson",
+   "n": "Carels, Carson",
+   "t": "NOR",
+   "nhl": "CGY",
+   "age": 18,
+   "pos": "D",
+   "sal": 1.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    6
+   ]
+  },
+  {
+   "k": "belchetz|ethan",
+   "n": "Belchetz, Ethan",
+   "t": "NOR",
+   "nhl": "UTA",
+   "age": 18,
+   "pos": "R",
+   "sal": 1.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    17
+   ]
+  },
+  {
+   "k": "lambert|brad",
+   "n": "Lambert, Brad",
+   "t": "NOR",
+   "nhl": "WPG",
+   "age": 22,
+   "pos": "CR",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    30
+   ]
+  },
+  {
+   "k": "novotny|adam",
+   "n": "Novotny, Adam",
+   "t": "NOR",
+   "nhl": "VAN",
+   "age": 18,
+   "pos": "LR",
+   "sal": 1.25,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    24
+   ]
+  },
+  {
+   "k": "oreilly|sam",
+   "n": "O'Reilly, Sam",
+   "t": "NOR",
+   "nhl": "TB",
+   "age": 20,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    32
+   ]
+  },
+  {
+   "k": "stillman|chase",
+   "n": "Stillman, Chase",
+   "t": "NOR",
+   "nhl": "DET",
+   "age": 23,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "honzek|samuel",
+   "n": "Honzek, Samuel",
+   "t": "NOR",
+   "nhl": "CGY",
+   "age": 21,
+   "pos": "LC",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    16
+   ]
+  },
+  {
+   "k": "aitcheson|kashawn",
+   "n": "Aitcheson, Kashawn",
+   "t": "NOR",
+   "nhl": "NYI",
+   "age": 19,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    17
+   ]
+  },
+  {
+   "k": "ihswozniak|jakob",
+   "n": "Ihs Wozniak, Jakob",
+   "t": "NOR",
+   "nhl": "VGK",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    55
+   ]
+  },
+  {
+   "k": "howe|tanner",
+   "n": "Howe, Tanner",
+   "t": "NOR",
+   "nhl": "PIT",
+   "age": 21,
+   "pos": "LC",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    46
+   ]
+  },
+  {
+   "k": "trethewey|charlton",
+   "n": "Trethewey, Charlton",
+   "t": "NOR",
+   "nhl": "PIT",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    73
+   ]
+  },
+  {
+   "k": "behm|nathan",
+   "n": "Behm, Nathan",
+   "t": "NOR",
+   "nhl": "CHI",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    66
+   ]
+  },
+  {
+   "k": "andreyanov|pyotr",
+   "n": "Andreyanov, Pyotr",
+   "t": "NOR",
+   "nhl": "CLB",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    20
+   ]
+  },
+  {
+   "k": "kevan|benjamin",
+   "n": "Kevan, Benjamin",
+   "t": "NOR",
+   "nhl": "NJ",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    63
+   ]
+  },
+  {
+   "k": "luneau|tristan",
+   "n": "Luneau, Tristan",
+   "t": "NOR",
+   "nhl": "ANA",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    53
+   ]
+  },
+  {
+   "k": "komorov|vsevolod",
+   "n": "Komorov, Vsevolod",
+   "t": "NOR",
+   "nhl": "BUF",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "pikkarainen|kasper",
+   "n": "Pikkarainen, Kasper",
+   "t": "NOR",
+   "nhl": "NJ",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    85
+   ]
+  },
+  {
+   "k": "lorenz|rieger",
+   "n": "Lorenz, Rieger",
+   "t": "NOR",
+   "nhl": "",
+   "age": 22,
+   "pos": "LC",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    56
+   ]
+  },
+  {
+   "k": "gay|cooper",
+   "n": "Gay, Cooper",
+   "t": "NOR",
+   "nhl": "COL",
+   "age": 24,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "desnoyers|caleb",
+   "n": "Desnoyers, Caleb",
+   "t": "NYL",
+   "nhl": "UTA",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    4
+   ]
+  },
+  {
+   "k": "iginla|tij",
+   "n": "Iginla, Tij",
+   "t": "NYL",
+   "nhl": "UTA",
+   "age": 20,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    6
+   ]
+  },
+  {
+   "k": "bjorck|viggo",
+   "n": "Bjorck, Viggo",
+   "t": "NYL",
+   "nhl": "WPG",
+   "age": 18,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    8
+   ]
+  },
+  {
+   "k": "lawrence|tynan",
+   "n": "Lawrence, Tynan",
+   "t": "NYL",
+   "nhl": "STL",
+   "age": 18,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    11
+   ]
+  },
+  {
+   "k": "dickinson|sam",
+   "n": "Dickinson, Sam",
+   "t": "NYL",
+   "nhl": "SJ",
+   "age": 20,
+   "pos": "D",
+   "sal": 1.25,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    11
+   ]
+  },
+  {
+   "k": "connelly|trevor",
+   "n": "Connelly, Trevor",
+   "t": "NYL",
+   "nhl": "VGK",
+   "age": 20,
+   "pos": "L",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    19
+   ]
+  },
+  {
+   "k": "lysell|fabian",
+   "n": "Lysell, Fabian",
+   "t": "NYL",
+   "nhl": "COL",
+   "age": 23,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "dagenais|maddox",
+   "n": "Dagenais, Maddox",
+   "t": "NYL",
+   "nhl": "STL",
+   "age": 18,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    16
+   ]
+  },
+  {
+   "k": "verhoeff|keaton",
+   "n": "Verhoeff, Keaton",
+   "t": "NYL",
+   "nhl": "SJ",
+   "age": 18,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    9
+   ]
+  },
+  {
+   "k": "morozov|ilya",
+   "n": "Morozov, Ilya",
+   "t": "NYL",
+   "nhl": "BUF",
+   "age": 18,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    20
+   ]
+  },
+  {
+   "k": "mooney|lj",
+   "n": "Mooney, L.J.",
+   "t": "NYL",
+   "nhl": "MON",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "nesbitt|jack",
+   "n": "Nesbitt, Jack",
+   "t": "NYL",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    12
+   ]
+  },
+  {
+   "k": "zonnon|bill",
+   "n": "Zonnon, Bill",
+   "t": "NYL",
+   "nhl": "PIT",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    22
+   ]
+  },
+  {
+   "k": "schaefer|reid",
+   "n": "Schaefer, Reid",
+   "t": "NYL",
+   "nhl": "NSH",
+   "age": 22,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    32
+   ]
+  },
+  {
+   "k": "artamonov|nikita",
+   "n": "Artamonov, Nikita",
+   "t": "NYL",
+   "nhl": "CAR",
+   "age": 20,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    50
+   ]
+  },
+  {
+   "k": "steiner|lars",
+   "n": "Steiner, Lars",
+   "t": "NYL",
+   "nhl": "STL",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    6,
+    171
+   ]
+  },
+  {
+   "k": "borichev|dmitri",
+   "n": "Borichev, Dmitri",
+   "t": "NYL",
+   "nhl": "NSH",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    70
+   ]
+  },
+  {
+   "k": "battaglia|jacob",
+   "n": "Battaglia, Jacob",
+   "t": "NYL",
+   "nhl": "NYR",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    62
+   ]
+  },
+  {
+   "k": "jiricek|adam",
+   "n": "Jiricek, Adam",
+   "t": "NYL",
+   "nhl": "STL",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    16
+   ]
+  },
+  {
+   "k": "emery|ej",
+   "n": "Emery, EJ",
+   "t": "NYL",
+   "nhl": "NYR",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    30
+   ]
+  },
+  {
+   "k": "miroshnichenko|ivan",
+   "n": "Miroshnichenko, Ivan",
+   "t": "NYL",
+   "nhl": "WSH",
+   "age": 22,
+   "pos": "LR",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    20
+   ]
+  },
+  {
+   "k": "berchild|mikey",
+   "n": "Berchild, Mikey",
+   "t": "NYL",
+   "nhl": "CAR",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    105
+   ]
+  },
+  {
+   "k": "stockselius|theo",
+   "n": "Stockselius, Theo",
+   "t": "NYL",
+   "nhl": "CGY",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    54
+   ]
+  },
+  {
+   "k": "kidney|riley",
+   "n": "Kidney, Riley",
+   "t": "NYL",
+   "nhl": "OTT",
+   "age": 23,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ceulemans|corson",
+   "n": "Ceulemans, Corson",
+   "t": "NYL",
+   "nhl": "CLB",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "roger|benjamin",
+   "n": "Roger, Benjamin",
+   "t": "NYL",
+   "nhl": "",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "neuenschwander|elijah",
+   "n": "Neuenschwander, Elijah",
+   "t": "NYL",
+   "nhl": "ANA",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    104
+   ]
+  },
+  {
+   "k": "westerguard|max",
+   "n": "Westerguard, Max",
+   "t": "NYL",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ufko|ryan",
+   "n": "Ufko, Ryan",
+   "t": "NYL",
+   "nhl": "NSH",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "magomedsultanov|ilyas",
+   "n": "Magomedsultanov, Ilyas",
+   "t": "NYL",
+   "nhl": "SJ",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    115
+   ]
+  },
+  {
+   "k": "gaucher|nathan",
+   "n": "Gaucher, Nathan",
+   "t": "NYL",
+   "nhl": "ANA",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    22
+   ]
+  },
+  {
+   "k": "grebenkin|nikita",
+   "n": "Grebenkin, Nikita",
+   "t": "NYL",
+   "nhl": "PHA",
+   "age": 23,
+   "pos": "LR",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    5,
+    135
+   ]
+  },
+  {
+   "k": "tkachtkachenko|ivan",
+   "n": "Tkach-Tkachenko, Ivan",
+   "t": "NYL",
+   "nhl": "UTA",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    142
+   ]
+  },
+  {
+   "k": "blomqvist|joel",
+   "n": "Blomqvist, Joel",
+   "t": "NYL",
+   "nhl": "PIT",
+   "age": 24,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "hemming|oscar",
+   "n": "Hemming, Oscar",
+   "t": "PIS",
+   "nhl": "CLB",
+   "age": 18,
+   "pos": "L",
+   "sal": 1.25,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    14
+   ]
+  },
+  {
+   "k": "bowman|braeden",
+   "n": "Bowman, Braeden",
+   "t": "PIS",
+   "nhl": "VGK",
+   "age": 23,
+   "pos": "LR",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "vanhatalo|vilho",
+   "n": "Vanhatalo, Vilho",
+   "t": "PIS",
+   "nhl": "FLA",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    6,
+    168
+   ]
+  },
+  {
+   "k": "hutson|quinn",
+   "n": "Hutson, Quinn",
+   "t": "PIS",
+   "nhl": "EDM",
+   "age": 24,
+   "pos": "CR",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "benak|adam",
+   "n": "Benak, Adam",
+   "t": "PIS",
+   "nhl": "MIN",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    4,
+    102
+   ]
+  },
+  {
+   "k": "pinchuk|vitali",
+   "n": "Pinchuk, Vitali",
+   "t": "PIS",
+   "nhl": "NSH",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "hurlbert|jp",
+   "n": "Hurlbert, JP",
+   "t": "SLA",
+   "nhl": "DET",
+   "age": 18,
+   "pos": "LCR",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    23
+   ]
+  },
+  {
+   "k": "helenius|konsta",
+   "n": "Helenius, Konsta",
+   "t": "SLA",
+   "nhl": "BUF",
+   "age": 20,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    14
+   ]
+  },
+  {
+   "k": "musty|quentin",
+   "n": "Musty, Quentin",
+   "t": "SLA",
+   "nhl": "SJ",
+   "age": 21,
+   "pos": "L",
+   "sal": 1.25,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    26
+   ]
+  },
+  {
+   "k": "smits|albert",
+   "n": "Smits, Albert",
+   "t": "SLA",
+   "nhl": "NYR",
+   "age": 18,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    5
+   ]
+  },
+  {
+   "k": "boisvert|sascha",
+   "n": "Boisvert, Sascha",
+   "t": "SLA",
+   "nhl": "CHI",
+   "age": 20,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    18
+   ]
+  },
+  {
+   "k": "lardis|nick",
+   "n": "Lardis, Nick",
+   "t": "SLA",
+   "nhl": "CHI",
+   "age": 21,
+   "pos": "LR",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    67
+   ]
+  },
+  {
+   "k": "perron|jayden",
+   "n": "Perron, Jayden",
+   "t": "SLA",
+   "nhl": "CAR",
+   "age": 21,
+   "pos": "LR",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    94
+   ]
+  },
+  {
+   "k": "whitelaw|will",
+   "n": "Whitelaw, Will",
+   "t": "SLA",
+   "nhl": "",
+   "age": 21,
+   "pos": "CR",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    66
+   ]
+  },
+  {
+   "k": "trikozov|gleb",
+   "n": "Trikozov, Gleb",
+   "t": "SLA",
+   "nhl": "CAR",
+   "age": 22,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    60
+   ]
+  },
+  {
+   "k": "pastujov|sasha",
+   "n": "Pastujov, Sasha",
+   "t": "SLA",
+   "nhl": "ANA",
+   "age": 23,
+   "pos": "LR",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "elofsson|axel",
+   "n": "Elofsson, Axel",
+   "t": "SLA",
+   "nhl": "COL",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    128
+   ]
+  },
+  {
+   "k": "friej|alfons",
+   "n": "Friej, Alfons",
+   "t": "SLA",
+   "nhl": "WPG",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "misa|luke",
+   "n": "Misa, Luke",
+   "t": "SLA",
+   "nhl": "CGY",
+   "age": 20,
+   "pos": "LC",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    150
+   ]
+  },
+  {
+   "k": "masse|maxim",
+   "n": "Masse, Maxim",
+   "t": "SLA",
+   "nhl": "ANA",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    66
+   ]
+  },
+  {
+   "k": "pulkkinen|jesse",
+   "n": "Pulkkinen, Jesse",
+   "t": "SLA",
+   "nhl": "NYI",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    54
+   ]
+  },
+  {
+   "k": "halttunen|kasper",
+   "n": "Halttunen, Kasper",
+   "t": "SLA",
+   "nhl": "OTT",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    36
+   ]
+  },
+  {
+   "k": "holinka|miroslav",
+   "n": "Holinka, Miroslav",
+   "t": "SLA",
+   "nhl": "TOR",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2024,
+    5,
+    151
+   ]
+  },
+  {
+   "k": "price|caden",
+   "n": "Price, Caden",
+   "t": "SLA",
+   "nhl": "SEA",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    84
+   ]
+  },
+  {
+   "k": "neuchev|viktor",
+   "n": "Neuchev, Viktor",
+   "t": "SLA",
+   "nhl": "CAR",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    74
+   ]
+  },
+  {
+   "k": "diiorio|alessandro",
+   "n": "Di Iorio, Alessandro",
+   "t": "SLA",
+   "nhl": "CLB",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    94
+   ]
+  },
+  {
+   "k": "fiskermolgaard|oscar",
+   "n": "Fisker Molgaard, Oscar",
+   "t": "SLA",
+   "nhl": "SEA",
+   "age": 21,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "berzkains|rodolfs",
+   "n": "Berzkains, Rodolfs",
+   "t": "SLA",
+   "nhl": "EDM",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "olsen|zac",
+   "n": "Olsen, Zac",
+   "t": "SLA",
+   "nhl": "TOR",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    73
+   ]
+  },
+  {
+   "k": "akey|beau",
+   "n": "Akey, Beau",
+   "t": "SLA",
+   "nhl": "EDM",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    56
+   ]
+  },
+  {
+   "k": "murashov|sergei",
+   "n": "Murashov, Sergei",
+   "t": "SLA",
+   "nhl": "PIT",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    4,
+    118
+   ]
+  },
+  {
+   "k": "bichsel|lian",
+   "n": "Bichsel, Lian",
+   "t": "SLA",
+   "nhl": "DAL",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    18
+   ]
+  },
+  {
+   "k": "pohlkamp|eric",
+   "n": "Pohlkamp, Eric",
+   "t": "SLA",
+   "nhl": "SJ",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    5,
+    132
+   ]
+  },
+  {
+   "k": "koblar|tinusluc",
+   "n": "Koblar, Tinus-Luc",
+   "t": "SLA",
+   "nhl": "TOR",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    64
+   ]
+  },
+  {
+   "k": "karki|arttu",
+   "n": "Karki, Arttu",
+   "t": "SLA",
+   "nhl": "VGK",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    96
+   ]
+  },
+  {
+   "k": "rautianinen|benjamin",
+   "n": "Rautianinen, Benjamin",
+   "t": "SLA",
+   "nhl": "TB",
+   "age": 21,
+   "pos": "L",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "kyrou|christian",
+   "n": "Kyrou, Christian",
+   "t": "SLA",
+   "nhl": "OTT",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2022,
+    2,
+    50
+   ]
+  },
+  {
+   "k": "sedoff|christoffer",
+   "n": "Sedoff, Christoffer",
+   "t": "SLA",
+   "nhl": "NSH",
+   "age": 24,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "eklund|victor",
+   "n": "Eklund, Victor",
+   "t": "SS",
+   "nhl": "NYI",
+   "age": 19,
+   "pos": "R",
+   "sal": 1.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    16
+   ]
+  },
+  {
+   "k": "lindstrom|cayden",
+   "n": "Lindstrom, Cayden",
+   "t": "SS",
+   "nhl": "CLB",
+   "age": 20,
+   "pos": "C",
+   "sal": 1.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    4
+   ]
+  },
+  {
+   "k": "mesar|filip",
+   "n": "Mesar, Filip",
+   "t": "SS",
+   "nhl": "MON",
+   "age": 22,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    26
+   ]
+  },
+  {
+   "k": "parascak|terik",
+   "n": "Parascak, Terik",
+   "t": "SS",
+   "nhl": "WSH",
+   "age": 20,
+   "pos": "CR",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    17
+   ]
+  },
+  {
+   "k": "dvorsky|dalibor",
+   "n": "Dvorsky, Dalibor",
+   "t": "SS",
+   "nhl": "STL",
+   "age": 21,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    10
+   ]
+  },
+  {
+   "k": "cootes|braeden",
+   "n": "Cootes, Braeden",
+   "t": "SS",
+   "nhl": "VAN",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    15
+   ]
+  },
+  {
+   "k": "preston|mathis",
+   "n": "Preston, Mathis",
+   "t": "SS",
+   "nhl": "ANA",
+   "age": 18,
+   "pos": "CR",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    2,
+    50
+   ]
+  },
+  {
+   "k": "marques|miguel",
+   "n": "Marques, Miguel",
+   "t": "SS",
+   "nhl": "NSH",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    87
+   ]
+  },
+  {
+   "k": "west|mason",
+   "n": "West, Mason",
+   "t": "SS",
+   "nhl": "CHI",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    29
+   ]
+  },
+  {
+   "k": "ekberg|filip",
+   "n": "Ekberg, Filip",
+   "t": "SS",
+   "nhl": "CAR",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    7,
+    221
+   ]
+  },
+  {
+   "k": "vansaghi|shane",
+   "n": "Vansaghi, Shane",
+   "t": "SS",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    48
+   ]
+  },
+  {
+   "k": "lennox|tristan",
+   "n": "Lennox, Tristan",
+   "t": "SS",
+   "nhl": "NYI",
+   "age": 23,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "nelson|ty",
+   "n": "Nelson, Ty",
+   "t": "SS",
+   "nhl": "SEA",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    68
+   ]
+  },
+  {
+   "k": "nilson|eric",
+   "n": "Nilson, Eric",
+   "t": "SS",
+   "nhl": "ANA",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    45
+   ]
+  },
+  {
+   "k": "chesley|ryan",
+   "n": "Chesley, Ryan",
+   "t": "SS",
+   "nhl": "WSH",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    2,
+    37
+   ]
+  },
+  {
+   "k": "cristall|andrew",
+   "n": "Cristall, Andrew",
+   "t": "TA",
+   "nhl": "WSH",
+   "age": 21,
+   "pos": "L",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "perreault|gabe",
+   "n": "Perreault, Gabe",
+   "t": "TA",
+   "nhl": "NYR",
+   "age": 21,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ostlund|noah",
+   "n": "Ostlund, Noah",
+   "t": "TA",
+   "nhl": "BUF",
+   "age": 22,
+   "pos": "C",
+   "sal": 1.25,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "shilov|yegor",
+   "n": "Shilov, Yegor",
+   "t": "TA",
+   "nhl": "COL",
+   "age": 18,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "cover|jaxon",
+   "n": "Cover, Jaxon",
+   "t": "TA",
+   "nhl": "OTT",
+   "age": 18,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "hemming|emil",
+   "n": "Hemming, Emil",
+   "t": "TA",
+   "nhl": "DAL",
+   "age": 20,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "sahlenwallenius|leo",
+   "n": "Sahlen Wallenius, Leo",
+   "t": "TA",
+   "nhl": "SJ",
+   "age": 20,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "gardner|evan",
+   "n": "Gardner, Evan",
+   "t": "TA",
+   "nhl": "CLB",
+   "age": 20,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "fowler|jacob",
+   "n": "Fowler, Jacob",
+   "t": "TA",
+   "nhl": "MON",
+   "age": 21,
+   "pos": "G",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "dragicevic|lukas",
+   "n": "Dragicevic, Lukas",
+   "t": "TA",
+   "nhl": "SEA",
+   "age": 21,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "gulyayev|mikhail",
+   "n": "Gulyayev, Mikhail",
+   "t": "TA",
+   "nhl": "COL",
+   "age": 21,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "heidt|riley",
+   "n": "Heidt, Riley",
+   "t": "TA",
+   "nhl": "MIN",
+   "age": 21,
+   "pos": "LC",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "pinelli|luca",
+   "n": "Pinelli, Luca",
+   "t": "TA",
+   "nhl": "CLB",
+   "age": 21,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "sale|eduard",
+   "n": "Sale, Eduard",
+   "t": "TA",
+   "nhl": "SEA",
+   "age": 21,
+   "pos": "LR",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "salomonsson|elias",
+   "n": "Salomonsson, Elias",
+   "t": "TA",
+   "nhl": "WPG",
+   "age": 22,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "plante|victor",
+   "n": "Plante, Victor",
+   "t": "TA",
+   "nhl": "DET",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "zielinski|blake",
+   "n": "Zielinski, Blake",
+   "t": "TA",
+   "nhl": "LA",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "mutryn|casey",
+   "n": "Mutryn, Casey",
+   "t": "TA",
+   "nhl": "SEA",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "hameenaho|lenni",
+   "n": "Hameenaho, Lenni",
+   "t": "TA",
+   "nhl": "NJ",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "beck|owen",
+   "n": "Beck, Owen",
+   "t": "TA",
+   "nhl": "MON",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "kuzmin|dmitri",
+   "n": "Kuzmin, Dmitri",
+   "t": "TA",
+   "nhl": "",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "milic|thomas",
+   "n": "Milic, Thomas",
+   "t": "TA",
+   "nhl": "WPG",
+   "age": 23,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "mbuyi|pierce",
+   "n": "Mbuyi, Pierce",
+   "t": "TA",
+   "nhl": "PIT",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "swanson|mac",
+   "n": "Swanson, Mac",
+   "t": "TA",
+   "nhl": "PIT",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "bertucci|tristan",
+   "n": "Bertucci, Tristan",
+   "t": "TA",
+   "nhl": "DAL",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "khazheyev|ruslan",
+   "n": "Khazheyev, Ruslan",
+   "t": "TA",
+   "nhl": "CAR",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "pitre|coulson",
+   "n": "Pitre, Coulson",
+   "t": "TA",
+   "nhl": "ANA",
+   "age": 21,
+   "pos": "CR",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "shaugabay|jayson",
+   "n": "Shaugabay, Jayson",
+   "t": "TA",
+   "nhl": "TB",
+   "age": 21,
+   "pos": "CR",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "duda|artem",
+   "n": "Duda, Artem",
+   "t": "TA",
+   "nhl": "UTA",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "havelid|mattias",
+   "n": "Havelid, Mattias",
+   "t": "TA",
+   "nhl": "SJ",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "king|benjamin",
+   "n": "King, Benjamin",
+   "t": "TA",
+   "nhl": "",
+   "age": 22,
+   "pos": "CR",
+   "sal": 0.5,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "dravecky|vladimir",
+   "n": "Dravecky, Vladimir",
+   "t": "TA",
+   "nhl": "NYI",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "macbeath|ben",
+   "n": "MacBeath, Ben",
+   "t": "TA",
+   "nhl": "NYR",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "radkov|arseni",
+   "n": "Radkov, Arseni",
+   "t": "TA",
+   "nhl": "MON",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "powell|noah",
+   "n": "Powell, Noah",
+   "t": "TA",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "caswell|clarke",
+   "n": "Caswell, Clarke",
+   "t": "TA",
+   "nhl": "SEA",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "mrsic|tomas",
+   "n": "Mrsic, Tomas",
+   "t": "TA",
+   "nhl": "STL",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "smith|tarin",
+   "n": "Smith, Tarin",
+   "t": "TA",
+   "nhl": "ANA",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "brzustewicz|hunter",
+   "n": "Brzustewicz, Hunter",
+   "t": "TA",
+   "nhl": "CGY",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "rykov|alexander",
+   "n": "Rykov, Alexander",
+   "t": "TA",
+   "nhl": "CAR",
+   "age": 21,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "fisher|michael",
+   "n": "Fisher, Michael",
+   "t": "TA",
+   "nhl": "",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "kaskimaki|aleksanteri",
+   "n": "Kaskimaki, Aleksanteri",
+   "t": "TA",
+   "nhl": "STL",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "hayes|gavin",
+   "n": "Hayes, Gavin",
+   "t": "TA",
+   "nhl": "CHI",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ingram|adam",
+   "n": "Ingram, Adam",
+   "t": "TA",
+   "nhl": "",
+   "age": 22,
+   "pos": "CR",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "suzdalev|alexander",
+   "n": "Suzdalev, Alexander",
+   "t": "TA",
+   "nhl": "WSH",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "lipkin|sam",
+   "n": "Lipkin, Sam",
+   "t": "TA",
+   "nhl": "UTA",
+   "age": 23,
+   "pos": "LC",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "pepoy|brody",
+   "n": "Pepoy, Brody",
+   "t": "TA",
+   "nhl": "TOR",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "sparks|tyus",
+   "n": "Sparks, Tyus",
+   "t": "TA",
+   "nhl": "WSH",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "cihar|vojtech",
+   "n": "Cihar, Vojtech",
+   "t": "TA",
+   "nhl": "LA",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "gill|spencer",
+   "n": "Gill, Spencer",
+   "t": "TA",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "pekarcik|juraj",
+   "n": "Pekarcik, Juraj",
+   "t": "TA",
+   "nhl": "STL",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "romano|anthony",
+   "n": "Romano, Anthony",
+   "t": "TA",
+   "nhl": "VAN",
+   "age": 20,
+   "pos": "CR",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "fernstrom|melvin",
+   "n": "Fernstrom, Melvin",
+   "t": "TA",
+   "nhl": "PIT",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "cataford|mathieu",
+   "n": "Cataford, Mathieu",
+   "t": "TA",
+   "nhl": "VGK",
+   "age": 21,
+   "pos": "CR",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ciernik|alex",
+   "n": "Ciernik, Alex",
+   "t": "TA",
+   "nhl": "PHA",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "lind|kalan",
+   "n": "Lind, Kalan",
+   "t": "TA",
+   "nhl": "NSH",
+   "age": 21,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "julien|jacob",
+   "n": "Julien, Jacob",
+   "t": "TA",
+   "nhl": "WPG",
+   "age": 21,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "lindgren|mats",
+   "n": "Lindgren, Mats",
+   "t": "TA",
+   "nhl": "",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "mcconnellbarker|bryce",
+   "n": "McConnell-Barker, Bryce",
+   "t": "TA",
+   "nhl": "NYR",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "seminoff|matthew",
+   "n": "Seminoff, Matthew",
+   "t": "TA",
+   "nhl": "DAL",
+   "age": 22,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "morrison|logan",
+   "n": "Morrison, Logan",
+   "t": "TA",
+   "nhl": "SEA",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "karmanov|alexander",
+   "n": "Karmanov, Alexander",
+   "t": "TA",
+   "nhl": "SJ",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "ruzicka|filip",
+   "n": "Ruzicka, Filip",
+   "t": "TA",
+   "nhl": "MIN",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "henriquez|roberto",
+   "n": "Henriquez, Roberto",
+   "t": "TA",
+   "nhl": "BOS",
+   "age": 18,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "gonchar|artyom",
+   "n": "Gonchar, Artyom",
+   "t": "TA",
+   "nhl": "NYR",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "parsons|jack",
+   "n": "Parsons, Jack",
+   "t": "TA",
+   "nhl": "WPG",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "george|isaiah",
+   "n": "George, Isaiah",
+   "t": "TA",
+   "nhl": "NYI",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "wheatcroft|chase",
+   "n": "Wheatcroft, Chase",
+   "t": "TA",
+   "nhl": "DAL",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "gidlof|marcus",
+   "n": "Gidlof, Marcus",
+   "t": "TA",
+   "nhl": "STL",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "maggio|matthew",
+   "n": "Maggio, Matthew",
+   "t": "TA",
+   "nhl": "NYI",
+   "age": 23,
+   "pos": "R",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "obrien|jake",
+   "n": "O'Brien, Jake",
+   "t": "WAS",
+   "nhl": "SEA",
+   "age": 19,
+   "pos": "C",
+   "sal": 1.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    8
+   ]
+  },
+  {
+   "k": "hermansson|elton",
+   "n": "Hermansson, Elton",
+   "t": "WAS",
+   "nhl": "LA",
+   "age": 18,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    19
+   ]
+  },
+  {
+   "k": "bear|carter",
+   "n": "Bear, Carter",
+   "t": "WAS",
+   "nhl": "DET",
+   "age": 19,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    13
+   ]
+  },
+  {
+   "k": "ryabkin|ivan",
+   "n": "Ryabkin, Ivan",
+   "t": "WAS",
+   "nhl": "CAR",
+   "age": 19,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    62
+   ]
+  },
+  {
+   "k": "horcoff|will",
+   "n": "Horcoff, Will",
+   "t": "WAS",
+   "nhl": "PIT",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    24
+   ]
+  },
+  {
+   "k": "surin|yegor",
+   "n": "Surin, Yegor",
+   "t": "WAS",
+   "nhl": "NSH",
+   "age": 20,
+   "pos": "LC",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "simashev|dmitri",
+   "n": "Simashev, Dmitri",
+   "t": "WAS",
+   "nhl": "UTA",
+   "age": 21,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    6
+   ]
+  },
+  {
+   "k": "yager|brayden",
+   "n": "Yager, Brayden",
+   "t": "WAS",
+   "nhl": "WPG",
+   "age": 21,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    14
+   ]
+  },
+  {
+   "k": "plante|max",
+   "n": "Plante, Max",
+   "t": "WAS",
+   "nhl": "DET",
+   "age": 20,
+   "pos": "LC",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    47
+   ]
+  },
+  {
+   "k": "milota|jakub",
+   "n": "Milota, Jakub",
+   "t": "WAS",
+   "nhl": "NSH",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    99
+   ]
+  },
+  {
+   "k": "bjarnason|carson",
+   "n": "Bjarnason, Carson",
+   "t": "WAS",
+   "nhl": "PHA",
+   "age": 21,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    2,
+    51
+   ]
+  },
+  {
+   "k": "jonsson|samuel",
+   "n": "Jonsson, Samuel",
+   "t": "WAS",
+   "nhl": "EDM",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2022,
+    5,
+    158
+   ]
+  },
+  {
+   "k": "moore|javon",
+   "n": "Moore, Javon",
+   "t": "WAS",
+   "nhl": "OTT",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.5,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    112
+   ]
+  },
+  {
+   "k": "walton|keiron",
+   "n": "Walton, Keiron",
+   "t": "WAS",
+   "nhl": "WPG",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    6,
+    187
+   ]
+  },
+  {
+   "k": "osburn|luke",
+   "n": "Osburn, Luke",
+   "t": "WAS",
+   "nhl": "BUF",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2024,
+    4,
+    108
+   ]
+  },
+  {
+   "k": "baldwin|everett",
+   "n": "Baldwin, Everett",
+   "t": "WAS",
+   "nhl": "TB",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2025,
+    5,
+    151
+   ]
+  },
+  {
+   "k": "kipkie|justin",
+   "n": "Kipkie, Justin",
+   "t": "WAS",
+   "nhl": "MIN",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2025,
+    5,
+    141
+   ]
+  },
+  {
+   "k": "pridham|jack",
+   "n": "Pridham, Jack",
+   "t": "WAS",
+   "nhl": "TB",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2024,
+    3,
+    92
+   ]
+  },
+  {
+   "k": "humphreys|christian",
+   "n": "Humphreys, Christian",
+   "t": "WAS",
+   "nhl": "COL",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2024,
+    7,
+    215
+   ]
+  },
+  {
+   "k": "ziemer|brodie",
+   "n": "Ziemer, Brodie",
+   "t": "WAS",
+   "nhl": "BUF",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2024,
+    3,
+    71
+   ]
+  },
+  {
+   "k": "devine|jack",
+   "n": "Devine, Jack",
+   "t": "WAS",
+   "nhl": "FLA",
+   "age": 22,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2022,
+    7,
+    221
+   ]
+  },
+  {
+   "k": "moroz|vadim",
+   "n": "Moroz, Vadim",
+   "t": "WAS",
+   "nhl": "UTA",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    88
+   ]
+  },
+  {
+   "k": "jugnauth|tyson",
+   "n": "Jugnauth, Tyson",
+   "t": "WAS",
+   "nhl": "SEA",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2022,
+    4,
+    100
+   ]
+  },
+  {
+   "k": "delmastro|ethan",
+   "n": "Del Mastro, Ethan",
+   "t": "WAS",
+   "nhl": "CHI",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "duran|riley",
+   "n": "Duran, Riley",
+   "t": "WAS",
+   "nhl": "BOS",
+   "age": 24,
+   "pos": "CR",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "berard|brett",
+   "n": "Berard, Brett",
+   "t": "WAS",
+   "nhl": "MON",
+   "age": 24,
+   "pos": "LR",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "cloutier|louka",
+   "n": "Cloutier, Louka",
+   "t": "WAS",
+   "nhl": "COL",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2024,
+    5,
+    132
+   ]
+  },
+  {
+   "k": "zellers|will",
+   "n": "Zellers, Will",
+   "t": "WAS",
+   "nhl": "BOS",
+   "age": 20,
+   "pos": "LR",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    76
+   ]
+  },
+  {
+   "k": "kiiskinen|jesse",
+   "n": "Kiiskinen, Jesse",
+   "t": "WAS",
+   "nhl": "DET",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    68
+   ]
+  },
+  {
+   "k": "thompson|aidan",
+   "n": "Thompson, Aidan",
+   "t": "WAS",
+   "nhl": "NYR",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2022,
+    3,
+    90
+   ]
+  },
+  {
+   "k": "bump|alex",
+   "n": "Bump, Alex",
+   "t": "WAS",
+   "nhl": "PHA",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.2,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2022,
+    5,
+    133
+   ]
+  },
+  {
+   "k": "hinds|tyson",
+   "n": "Hinds, Tyson",
+   "t": "WAS",
+   "nhl": "ANA",
+   "age": 23,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "halliday|stephen",
+   "n": "Halliday, Stephen",
+   "t": "WAS",
+   "nhl": "OTT",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2022,
+    4,
+    104
+   ]
+  },
+  {
+   "k": "orourke|ryan",
+   "n": "O'Rourke, Ryan",
+   "t": "WAS",
+   "nhl": "MIN",
+   "age": 24,
+   "pos": "D",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "hughes|tj",
+   "n": "Hughes, TJ",
+   "t": "WAS",
+   "nhl": "COL",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "wang|haoxi",
+   "n": "Wang, Haoxi",
+   "t": "WAS",
+   "nhl": "SJ",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "limatov|kurvin",
+   "n": "Limatov, Kurvin",
+   "t": "WAS",
+   "nhl": "CAR",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": true,
+   "dr": [
+    2025,
+    3,
+    67
+   ]
+  },
+  {
+   "k": "smith|gabe",
+   "n": "Smith, Gabe",
+   "t": "WAS",
+   "nhl": "UTA",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2024,
+    4,
+    103
+   ]
+  },
+  {
+   "k": "lavoie|tomas",
+   "n": "Lavoie, Tomas",
+   "t": "WAS",
+   "nhl": "UTA",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    89
+   ]
+  },
+  {
+   "k": "mynio|sawyer",
+   "n": "Mynio, Sawyer",
+   "t": "WAS",
+   "nhl": "VAN",
+   "age": 21,
+   "pos": "D",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    89
+   ]
+  },
+  {
+   "k": "gill|justin",
+   "n": "Gill, Justin",
+   "t": "WAS",
+   "nhl": "",
+   "age": 22,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    5,
+    145
+   ]
+  },
+  {
+   "k": "chromiak|martin",
+   "n": "Chromiak, Martin",
+   "t": "WAS",
+   "nhl": "LA",
+   "age": 24,
+   "pos": "LR",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "robidas|justin",
+   "n": "Robidas, Justin",
+   "t": "WAS",
+   "nhl": "CAR",
+   "age": 23,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": null
+  },
+  {
+   "k": "daoust|phillipe",
+   "n": "Daoust, Phillipe",
+   "t": "WAS",
+   "nhl": "",
+   "age": 24,
+   "pos": "LC",
+   "sal": 0.1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "martone|porter",
+   "n": "Martone, Porter",
+   "t": "WER",
+   "nhl": "PHA",
+   "age": 19,
+   "pos": "R",
+   "sal": 1.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    6
+   ]
+  },
+  {
+   "k": "rudolph|daxon",
+   "n": "Rudolph, Daxon",
+   "t": "WER",
+   "nhl": "BUF",
+   "age": 18,
+   "pos": "D",
+   "sal": 1.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    4
+   ]
+  },
+  {
+   "k": "brandseggnygard|michael",
+   "n": "Brandsegg-Nygard, Michael",
+   "t": "WER",
+   "nhl": "DET",
+   "age": 20,
+   "pos": "R",
+   "sal": 1.25,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    15
+   ]
+  },
+  {
+   "k": "barlow|colby",
+   "n": "Barlow, Colby",
+   "t": "WER",
+   "nhl": "WPG",
+   "age": 21,
+   "pos": "L",
+   "sal": 1.25,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    18
+   ]
+  },
+  {
+   "k": "solberg|stian",
+   "n": "Solberg, Stian",
+   "t": "WER",
+   "nhl": "ANA",
+   "age": 20,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    23
+   ]
+  },
+  {
+   "k": "vanacker|marek",
+   "n": "Vanacker, Marek",
+   "t": "WER",
+   "nhl": "CHI",
+   "age": 20,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    27
+   ]
+  },
+  {
+   "k": "stenberg|otto",
+   "n": "Stenberg, Otto",
+   "t": "WER",
+   "nhl": "STL",
+   "age": 21,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    25
+   ]
+  },
+  {
+   "k": "reid|cameron",
+   "n": "Reid, Cameron",
+   "t": "WER",
+   "nhl": "NSH",
+   "age": 19,
+   "pos": "D",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    1,
+    21
+   ]
+  },
+  {
+   "k": "spence|malcolm",
+   "n": "Spence, Malcolm",
+   "t": "WER",
+   "nhl": "NYR",
+   "age": 19,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    43
+   ]
+  },
+  {
+   "k": "lagerberghoen|jonas",
+   "n": "Lagerberg Hoen, Jonas",
+   "t": "WER",
+   "nhl": "OTT",
+   "age": 18,
+   "pos": "R",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    25
+   ]
+  },
+  {
+   "k": "nordmark|marcus",
+   "n": "Nordmark, Marcus",
+   "t": "WER",
+   "nhl": "ANA",
+   "age": 18,
+   "pos": "L",
+   "sal": 1,
+   "exp": "2031",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    28
+   ]
+  },
+  {
+   "k": "mcgroarty|rutger",
+   "n": "McGroarty, Rutger",
+   "t": "WER",
+   "nhl": "PIT",
+   "age": 22,
+   "pos": "LCR",
+   "sal": 1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    14
+   ]
+  },
+  {
+   "k": "but|danil",
+   "n": "But, Danil",
+   "t": "WER",
+   "nhl": "UTA",
+   "age": 21,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    12
+   ]
+  },
+  {
+   "k": "mews|henry",
+   "n": "Mews, Henry",
+   "t": "WER",
+   "nhl": "CGY",
+   "age": 20,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    74
+   ]
+  },
+  {
+   "k": "beaudoin|cole",
+   "n": "Beaudoin, Cole",
+   "t": "WER",
+   "nhl": "NYR",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    1,
+    24
+   ]
+  },
+  {
+   "k": "vinni|eemil",
+   "n": "Vinni, Eemil",
+   "t": "WER",
+   "nhl": "EDM",
+   "age": 20,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    64
+   ]
+  },
+  {
+   "k": "lamoureux|maveric",
+   "n": "Lamoureux, Maveric",
+   "t": "WER",
+   "nhl": "UTA",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2022,
+    1,
+    29
+   ]
+  },
+  {
+   "k": "czata|ethan",
+   "n": "Czata, Ethan",
+   "t": "WER",
+   "nhl": "TB",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    56
+   ]
+  },
+  {
+   "k": "ivankovic|jack",
+   "n": "Ivankovic, Jack",
+   "t": "WER",
+   "nhl": "NSH",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    58
+   ]
+  },
+  {
+   "k": "fondrk|conrad",
+   "n": "Fondrk, Conrad",
+   "t": "WER",
+   "nhl": "NJ",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    50
+   ]
+  },
+  {
+   "k": "valentini|adam",
+   "n": "Valentini, Adam",
+   "t": "WER",
+   "nhl": "UTA",
+   "age": 18,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    96
+   ]
+  },
+  {
+   "k": "boilard|raoul",
+   "n": "Boilard, Raoul",
+   "t": "WER",
+   "nhl": "NYR",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    4,
+    119
+   ]
+  },
+  {
+   "k": "pillar|josh",
+   "n": "Pillar, Josh",
+   "t": "WER",
+   "nhl": "",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "boumediene|sascha",
+   "n": "Boumediene, Sascha",
+   "t": "WER",
+   "nhl": "WPG",
+   "age": 19,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "lafreniere|tommy",
+   "n": "Lafreniere, Tommy",
+   "t": "WER",
+   "nhl": "EDM",
+   "age": 19,
+   "pos": "C",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    83
+   ]
+  },
+  {
+   "k": "bartholdsson|nils",
+   "n": "Bartholdsson, Nils",
+   "t": "WER",
+   "nhl": "BOS",
+   "age": 18,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2032",
+   "nofhl": true,
+   "dr": [
+    2026,
+    3,
+    88
+   ]
+  },
+  {
+   "k": "vanek|blake",
+   "n": "Vanek, Blake",
+   "t": "WER",
+   "nhl": "OTT",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.5,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    3,
+    93
+   ]
+  },
+  {
+   "k": "bloom|joshua",
+   "n": "Bloom, Joshua",
+   "t": "WER",
+   "nhl": "EDM",
+   "age": 23,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ludtke|tanner",
+   "n": "Ludtke, Tanner",
+   "t": "WER",
+   "nhl": "",
+   "age": 21,
+   "pos": "LCR",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": [
+    2023,
+    3,
+    81
+   ]
+  },
+  {
+   "k": "genborg|eddie",
+   "n": "Genborg, Eddie",
+   "t": "WER",
+   "nhl": "DET",
+   "age": 19,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2025,
+    2,
+    44
+   ]
+  },
+  {
+   "k": "piiparinen|juho",
+   "n": "Piiparinen, Juho",
+   "t": "WER",
+   "nhl": "VGK",
+   "age": 18,
+   "pos": "D",
+   "sal": 0.3,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    1,
+    29
+   ]
+  },
+  {
+   "k": "mayorov|maxim",
+   "n": "Mayorov, Maxim",
+   "t": "WER",
+   "nhl": "DAL",
+   "age": 22,
+   "pos": "G",
+   "sal": 0.2,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2022,
+    5,
+    147
+   ]
+  },
+  {
+   "k": "vandenberg|thomas",
+   "n": "Vandenberg, Thomas",
+   "t": "WER",
+   "nhl": "LA",
+   "age": 18,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2033",
+   "nofhl": true,
+   "dr": [
+    2026,
+    4,
+    103
+   ]
+  }
+ ]
+}

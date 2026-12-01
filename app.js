@@ -1,0 +1,512 @@
+// FHL prospect report: loads roster + stats JSON, scores every prospect in the browser,
+// and (optionally) asks Claude to re-assess the picks with the viewer's own API key.
+
+const SDK_URL = "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.8.0/+esm";
+const MODEL = "claude-opus-5-5";
+const LS_KEY = "fhl.anthropicKey";
+const LS_AI = "fhl.aiTakes.v2";
+const LS_TEAMAI = "fhl.teamAnalysis.v1";
+const LS_MINE = "fhl.myTeam";
+const CONCURRENCY = 4;
+const VALUE_SCALE = 2; // value gap (in standard deviations) × this, rounded, clamped to −5..+5
+const HOT_PE_JUMP = 6;
+const AGE_OUT = 24;   // prospects lose prospect status at this age
+const MAX_SAL = 1.75; // top prospect salary; "cap room" = how far under it a player sits
+const W_CAP = 0.4, W_RUNWAY = 0.4; // weight of cap room and years-to-24 in the target score (Dan, Dec 1)
+const W_RUNWAY_VAL = 0.3;            // and of years-to-24 in the value score // NHL PE points gained since the comparison date that counts as "hot"
+
+// League strength (NHL equivalency) factors and short labels.
+const F = { NHL: 1, KHL: .77, SHL: .57, Liiga: .43, DEL: .5, AHL: .39, HockeyAllsvenskan: .3, VHL: .3, NCAA: .21, ECHL: .2,
+  OHL: .14, WHL: .14, QMJHL: .11, USHL: .12, MHL: .12, "U20 Nationell": .08, "U20 SM-sarja": .08, NTDP: .12 };
+const SH = { HockeyAllsvenskan: "Allsvenskan", "U20 Nationell": "J20", "U20 SM-sarja": "U20" };
+const PRO = ["AHL", "KHL", "SHL", "Liiga", "DEL"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nm = n => { const [l, f] = n.split(",").map(s => s.trim()); return f ? f + " " + l : l; };
+const f2 = v => v == null || isNaN(v) ? "–" : Number(v).toFixed(2);
+const lgName = lg => SH[lg] || lg;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const fmtDate = iso => { if (!iso) return "–"; const d = new Date(iso.length <= 10 ? iso + "T12:00:00" : iso); return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
+const fmtWhen = iso => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+
+let ROSTER, STATS, NOTES, HIST, AI = null, TEAMAI = {}, M = null;
+
+// ---------- data ----------
+async function getJSON(path, optional = false) {
+  const r = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) { if (optional) return null; throw new Error(`${path}: ${r.status}`); }
+  return r.json();
+}
+async function loadAll() {
+  [ROSTER, STATS, NOTES, HIST] = await Promise.all([getJSON("data/players.json").then(noD), getJSON("data/stats.json"), getJSON("data/notes.json"), getJSON("data/history.json", true)]);
+  HIST = HIST || { dates: {} };
+  try { AI = JSON.parse(store.get(LS_AI) || "null"); } catch { AI = null; }
+  try { TEAMAI = JSON.parse(store.get(LS_TEAMAI) || "{}"); } catch { TEAMAI = {}; }
+}
+const MINE = () => store.get(LS_MINE) || ROSTER.teams.find(t => t.mine)?.code || ROSTER.teams[0].code;
+const teamOf = code => ROSTER.teams.find(t => t.code === code);
+
+// ---------- scoring ----------
+const grpOf = p => p.pos.includes("G") ? "G" : /D/.test(p.pos) ? "D" : "F";
+// Dan asked to drop defensemen from the report entirely (Dec 1).
+const noD = r => ({ ...r, players: r.players.filter(p => grpOf(p) !== "D") });
+function rate(p, st) {
+  st = st || { cur: [], prv: [] };
+  const grp = grpOf(p);
+  const cur = (st.cur || []).filter(l => (F[l.lg] != null || l.w != null) && l.gp);
+  const prv = (st.prv || []).filter(l => F[l.lg] != null && l.p != null && l.gp).sort((a, b) => b.gp - a.gp)[0] || null;
+  let tot = 0, wt = 0, key = null, keyW = -1;
+  for (const l of cur) {
+    if (l.w != null || F[l.lg] == null) continue;
+    const ppg = l.lg === "NHL" && l.fp != null ? (l.fp / l.gp) * 0.9 : (l.p / l.gp) * F[l.lg];
+    tot += ppg * l.gp; wt += l.gp;
+    const w = l.gp * F[l.lg]; if (w > keyW) { keyW = w; key = l; }
+  }
+  if (!key && cur.length) key = cur.slice().sort((a, b) => b.gp - a.gp)[0];
+  let e = wt ? tot / wt : null;
+  const eRaw = wt >= 8 ? e : null; // unblended pace, only with a real sample
+  if (e != null && wt < 8 && prv) { const pe = (prv.p / prv.gp) * F[prv.lg]; e = (e * wt + pe * 8) / (wt + 8); }
+  const proj = (e || 0) * 82;
+  const agef = 1 + 0.12 * Math.max(0, 21 - p.age);
+  const ped = p.dr ? 30 / Math.sqrt(p.dr[2]) : 0;
+  const has = cur.length > 0 && e != null;
+  let s = proj * agef + ped;
+  if (!has) s = ped * 0.5 + p.sal * 3;
+  const prvE = prv ? (prv.p / prv.gp) * F[prv.lg] : null;
+  const runway = Math.max(0, AGE_OUT - p.age), capRoom = Math.max(0, MAX_SAL - p.sal);
+  return { ...p, grp, cur, prv, key, e, eRaw, prvE, proj, perf: proj * agef, ped, has, s, runway, capRoom };
+}
+function zs(xs) { if (!xs.length) return () => 0; const m = xs.reduce((a, b) => a + b, 0) / xs.length; const sd = Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length) || 1; return x => (x - m) / sd; }
+// Forwards only (defensemen are left out); goalies get no value score.
+function score(statsMap) {
+  const all = ROSTER.players.map(p => rate(p, statsMap[p.k]));
+  for (const g of ["F"]) {
+    const pool = all.filter(x => x.grp === g);
+    const zt = zs(pool.map(x => x.s)), zc = zs(pool.map(x => x.capRoom)), zr = zs(pool.map(x => x.runway));
+    pool.forEach(x => x.T = zt(x.s) + W_CAP * zc(x.capRoom) + W_RUNWAY * zr(x.runway));
+    const el = pool.filter(x => x.has);
+    const zp = zs(el.map(x => x.perf)), zsal = zs(el.map(x => x.sal)), zped = zs(el.map(x => x.ped));
+    el.forEach(x => { x.gap = zp(x.perf) - (0.5 * zsal(x.sal) + 0.5 * zped(x.ped)) + W_RUNWAY_VAL * zr(x.runway); x.deg = clamp(Math.round(x.gap * VALUE_SCALE), -5, 5); });
+  }
+  return all;
+}
+function compareDate() {
+  const ds = Object.keys(HIST.dates || {}).filter(d => d < STATS.asof).sort();
+  if (!ds.length) return null;
+  const target = daysBetween("2000-01-01", STATS.asof) - 30;
+  return ds.reduce((best, d) => Math.abs(daysBetween("2000-01-01", d) - target) < Math.abs(daysBetween("2000-01-01", best) - target) ? d : best, ds[0]);
+}
+function runModel() {
+  const all = score(STATS.players);
+  const byK = Object.fromEntries(all.map(x => [x.k, x]));
+  const cmp = compareDate();
+  if (cmp) {
+    const snap = HIST.dates[cmp];
+    const old = score(Object.fromEntries(Object.entries(STATS.players).map(([k, v]) => [k, { cur: snap[k] || [], prv: v.prv }])));
+    for (const o of old) {
+      const x = byK[o.k];
+      if (!x.has || !o.has || x.grp === "G") continue;
+      const gpNow = x.cur.reduce((a, l) => a + l.gp, 0), gpOld = o.cur.reduce((a, l) => a + l.gp, 0);
+      if (gpNow > gpOld) x.dPE = x.proj - o.proj;
+    }
+  }
+  for (const x of all) {
+    x.pe = x.has && x.grp !== "G" ? Math.round(x.proj) : null;
+    x.tier = tier(x); x.eta = eta(x);
+    x.up = Number(String(x.exp).slice(0, 4)) <= seasonEnd() + 1;
+    x.hot = x.grp !== "G" && x.has && (x.dPE != null ? x.dPE >= HOT_PE_JUMP : (x.prvE && x.eRaw != null && x.eRaw >= x.prvE * 1.3 && x.eRaw - x.prvE >= .08));
+    x.team = teamOf(x.t);
+  }
+  const byTeam = {};
+  for (const t of ROSTER.teams) {
+    const ps = all.filter(x => x.t === t.code);
+    const sk = ps.filter(x => x.grp !== "G").sort((a, b) => b.T - a.T);
+    const el = ps.filter(x => x.gap != null).sort((a, b) => b.gap - a.gap);
+    const under = el.filter(x => x.gap > 0).slice(0, 3);
+    const over = el.filter(x => x.gap < 0).reverse().slice(0, 3);
+    byTeam[t.code] = { team: t, ps, sk, top: sk.slice(0, 3), under, over };
+  }
+  return { all, byK, byTeam, cmp };
+}
+const seasonEnd = () => Number(String(ROSTER.season || "20262027").slice(4));
+function tier(x) {
+  if (x.pe == null) return null;
+  const p = x.pe;
+  return p >= 60 ? "1st-line F" : p >= 45 ? "Top-6 F" : p >= 30 ? "Middle-6 F" : p >= 15 ? "Bottom-6 F" : "Depth F";
+}
+function eta(x) {
+  const nhl = x.cur.find(l => l.lg === "NHL");
+  if (nhl && nhl.gp >= 10) return "Now";
+  if (nhl) return "<1 yr";
+  if (!x.has) return x.age >= 21 ? "1–2 yrs" : "3+ yrs";
+  if (x.cur.some(l => PRO.includes(l.lg))) return x.age >= 21 || x.e > .35 ? "1 yr" : "1–2 yrs";
+  return x.age <= 19 ? "3+ yrs" : "2 yrs";
+}
+
+// ---------- picks + takes (Claude's if present, else default) ----------
+function picks(code) {
+  const m = M.byTeam[code], ai = AI?.teams?.[code];
+  if (!ai) return m;
+  const find = n => m.ps.find(x => x.n === n);
+  const fill = (list, base, n, skip = []) => { const out = (list || []).map(x => find(x.name)).filter(x => x && !skip.includes(x)); for (const x of base) if (out.length < n && !out.includes(x) && !skip.includes(x)) out.push(x); return out.slice(0, n); };
+  const under = fill(ai.under, m.under, 3);
+  return { ...m, top: fill(ai.top, m.top, 3), under, over: fill(ai.over, m.over, 3, under) };
+}
+function aiFor(code, n) {
+  const ai = AI?.teams?.[code]; if (!ai) return null;
+  for (const slot of ["top", "under", "over"]) { const t = (ai[slot] || []).find(x => x.name === n); if (t) return t; }
+  return null;
+}
+function take(slot, code, p, i = 0) {
+  const ai = AI?.teams?.[code];
+  if (ai) { const t = (ai[slot] || []).find(x => x.name === p.n) || aiFor(code, p.n); if (t) return { text: t.take, src: "ai" }; }
+  const stale = STATS.asof > NOTES.asof;
+  if (NOTES.top[p.n] && slot === "top") return { text: NOTES.top[p.n], src: stale ? "old" : "" };
+  if (slot !== "top" && NOTES[slot]?.[code]?.[0] === p.n) return { text: NOTES[slot][code][1], src: stale ? "old" : "" };
+  if (NOTES.top[p.n]) return { text: NOTES.top[p.n], src: stale ? "old" : "" };
+  return { text: autoTake(p), src: "auto" };
+}
+const comp = x => aiFor(x.t, x.n)?.comp || null;
+function autoTake(p) {
+  const l = p.key;
+  if (!l) return `No games yet this season. ${p.dr ? `A ${p.dr[0]} pick at #${p.dr[2]}` : "Undrafted"} on ${f2(p.sal)} through ${p.exp}.`;
+  const line = l.fp != null && l.w == null ? `${l.fp} FHL pts in ${l.gp} NHL games` : l.w != null ? `${l.w} wins in ${l.gp} ${lgName(l.lg)} games` : `${l.p} pts in ${l.gp} ${lgName(l.lg)} games`;
+  return `${line} at ${p.age}, on ${f2(p.sal)} through ${p.exp}.`;
+}
+
+// ---------- small render helpers ----------
+const ICON = {
+  up: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 11 9H1z" fill="currentColor"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10 1 3h10z" fill="currentColor"/></svg>',
+  even: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.2" fill="currentColor"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5-1.5 5-1.5 7.5A2.5 2.5 0 0 0 13 12c1.4 0 2.3-1 2.3-2.6 2.3 1.7 3.7 4.3 3.7 7A7 7 0 1 1 5 16.4C5 11.7 10 9 12 2z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
+const vchip = x => x.deg == null ? `<span class="vchip na" title="No games yet, so no value score">–</span>`
+  : `<span class="vchip ${x.deg > 0 ? "pos" : x.deg < 0 ? "neg" : "zero"}" title="Value ${x.deg > 0 ? "+" : ""}${x.deg}: ${x.deg > 0 ? "under-valued" : x.deg < 0 ? "over-valued" : "fairly priced"}" aria-label="Value ${x.deg > 0 ? "plus " : x.deg < 0 ? "minus " : ""}${Math.abs(x.deg)}, ${x.deg > 0 ? "under-valued" : x.deg < 0 ? "over-valued" : "fairly priced"}">${ICON[x.deg > 0 ? "up" : x.deg < 0 ? "down" : "even"]}${x.deg > 0 ? "+" : ""}${x.deg}</span>`;
+const trend = x => x.dPE == null ? "" : `<span class="trend ${x.dPE >= 0 ? "pos" : "neg"}" title="NHL PE change since ${esc(fmtDate(M.cmp))}">${x.dPE >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(x.dPE))}</span>`;
+const pills = x => `${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}${x.up ? `<span class="pill cu" title="Contract expires ${esc(x.exp)}">${ICON.clock}Contract up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.team?.mine ? '<span class="pill mine">Yours</span>' : ""}`;
+const lineTxt = l => l.fp != null && l.w == null ? `<span class="lg">NHL</span> ${l.fp} FHL pts in ${l.gp} GP · ${f2(l.fp / l.gp)}/gp`
+  : l.w != null ? `<span class="lg">${esc(lgName(l.lg))}</span> ${l.gp} GP · ${l.w} W · ${l.sv != null ? Number(l.sv).toFixed(3).replace(/^0/, "") : "–"} sv%`
+  : `<span class="lg">${esc(lgName(l.lg))}</span> ${l.gp} GP · ${l.g}-${l.a}-${l.p} · ${f2(l.p / l.gp)}/gp`;
+const keyTxt = x => !x.key ? "No games yet" : x.key.fp != null && x.key.w == null ? `NHL ${f2(x.key.fp / x.key.gp)} FHL/gp` : x.key.w != null ? `${lgName(x.key.lg)} ${x.key.w} W in ${x.key.gp}` : `${lgName(x.key.lg)} ${x.key.p} in ${x.key.gp}`;
+const drs = p => p.dr ? `${p.dr[0]} R${p.dr[1]} #${p.dr[2]}` : "Undrafted";
+const contract = x => `<span class="${x.up ? "hl-up" : ""}">${f2(x.sal)} thru ${esc(x.exp)}</span>`;
+const facts = p => `<div class="facts"><span>${esc(p.pos)} · ${esc(p.nhl || "unsigned")}</span><span>age ${p.age} · ${p.runway} yr${p.runway === 1 ? "" : "s"} to ${AGE_OUT}</span><span>${esc(drs(p))}</span>${contract(p)}</div>`;
+const pe = x => x.pe == null ? "" : `<span class="pe" title="NHL performance expectation: projected FHL points per 82 NHL games at this season's league-adjusted pace">NHL PE <b>${x.pe}</b> · ${esc(x.tier)}</span>`;
+const stats = (p, showPrv) => `<div class="stat">${p.cur.length ? p.cur.map(l => `<div class="${l === p.key && p.cur.length > 1 ? "key" : l === p.key ? "key solo" : ""}">${lineTxt(l)}</div>`).join("") : "<div>No games yet this season</div>"}${showPrv && p.prv ? `<div class="last">last yr ${esc(lgName(p.prv.lg))} ${p.prv.p} pts in ${p.prv.gp}</div>` : ""}</div>`;
+const extras = x => { const c = comp(x); const bits = [pe(x), `<span>ETA ${esc(x.eta)}</span>`, c ? `<span>Comp: ${esc(c)}</span>` : "", trend(x)].filter(Boolean); return `<div class="xtra">${bits.join("")}</div>`; };
+const say = t => `<p class="say">${esc(t.text)}${t.src === "ai" ? ' <span class="src ai">Claude</span>' : t.src === "old" ? ` <span class="src">take from ${esc(fmtDate(NOTES.asof))}</span>` : ""}</p>`;
+const tlink = x => `<a class="tl" href="#t-${esc(x.t)}">${esc(x.team?.name || x.t)}</a>`;
+function playerBlock(x, slot, code, idx, showPrv = true) {
+  return `<div class="p"><span class="i">${idx}</span><div>
+    <div class="nm"><b>${esc(nm(x.n))}</b>${vchip(x)}${pills(x)}</div>${facts(x)}${stats(x, showPrv)}${extras(x)}${say(take(slot, code, x))}</div></div>`;
+}
+
+// ---------- views ----------
+function render() {
+  M = runModel();
+  $("eb").textContent = `FHL 2026–27 · ${ROSTER.week}`;
+  renderStatus();
+  renderLeague(); renderTeams(); renderMine();
+  $("foot").textContent = "Value score (−5 to +5): output this season, adjusted for league strength and age, against salary and draft slot, plus years left before the player ages out at 24. Targets also favor players further under the 1.75 salary maximum and with more prospect years left. Defensemen are left out of the report; goalies and players with no games get no value score. NHL PE is projected FHL points per 82 NHL games at this season's league-adjusted pace. ETA is an estimate from league, games and age. NHL lines show FHL points (G + A, +1 for each PP, SH or game-winning goal); other leagues show G-A-P. Contract up means it expires within the next two seasons. Stats from NHL.com, refreshed daily.";
+}
+function listRow(x, i, opts = {}) {
+  const c = comp(x);
+  return `<li><a href="#t-${esc(x.t)}" class="lr">
+    <span class="rk">${i + 1}</span>
+    <span class="lm"><span class="l1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.team?.mine ? `<span class="pill mine">${opts.bait ? "Yours · trade bait" : "Yours"}</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}</span>
+    <span class="l2">${esc(x.team?.name)} · ${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · ETA ${esc(x.eta)}</span>
+    <span class="l3"><span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""}${c ? ` · comp ${esc(c)}` : ""}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></span></a></li>`;
+}
+function renderLeague() {
+  const others = M.all.filter(x => !x.team?.mine && x.grp !== "G");
+  const targets = others.slice().sort((a, b) => b.T - a.T);
+  const vals = M.all.filter(x => x.gap != null);
+  const under = vals.slice().sort((a, b) => b.gap - a.gap).slice(0, 10);
+  const over = vals.slice().sort((a, b) => a.gap - b.gap).slice(0, 10);
+  // Month-over-month change once the stats job has history; until then, this season vs last.
+  const useHist = M.all.some(x => x.dPE != null);
+  const mv = x => useHist ? x.dPE : (x.grp !== "G" && x.prvE != null && x.eRaw != null ? (x.eRaw - x.prvE) * 82 : null);
+  const movers = M.all.filter(x => mv(x) != null);
+  const up = movers.slice().sort((a, b) => mv(b) - mv(a)).filter(x => mv(x) > 0).slice(0, 5);
+  const dn = movers.slice().sort((a, b) => mv(a) - mv(b)).filter(x => mv(x) < 0).slice(0, 5);
+  const mvRow = (x, i) => listRow(x, i).replace('<span class="l3">', `<span class="l3"><span class="trend ${mv(x) >= 0 ? "pos" : "neg"}">${mv(x) >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(mv(x)))} PE</span> · `);
+  const top = targets[0];
+  $("v-league").innerHTML = `
+  <section class="hero" aria-labelledby="h-top"><div class="hero-l"><div class="lab" id="h-top">Top target in the league</div>
+    <h2>${esc(nm(top.n))}</h2><div class="meta">${tlink(top)} · GM ${esc(top.team.gm)}</div></div>
+    <div class="hero-r"><div class="nm">${vchip(top)}${pills(top)}</div>${facts(top)}${stats(top, true)}${extras(top)}${say(take("top", top.t, top))}</div></section>
+  <div class="grid2">
+    <section class="col"><h3>Top 10 targets</h3><p class="hint">Best forward prospects on other teams.</p><ol>${targets.slice(0, 10).map((x, i) => listRow(x, i)).join("")}</ol></section>
+    <section class="col"><h3>Biggest movers</h3>${useHist ? `<p class="hint">Change in NHL PE since ${esc(fmtDate(M.cmp))} (${daysBetween(M.cmp, STATS.asof)} days).${daysBetween(M.cmp, STATS.asof) < 21 ? " The daily stats job builds this up to a full month." : ""}</p>` : '<p class="hint">This season\'s league-adjusted pace against last season\'s (8+ games). Switches to the past month once the daily stats job has a few weeks of history.</p>'}
+      ${up.length ? `<div class="lab good">Risers</div><ol>${up.map(mvRow).join("")}</ol>` : ""}
+      ${dn.length ? `<div class="lab bad">Fallers</div><ol>${dn.map(mvRow).join("")}</ol>` : ""}
+      ${!up.length && !dn.length ? '<p class="empty">No movement to show yet.</p>' : ""}</section>
+    <section class="col u"><h3>${ICON.up} Top 10 under-valued</h3><p class="hint">Producing above their salary and draft slot. Yours are trade bait.</p><ol>${under.map((x, i) => listRow(x, i, { bait: true })).join("")}</ol></section>
+    <section class="col o"><h3>${ICON.down} Top 10 over-valued</h3><p class="hint">Salary or draft slot well above their output.</p><ol>${over.map((x, i) => listRow(x, i)).join("")}</ol></section>
+  </div>`;
+}
+function renderTeams() {
+  const teams = ROSTER.teams;
+  $("rail").innerHTML = teams.map(t => `<a href="#t-${esc(t.code)}">${esc(t.name)}</a>`).join("");
+  $("teamlist").innerHTML = teams.map(t => {
+    const pk = picks(t.code);
+    const vbox = (k, label, list) => list.length ? `<div class="vgrp ${k}"><div class="tag">${k === "under" ? ICON.up : ICON.down}${label}</div>${list.map((p, i) => `<div class="v">
+      <div class="nm"><b>${esc(nm(p.n))}</b>${vchip(p)}${pills(p)}</div>${facts(p)}${stats(p, false)}${extras(p)}${say(take(k, t.code, p, i))}</div>`).join("")}</div>` : "";
+    return `<section class="team" id="t-${esc(t.code)}">
+  <div class="th"><h2><span class="rk">#${t.rank}</span>${esc(t.name)}${t.mine ? ' <span class="pill mine">Yours</span>' : ""}</h2><span class="meta">GM ${esc(t.gm)}</span></div>
+  <div class="sec"><div class="lab">${t.mine ? "Your top 3 prospects" : "Top 3 targets"}</div>
+  ${pk.top.map((p, i) => playerBlock(p, "top", t.code, i + 1)).join("")}</div>
+  <div class="vc">${vbox("under", t.mine ? "Under-valued · trade bait" : "Under-valued", pk.under)}${vbox("over", "Over-valued", pk.over)}</div>
+</section>`;
+  }).join("");
+}
+function renderMine() {
+  const code = MINE(), t = teamOf(code), m = M.byTeam[code];
+  const ps = m.ps.slice().sort((a, b) => (b.grp !== "G") - (a.grp !== "G") || (b.T ?? -9) - (a.T ?? -9));
+  const hot = ps.filter(x => x.hot);
+  const ups = ps.filter(x => x.up);
+  const ta = TEAMAI[code];
+  $("v-mine").innerHTML = `
+  <div class="mine-h">
+    <label class="sel">Team <select id="minesel">${ROSTER.teams.map(x => `<option value="${esc(x.code)}"${x.code === code ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <button class="btn" id="analyze" type="button">${ICON.fire.replace('aria-hidden="true"', 'aria-hidden="true" class="ic"')}<span>Analyze with Claude</span></button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>${ps.length}</b><span>prospects</span></div>
+    <div class="kpi hot"><b>${hot.length}</b><span>hot</span></div>
+    <div class="kpi"><b>${ps.filter(x => x.deg > 0).length}</b><span>under-valued</span></div>
+    <div class="kpi"><b>${ps.filter(x => x.deg < 0).length}</b><span>over-valued</span></div>
+    <div class="kpi"><b>${ups.length}</b><span>contracts up</span></div>
+  </div>
+  ${ta ? `<section class="col analysis"><h3>Claude's read on ${esc(t.name)}</h3><p class="hint">${esc(fmtWhen(ta.at))}</p><p>${esc(ta.summary)}</p>${ta.moves?.length ? `<ul class="moves">${ta.moves.map(mv => `<li><span class="act ${esc(mv.action)}">${esc(mv.action)}</span> <b>${esc(nm(mv.name))}</b> ${esc(mv.why)}</li>`).join("")}</ul>` : ""}</section>` : ""}
+  <section class="col alert"><h3>${ICON.fire} Hot prospect alerts</h3>
+    ${hot.length ? `<ul class="alerts">${hot.map(x => `<li><b>${esc(nm(x.n))}</b> ${esc(x.pos)}, ${x.age}: ${esc(keyTxt(x))}${x.dPE != null ? `, NHL PE up ${Math.round(x.dPE)} since ${esc(fmtDate(M.cmp))}` : x.prvE && x.eRaw ? `, ${Math.round((x.eRaw / x.prvE - 1) * 100)}% above last year's league-adjusted pace` : ""}.</li>`).join("")}</ul>` : '<p class="empty">No one is heating up right now.</p>'}
+  </section>
+  <section class="col"><h3>Whole prospect list</h3><p class="hint">Sorted by target score. Tap a row for stats.</p>
+  <div class="roster">${ps.map(x => `<details class="rr${x.hot ? " is-hot" : ""}"><summary>
+    <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}</span>
+    <span class="rm">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></summary>
+    <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", code, x))}</div></details>`).join("")}</div></section>`;
+  $("minesel").addEventListener("change", e => { store.set(LS_MINE, e.target.value); renderMine(); });
+  $("analyze").addEventListener("click", analyzeTeam);
+}
+function renderStatus() {
+  const bits = [`<span>Stats through <b>${esc(fmtDate(STATS.asof))}</b></span>`];
+  bits.push(AI?.at ? `<span>Takes by <b>Claude</b>, ${esc(fmtWhen(AI.at))}</span>` : `<span>Takes from the <b>${esc(fmtDate(NOTES.asof))}</b> report</span>`);
+  if (!store.get(LS_KEY)) bits.push(`<span>No AI key yet</span>`);
+  const gh = ghRepo();
+  if (gh) bits.push(`<span><a href="https://github.com/${gh}/actions/workflows/stats.yml" target="_blank" rel="noopener" style="color:inherit">Stats job</a></span>`);
+  $("status").innerHTML = bits.join("");
+}
+function ghRepo() {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (!m) return null;
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  return repo ? `${m[1]}/${repo}` : `${m[1]}/${m[1]}.github.io`;
+}
+
+// ---------- tabs ----------
+function route() {
+  const h = location.hash.slice(1);
+  const tab = h === "mine" ? "mine" : h === "teams" || h.startsWith("t-") ? "teams" : "league";
+  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.dataset.tab === tab);
+  for (const v of ["league", "teams", "mine"]) $("v-" + v).hidden = v !== tab;
+  $("railnav").hidden = tab !== "teams";
+  if (h.startsWith("t-")) requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  if (location.hash.slice(1) !== b.dataset.tab) history.pushState(null, "", "#" + b.dataset.tab);
+  route(); window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 4 });
+}));
+window.addEventListener("hashchange", route);
+
+// ---------- progress ----------
+function prog(msg, err = false) { const el = $("prog"); el.textContent = msg || ""; el.classList.toggle("on", !!msg); el.classList.toggle("err", err); }
+function busy(on) { const b = $("refresh"); b.disabled = on; b.classList.toggle("spin", on); b.querySelector("span").textContent = on ? "Refreshing…" : "Refresh"; }
+
+// ---------- key dialog ----------
+function askKey(reason) {
+  return new Promise(resolve => {
+    const dlg = $("keydlg"), has = !!store.get(LS_KEY);
+    $("keywhy").textContent = reason || (has ? "A key is saved in this browser. Paste a new one to replace it, or remove it." : "Refresh asks Claude to re-read every team and update the value picks and takes. Add an Anthropic API key to turn that on.");
+    $("keyin").value = ""; $("keyerr").textContent = ""; $("keyrm").hidden = !has;
+    const done = () => {
+      dlg.removeEventListener("close", done);
+      if (dlg.returnValue === "save") {
+        const v = $("keyin").value.trim();
+        if (v) { if (!store.set(LS_KEY, v)) prog("This browser blocked saving the key (private mode?).", true); resolve(v); renderStatus(); return; }
+      }
+      if (dlg.returnValue === "remove") { store.del(LS_KEY); renderStatus(); }
+      resolve(store.get(LS_KEY));
+    };
+    dlg.returnValue = "";
+    dlg.addEventListener("close", done);
+    dlg.showModal();
+    setTimeout(() => $("keyin").focus(), 30);
+  });
+}
+$("keyform").addEventListener("submit", e => {
+  if (e.submitter?.value === "save" && !$("keyin").value.trim()) { e.preventDefault(); $("keyerr").textContent = "Paste a key first."; $("keyin").focus(); }
+  else if (e.submitter?.value === "save" && !/^sk-ant-/.test($("keyin").value.trim())) { e.preventDefault(); $("keyerr").textContent = "That doesn't look like an Anthropic key (they start with sk-ant-)."; }
+});
+$("keyrm").addEventListener("click", () => $("keydlg").close("remove"));
+$("settings").addEventListener("click", () => askKey());
+
+// ---------- Claude ----------
+const LEAGUE_FACTS = `League facts:
+- Skater scoring: 1 per goal, 1 per assist, plus 1 extra for each power-play, short-handed or game-winning goal. Goalies: 2 per win, 3 per shutout, 1 per OT loss.
+- Each team keeps a prospect list. Salaries run from 0.1 to 1.75 and stay fixed until the contract's expiry year. Cheap salary on a long deal is valuable; a contract expiring soon is a decision point.
+- "NO FHL" means the player can't play for an FHL team this season (he's still a keeper asset).
+- League-strength factors used to compare scoring across leagues (NHL = 1): KHL .77, SHL .57, DEL .5, Liiga .43, AHL .39, Allsvenskan/VHL .3, NCAA .21, ECHL .2, OHL/WHL .14, USHL/NTDP/MHL .12, QMJHL .11, Swedish/Finnish U20 .08.
+- Defensemen are left out of this report entirely; you will only see forwards and goalies. Judge forwards on offense.
+- Prospects age out at 24. More years left as a prospect and a salary further under the 1.75 maximum both add value.
+- Value score runs from −5 (badly over-valued) to +5 (badly under-valued). NHL PE is projected FHL points per 82 NHL games at the current league-adjusted pace.`;
+const SYSTEM = `You are a sharp fantasy hockey analyst writing a prospect report for a keeper league called the FHL.
+
+${LEAGUE_FACTS}
+
+You'll get one fantasy team's whole prospect list with this season's stats, last season's main line, and the model's numbers. Choose:
+1. top: the 3 best prospects to target in a trade (long-term fantasy value: production adjusted for league, age and position group, role, draft pedigree, contract). The model order is a strong prior; depart from it only with a clear reason.
+2. under: the 3 players most under-valued relative to salary and draft slot, most under-valued first.
+3. over: the 3 players most over-valued relative to salary and draft slot, most over-valued first.
+For under and over, prefer skaters who have played this season, and never list the same player in both.
+
+For every pick give:
+- take: 1 or 2 plain sentences, 35 words at most. Lead with the key number from the stats you were given (never invent stats), then the why. No hype, no emojis, no hedging filler.
+- comp: one current or recent NHL player with a similar style and projected path (e.g. "Adam Fox"). Name only.`;
+
+function playerLine(x) {
+  const cur = x.cur.length ? x.cur.map(l => l.fp != null && l.w == null ? `NHL ${l.gp}gp ${l.fp} FHL pts${l.g != null ? ` (${l.g}-${l.a}-${l.p})` : ""}` : l.w != null ? `${lgName(l.lg)} ${l.gp}gp ${l.w}W sv ${l.sv ?? "?"}` : `${lgName(l.lg)} ${l.gp}gp ${l.g}-${l.a}-${l.p}`).join("; ") : "no games";
+  const prv = x.prv ? `${lgName(x.prv.lg)} ${x.prv.gp}gp ${x.prv.p}pts` : "–";
+  return `${x.n} | ${x.pos} | age ${x.age} (${x.runway} yrs to 24) | ${x.nhl || "unsigned"} | salary ${x.sal} thru ${x.exp} (${f2(x.capRoom)} under max)${x.up ? " (contract up soon)" : ""} | ${drs(x)}${x.nofhl ? " | NO FHL" : ""} | this season: ${cur} | last season: ${prv} | value ${x.deg ?? "n/a"} | NHL PE ${x.pe ?? "n/a"} | ETA ${x.eta}${x.dPE != null ? ` | PE change ${Math.round(x.dPE)}` : ""}`;
+}
+function teamPayload(code) {
+  const m = M.byTeam[code];
+  return `Team: ${m.team.name} (standings #${m.team.rank})${m.team.mine ? " — this is the reader's own team, so 'under-valued' players are trade bait to shop" : ""}\nStats through ${STATS.asof}.\nModel picks: top ${m.top.map(x => x.n).join(" / ")}; under ${m.under.map(x => x.n).join(" / ") || "none"}; over ${m.over.map(x => x.n).join(" / ") || "none"}.\n\nProspects (name | pos | age | NHL org | contract | draft | stats | model):\n${m.ps.map(playerLine).join("\n")}`;
+}
+function schemaFor(code) {
+  const names = M.byTeam[code].ps.map(x => x.n);
+  const item = { type: "object", additionalProperties: false, required: ["name", "take", "comp"], properties: { name: { type: "string", enum: names }, take: { type: "string" }, comp: { type: "string" } } };
+  return { type: "object", additionalProperties: false, required: ["top", "under", "over"],
+    properties: { top: { type: "array", items: item, description: "Exactly 3 players, best first" }, under: { type: "array", items: item, description: "Exactly 3 players" }, over: { type: "array", items: item, description: "Exactly 3 players" } } };
+}
+class AuthErr extends Error {}
+async function sdkClient(key) {
+  let Anthropic;
+  try { ({ default: Anthropic } = await import(SDK_URL)); }
+  catch { throw new Error("Couldn't load the Claude SDK. Check your connection and try again."); }
+  return new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 3 });
+}
+async function ask(client, system, user, schema, maxTokens = 10000) {
+  let msg;
+  try {
+    msg = await client.beta.messages.create({
+      model: MODEL,
+      max_tokens: maxTokens,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default", // if the model declines, the API retries on Anthropic's recommended fallback model
+      output_config: { effort: "low", format: { type: "json_schema", schema } },
+      system,
+      messages: [{ role: "user", content: user }],
+    });
+  } catch (e) {
+    if (e?.status === 401 || e?.status === 403) throw new AuthErr(e.status === 401 ? "Anthropic rejected that API key." : "That API key isn't allowed to use this model.");
+    throw e;
+  }
+  if (msg.stop_reason === "refusal") throw new Error("declined");
+  if (msg.stop_reason === "max_tokens") throw new Error("cut off");
+  return JSON.parse(msg.content.filter(b => b.type === "text").map(b => b.text).join(""));
+}
+async function reassess(key) {
+  const client = await sdkClient(key);
+  const codes = ROSTER.teams.map(t => t.code);
+  const next = { at: null, model: MODEL, statsAsof: STATS.asof, teams: { ...(AI?.teams || {}) } };
+  let done = 0, failed = [], auth = null;
+  const queue = [...codes];
+  prog(`Claude is re-assessing teams… 0 of ${codes.length}`);
+  async function worker() {
+    while (queue.length && !auth) {
+      const code = queue.shift();
+      try {
+        const out = await ask(client, SYSTEM, teamPayload(code), schemaFor(code));
+        if (!Array.isArray(out.top) || !Array.isArray(out.under) || !Array.isArray(out.over)) throw new Error("bad shape");
+        next.teams[code] = out;
+      } catch (e) {
+        if (e instanceof AuthErr) { auth = e; break; }
+        console.warn(code, e); failed.push(code);
+      }
+      done++;
+      prog(`Claude is re-assessing teams… ${done} of ${codes.length}`);
+    }
+  }
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  if (auth) throw auth;
+  if (failed.length === codes.length) throw new Error("Claude couldn't re-assess any team. Try again in a minute.");
+  next.at = new Date().toISOString();
+  AI = next;
+  store.set(LS_AI, JSON.stringify(AI));
+  return failed;
+}
+async function withKey(reason, fn) {
+  let key = store.get(LS_KEY);
+  if (!key) { key = await askKey(reason); if (!key) return false; }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { await fn(key); return true; }
+    catch (e) {
+      if (e instanceof AuthErr && attempt === 0) { key = await askKey(e.message + " Paste a working key to continue."); if (!key) { prog(e.message, true); return false; } continue; }
+      throw e;
+    }
+  }
+}
+async function analyzeTeam() {
+  const code = MINE(), t = teamOf(code), btn = $("analyze");
+  btn.disabled = true; btn.classList.add("spin"); prog(`Claude is analyzing ${t.name}…`);
+  try {
+    const schema = { type: "object", additionalProperties: false, required: ["summary", "moves"], properties: {
+      summary: { type: "string", description: "3 or 4 sentences on the state of this prospect pool" },
+      moves: { type: "array", description: "4 to 6 suggested moves, most important first", items: { type: "object", additionalProperties: false, required: ["name", "action", "why"], properties: {
+        name: { type: "string", enum: M.byTeam[code].ps.map(x => x.n) }, action: { type: "string", enum: ["hold", "sell", "promote", "watch", "drop"] }, why: { type: "string", description: "One sentence, 25 words at most, citing a number given" } } } } } };
+    const sys = `You are a fantasy hockey analyst advising the GM of one FHL keeper-league team on their prospect list.\n\n${LEAGUE_FACTS}\n\nGive a quick, practical read: where the pool is strong or thin, who is heating up, contracts coming up, and who to hold, sell (trade bait), promote to the active roster, watch, or drop. Use only the numbers given. Plain sentences, no hype, no emojis.`;
+    const ok = await withKey("Analyze with Claude needs an Anthropic API key.", async key => {
+      const client = await sdkClient(key);
+      const out = await ask(client, sys, teamPayload(code), schema, 8000);
+      TEAMAI[code] = { ...out, at: new Date().toISOString() };
+      store.set(LS_TEAMAI, JSON.stringify(TEAMAI));
+    });
+    if (ok) { renderMine(); prog(""); } else prog("Analysis skipped: no API key.");
+  } catch (e) { console.error(e); prog(e.message || "Analysis failed.", true); }
+  finally { const b = $("analyze"); if (b) { b.disabled = false; b.classList.remove("spin"); } }
+}
+
+// ---------- refresh button ----------
+async function refresh() {
+  busy(true); prog("Loading the latest stats…");
+  try {
+    [STATS, ROSTER, HIST] = await Promise.all([getJSON("data/stats.json"), getJSON("data/players.json").then(noD), getJSON("data/history.json", true)]);
+    HIST = HIST || { dates: {} };
+    render();
+    let failed = null;
+    const ok = await withKey("Stats are updated. To have Claude re-assess the value picks and write fresh takes, add an Anthropic API key.", async key => { failed = await reassess(key); });
+    if (!ok) { prog(`Stats updated (through ${fmtDate(STATS.asof)}). Claude re-assess skipped: no API key.`); return; }
+    render();
+    const n = ROSTER.teams.length;
+    prog(failed.length ? `Done. Claude re-assessed ${n - failed.length} of ${n} teams; ${failed.length} kept their earlier takes.` : `Done. Stats through ${fmtDate(STATS.asof)}, and Claude re-assessed all ${n} teams.`);
+    setTimeout(() => prog(""), 8000);
+  } catch (e) {
+    console.error(e); prog(e.message || "Refresh failed.", true);
+  } finally { busy(false); }
+}
+$("refresh").addEventListener("click", refresh);
+
+// ---------- boot ----------
+loadAll().then(() => { render(); route(); }).catch(e => { console.error(e); $("v-league").innerHTML = `<p class="empty">Couldn't load the report data (${esc(e.message)}).</p>`; });
+globalThis.FHL = { get model() { return M; } }; // handy for debugging in the console

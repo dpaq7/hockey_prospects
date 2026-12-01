@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FHL Prospect Report</title>
+<meta name="description" content="Top prospect targets and value picks on every FHL team.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b3261e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EFHL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="gut"><div class="in" style="display:grid;gap:8px">
+  <div class="eyebrow" id="eb">FHL 2026–27</div>
+  <h1>Prospect <em>targets</em></h1>
+  <p class="sub">Prospect-list targets and value picks across the FHL. Scored on this season's output in any league (adjusted for league strength and age) against salary and draft slot. Forwards only.</p>
+  <div class="bar">
+    <div class="status" id="status"></div>
+    <div class="btns">
+      <button class="btn pri" id="refresh" type="button" aria-describedby="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span>Refresh</span>
+      </button>
+      <button class="btn icon" id="settings" type="button" aria-label="AI key settings" title="AI key settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="m18 5 2 2"/><path d="m15 8 2 2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="prog" id="prog" role="status" aria-live="polite"></div>
+</div></header>
+<nav class="tabbar gut" aria-label="Sections"><div class="in tabs" role="tablist">
+  <button type="button" role="tab" data-tab="league" aria-selected="true">League</button>
+  <button type="button" role="tab" data-tab="teams" aria-selected="false">Teams</button>
+  <button type="button" role="tab" data-tab="mine" aria-selected="false">My team</button>
+</div></nav>
+<nav class="rail gut" id="railnav" aria-label="Jump to team" hidden><div class="in" id="rail"></div></nav>
+<main class="gut"><div class="in">
+  <div id="v-league" class="view"><p class="empty">Loading…</p></div>
+  <div id="v-teams" class="view" hidden><div class="teams" id="teamlist"></div></div>
+  <div id="v-mine" class="view" hidden></div>
+  <p class="foot" id="foot"></p>
+</div></main>
+
+<dialog id="keydlg" aria-labelledby="kt">
+  <form method="dialog" id="keyform">
+    <h2 id="kt">Claude API key</h2>
+    <p class="why" id="keywhy">Refresh asks Claude to re-read every team and update the value picks and takes. Add an Anthropic API key to turn that on.</p>
+    <label>API key
+      <input id="keyin" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+    </label>
+    <p>The key is saved only in this browser and is sent only to Anthropic. It never goes into the site's code. A refresh makes one short request per team (19 in all), billed to this key. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+    <div class="err-msg" id="keyerr"></div>
+    <div class="row">
+      <button class="btn grow" id="keyrm" type="button" hidden>Remove key</button>
+      <button class="btn" value="cancel" type="submit" id="keycancel" formnovalidate>Not now</button>
+      <button class="btn pri" value="save" type="submit" id="keysave">Save key</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
