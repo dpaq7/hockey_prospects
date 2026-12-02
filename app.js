@@ -124,6 +124,7 @@ function runModel() {
     x.hot = x.grp !== "G" && x.has && (x.dPE != null ? x.dPE >= HOT_PE_JUMP : (x.prvE && x.eRaw != null && x.eRaw >= x.prvE * 1.3 && x.eRaw - x.prvE >= .08));
     x.team = teamOf(x.t);
   }
+  tradeValues(all);
   const byTeam = {};
   for (const t of ROSTER.teams) {
     const ps = all.filter(x => x.t === t.code);
@@ -134,6 +135,24 @@ function runModel() {
     byTeam[t.code] = { team: t, ps, sk, top: sk.slice(0, 3), under, over };
   }
   return { all, byK, byTeam, cmp };
+}
+// Trade value 0–100: rank in the target score (forwards among forwards, goalies among goalies),
+// curved so one top prospect outweighs a pile of depth pieces.
+const TV_CURVE = 2;
+const GOALIE_TV_MAX = 70; // goalies are rated mostly on pedigree and salary (no pace model), so they top out lower
+function tradeValues(all) {
+  for (const g of ["F", "G"]) {
+    const pool = all.filter(x => x.grp === g);
+    if (g === "G") { // goalies have no target score of their own; build one the same way
+      const zt = zs(pool.map(x => x.s)), zc = zs(pool.map(x => x.capRoom)), zr = zs(pool.map(x => x.runway));
+      pool.forEach(x => x.Tg = zt(x.s) + W_CAP * zc(x.capRoom) + W_RUNWAY * zr(x.runway));
+    }
+    const key = x => g === "G" ? x.Tg : x.T;
+    const sorted = pool.slice().sort((a, b) => key(a) - key(b));
+    const n = sorted.length;
+    const top = g === "G" ? GOALIE_TV_MAX : 100;
+    sorted.forEach((x, i) => { x.tv = Math.round(top * Math.pow(n > 1 ? i / (n - 1) : 1, TV_CURVE)); });
+  }
 }
 const seasonEnd = () => Number(String(ROSTER.season || "20262027").slice(4));
 function tier(x) {
@@ -215,7 +234,7 @@ function render() {
   M = runModel();
   $("eb").textContent = `FHL 2026–27 · ${ROSTER.week}`;
   renderStatus();
-  renderLeague(); renderTeams(); renderMine();
+  renderLeague(); renderTeams(); renderMine(); renderPool(); renderTrade();
   $("foot").textContent = "Value score (−5 to +5): output this season, adjusted for league strength and age, against salary and draft slot, plus years left before the player ages out at 24. Targets also favor players further under the 1.75 salary maximum and with more prospect years left. Defensemen are left out of the report; goalies and players with no games get no value score. NHL PE is projected FHL points per 82 NHL games at this season's league-adjusted pace. ETA is an estimate from league, games and age. NHL lines show FHL points (G + A, +1 for each PP, SH or game-winning goal); other leagues show G-A-P. Contract up means it expires within the next two seasons. Stats from NHL.com, refreshed daily.";
 }
 function listRow(x, i, opts = {}) {
@@ -296,9 +315,183 @@ function renderMine() {
     <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}</span>
     <span class="rm">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></summary>
     <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", code, x))}</div></details>`).join("")}</div></section>`;
-  $("minesel").addEventListener("change", e => { store.set(LS_MINE, e.target.value); renderMine(); });
+  $("minesel").addEventListener("change", e => { store.set(LS_MINE, e.target.value); renderMine(); renderTrade(); poolResults(); });
   $("analyze").addEventListener("click", analyzeTeam);
 }
+// ---------- player pool (search + tag filters) ----------
+const POOL = { q: "", team: "", pos: "", tags: new Set(), age: "", pe: "", exp: "", sort: "T", limit: 60 };
+const TAGS = [
+  ["under", "Under-valued", x => x.deg > 0],
+  ["over", "Over-valued", x => x.deg < 0],
+  ["fair", "Fairly priced", x => x.deg === 0],
+  ["hot", "Hot", x => x.hot],
+  ["up", "Contract up", x => x.up],
+  ["nhl", "Playing in NHL", x => x.cur.some(l => l.lg === "NHL")],
+  ["nofhl", "No FHL", x => x.nofhl],
+  ["mine", "Yours", x => x.team?.mine],
+];
+const SORTS = {
+  T: ["Target score", (a, b) => (b.grp !== "G") - (a.grp !== "G") || (b.T ?? -9) - (a.T ?? -9)],
+  tv: ["Trade value", (a, b) => b.tv - a.tv],
+  under: ["Most under-valued", (a, b) => (b.gap ?? -99) - (a.gap ?? -99)],
+  over: ["Most over-valued", (a, b) => (a.gap ?? 99) - (b.gap ?? 99)],
+  pe: ["NHL PE", (a, b) => (b.pe ?? -1) - (a.pe ?? -1)],
+  move: ["Biggest risers", (a, b) => (b.dPE ?? -99) - (a.dPE ?? -99)],
+  age: ["Youngest", (a, b) => a.age - b.age || (b.T ?? -9) - (a.T ?? -9)],
+  sal: ["Cheapest", (a, b) => a.sal - b.sal || (b.T ?? -9) - (a.T ?? -9)],
+  name: ["Name", (a, b) => a.n.localeCompare(b.n)],
+};
+const fold = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function poolMatches(x) {
+  const P = POOL;
+  if (P.q) { const hay = fold(`${x.n} ${nm(x.n)} ${x.nhl} ${x.team?.name} ${x.key?.tm || ""}`); if (!fold(P.q).split(/\s+/).every(w => hay.includes(w))) return false; }
+  if (P.team && x.t !== P.team) return false;
+  if (P.pos && !(P.pos === "G" ? x.grp === "G" : x.pos.split(/[/,]/).includes(P.pos))) return false;
+  if (P.age && x.age > +P.age) return false;
+  if (P.pe && !(x.pe >= +P.pe)) return false;
+  if (P.exp && String(x.exp).slice(0, 4) !== P.exp) return false;
+  for (const t of P.tags) if (!TAGS.find(d => d[0] === t)[2](x)) return false;
+  return true;
+}
+const opt = (v, label, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? " selected" : ""}>${esc(label)}</option>`;
+function renderPool() {
+  const P = POOL;
+  const years = [...new Set(M.all.map(x => String(x.exp).slice(0, 4)))].filter(Boolean).sort();
+  $("v-pool").innerHTML = `
+  <section class="col filters" aria-label="Filters">
+    <label class="srch"><span class="vh">Search players</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="pq" type="search" placeholder="Name, NHL org or FHL team" value="${esc(P.q)}" autocomplete="off" spellcheck="false"></label>
+    <div class="chips" role="group" aria-label="Tags">${TAGS.map(([k, label]) => `<button type="button" class="chip ${k}" data-tag="${k}" aria-pressed="${P.tags.has(k)}">${k === "under" ? ICON.up : k === "over" ? ICON.down : k === "hot" ? ICON.fire : k === "up" ? ICON.clock : ""}${esc(label)}</button>`).join("")}</div>
+    <div class="fsel">
+      <label class="sel">FHL team<select data-f="team">${opt("", "All teams", P.team)}${ROSTER.teams.map(t => opt(t.code, t.name, P.team)).join("")}</select></label>
+      <label class="sel">Position<select data-f="pos">${[["", "All"], ["C", "C"], ["LW", "LW"], ["RW", "RW"], ["G", "G"]].map(([v, l]) => opt(v, l, P.pos)).join("")}</select></label>
+      <label class="sel">Age<select data-f="age">${opt("", "Any", P.age)}${[19, 20, 21, 22, 23].map(a => opt(a, `${a} or younger`, P.age)).join("")}</select></label>
+      <label class="sel">NHL PE<select data-f="pe">${opt("", "Any", P.pe)}${[15, 30, 45, 60].map(v => opt(v, `${v}+`, P.pe)).join("")}</select></label>
+      <label class="sel">Contract ends<select data-f="exp">${opt("", "Any year", P.exp)}${years.map(y => opt(y, y, P.exp)).join("")}</select></label>
+      <label class="sel">Sort by<select data-f="sort">${Object.entries(SORTS).map(([k, [l]]) => opt(k, l, P.sort)).join("")}</select></label>
+    </div>
+    <div class="frow"><span id="pcount" class="hint" role="status" aria-live="polite"></span><button type="button" class="btn sm" id="pclear">Clear filters</button></div>
+  </section>
+  <section class="col"><div class="roster" id="pres"></div><button type="button" class="btn more" id="pmore" hidden>Show more</button></section>`;
+  const v = $("v-pool");
+  $("pq").addEventListener("input", e => { P.q = e.target.value; P.limit = 60; poolResults(); });
+  v.querySelectorAll("[data-tag]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.tag, on = !P.tags.has(k);
+    on ? P.tags.add(k) : P.tags.delete(k);
+    // under / over / fair are one choice, so picking one clears the others
+    if (on && ["under", "over", "fair"].includes(k)) for (const o of ["under", "over", "fair"]) if (o !== k) P.tags.delete(o);
+    v.querySelectorAll("[data-tag]").forEach(x => x.setAttribute("aria-pressed", P.tags.has(x.dataset.tag)));
+    P.limit = 60; poolResults();
+  }));
+  v.querySelectorAll("select[data-f]").forEach(s => s.addEventListener("change", () => { P[s.dataset.f] = s.value; P.limit = 60; poolResults(); }));
+  $("pclear").addEventListener("click", () => { Object.assign(P, { q: "", team: "", pos: "", tags: new Set(), age: "", pe: "", exp: "", sort: "T", limit: 60 }); renderPool(); });
+  $("pmore").addEventListener("click", () => { P.limit += 60; poolResults(); });
+  $("pres").addEventListener("click", e => { const b = e.target.closest("[data-trade]"); if (b) { toggleTrade(b.dataset.trade); poolResults(); } });
+  poolResults();
+}
+function poolResults() {
+  const list = M.all.filter(poolMatches).sort(SORTS[POOL.sort]?.[1] || SORTS.T[1]);
+  const shown = list.slice(0, POOL.limit);
+  $("pcount").textContent = `${list.length} player${list.length === 1 ? "" : "s"}${list.length > shown.length ? `, showing ${shown.length}` : ""}`;
+  $("pres").innerHTML = shown.length ? shown.map(x => {
+    const inT = inTrade(x.k);
+    return `<details class="rr${x.hot ? " is-hot" : ""}"><summary>
+    <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${pills(x)}<span class="tv" title="Trade value, 0 to 100">TV ${x.tv}</span></span>
+    <span class="rm">${esc(x.team?.name)} · ${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></summary>
+    <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", x.t, x))}
+      <div><button type="button" class="btn sm${inT ? " on" : ""}" data-trade="${esc(x.k)}">${inT ? "In the trade · remove" : x.team?.mine ? "Offer in a trade" : "Add to a trade"}</button></div></div></details>`;
+  }).join("") : '<p class="empty">No players match these filters.</p>';
+  $("pmore").hidden = list.length <= shown.length;
+}
+
+// ---------- mock trade ----------
+const LS_TRADE = "fhl.trade.v1";
+let TRADE = null;
+function tradeState() {
+  if (!TRADE) { try { TRADE = JSON.parse(store.get(LS_TRADE) || "null"); } catch { TRADE = null; } }
+  const mine = MINE();
+  if (!TRADE || TRADE.mine !== mine) TRADE = { mine, partner: TRADE?.partner && TRADE.partner !== mine ? TRADE.partner : "", give: [], get: [] };
+  if (!teamOf(TRADE.partner) || TRADE.partner === mine) TRADE.partner = ROSTER.teams.find(t => t.code !== mine).code;
+  // drop anyone who has moved teams or left the list since the trade was saved
+  TRADE.give = TRADE.give.filter(k => M.byK[k]?.t === mine);
+  TRADE.get = TRADE.get.filter(k => M.byK[k]?.t === TRADE.partner);
+  return TRADE;
+}
+const saveTrade = () => store.set(LS_TRADE, JSON.stringify(TRADE));
+const inTrade = k => { const T = tradeState(); return T.give.includes(k) || T.get.includes(k); };
+function toggleTrade(k) {
+  const T = tradeState(), x = M.byK[k]; if (!x) return;
+  const side = x.t === T.mine ? "give" : "get";
+  if (side === "get" && x.t !== T.partner) { T.partner = x.t; T.get = []; }
+  const arr = T[side], i = arr.indexOf(k);
+  i >= 0 ? arr.splice(i, 1) : arr.push(k);
+  saveTrade(); renderTrade();
+}
+function tradeTotals(ps) {
+  const sum = f => ps.reduce((a, x) => a + (f(x) || 0), 0);
+  return { tv: sum(x => x.tv), pe: sum(x => x.pe), val: sum(x => x.deg), sal: sum(x => x.sal), yrs: sum(x => x.runway), up: ps.filter(x => x.up).length, n: ps.length };
+}
+function renderTrade() {
+  const T = tradeState(), me = teamOf(T.mine), them = teamOf(T.partner);
+  const give = T.give.map(k => M.byK[k]), get = T.get.map(k => M.byK[k]);
+  const G = tradeTotals(give), R = tradeTotals(get);
+  const tot = G.tv + R.tv, empty = !give.length && !get.length;
+  const youShare = tot ? R.tv / tot : .5; // share of the total trade value that comes to you
+  const diff = R.tv - G.tv, rel = Math.max(G.tv, R.tv) ? diff / Math.max(G.tv, R.tv) : 0;
+  const verdict = empty ? "Pick players on both sides to see who the trade favours."
+    : !give.length || !get.length ? `Add at least one player from ${!give.length ? "your side" : esc(them.name)} to balance it.`
+    : Math.abs(rel) < .1 ? "Fair trade: within 10% either way."
+    : diff > 0 ? `Favours you by ${diff} trade value (${Math.round(rel * 100)}%).` : `Favours ${esc(them.name)} by ${-diff} trade value (${Math.round(-rel * 100)}%).`;
+  const cls = empty || !give.length || !get.length ? "" : Math.abs(rel) < .1 ? "even" : diff > 0 ? "you" : "them";
+  const sideRow = (x, side) => `<li class="tr"><div class="tr1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}
+      <span class="tv">TV ${x.tv}</span><button type="button" class="x" data-trade="${esc(x.k)}" aria-label="Remove ${esc(nm(x.n))} from the trade" title="Remove">×</button></div>
+    <div class="tr2">${esc(x.pos)} · ${x.age} (${x.runway} yr${x.runway === 1 ? "" : "s"} to ${AGE_OUT}) · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}</div></li>`;
+  const sideBox = (label, ps, t, side) => `<div class="tside ${side}"><div class="lab">${esc(label)}</div>${ps.length ? `<ul class="tl-list">${ps.map(x => sideRow(x, side)).join("")}</ul>` : `<p class="empty">Nobody yet. Pick from ${side === "give" ? "your list" : `the ${esc(t.name)} list`} below.</p>`}</div>`;
+  const better = (a, b, hi = true) => a === b ? "" : (hi ? a > b : a < b) ? "win" : "";
+  const cmpRow = (label, g, r, fmt = v => v, hi = true, hint = "") => `<tr><th scope="row">${esc(label)}${hint ? `<span class="hint"> ${esc(hint)}</span>` : ""}</th><td class="${better(g, r, hi)}">${fmt(g)}</td><td class="${better(r, g, hi)}">${fmt(r)}</td></tr>`;
+  const sgn = v => (v > 0 ? "+" : "") + v;
+  const picker = (t, side) => {
+    const m = M.byTeam[t.code], sel = new Set(side === "give" ? T.give : T.get);
+    const ps = m.ps.slice().sort((a, b) => b.tv - a.tv);
+    return `<section class="col pick"><h3>${side === "give" ? "Your prospects" : `${esc(t.name)} prospects`}</h3>
+      ${side === "get" ? `<label class="sel">Trade with<select id="tpartner">${ROSTER.teams.filter(x => x.code !== T.mine).map(x => opt(x.code, x.name, T.partner)).join("")}</select></label>` : `<p class="hint">${esc(me.name)} · tap a player to put them in the trade.</p>`}
+      <div class="plist">${ps.map(x => `<button type="button" class="pk${sel.has(x.k) ? " on" : ""}" data-trade="${esc(x.k)}" aria-pressed="${sel.has(x.k)}">
+        <span class="pk1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.up ? `<span class="pill cu">${ICON.clock}Up</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}<span class="tv">TV ${x.tv}</span></span>
+        <span class="pk2">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · ${esc(keyTxt(x))}${x.pe != null ? ` · PE ${x.pe}` : ""}</span></button>`).join("")}</div></section>`;
+  };
+  $("v-trade").innerHTML = `
+  <section class="col trade" aria-labelledby="h-trade">
+    <div class="trade-h"><h3 id="h-trade">Mock trade: ${esc(me.name)} and ${esc(them.name)}</h3>${empty ? "" : '<button type="button" class="btn sm" id="tclear">Clear trade</button>'}</div>
+    <div class="meter ${cls}" role="img" aria-label="${esc(verdict.replace(/<[^>]+>/g, ""))}">
+      <div class="mlab"><span>You get <b>${R.tv}</b></span><span>${esc(them.name)} get <b>${G.tv}</b></span></div>
+      <div class="mbar"><span class="seg you" style="width:${(youShare * 100).toFixed(1)}%"></span><span class="seg them"></span><span class="mid" aria-hidden="true"></span></div>
+      <p class="verdict">${verdict}</p>
+    </div>
+    <div class="tsides">${sideBox("You give", give, me, "give")}${sideBox("You get", get, them, "get")}</div>
+    ${empty ? "" : `<table class="tcmp"><thead><tr><th></th><td>You give</td><td>You get</td></tr></thead><tbody>
+      ${cmpRow("Trade value", G.tv, R.tv)}
+      ${cmpRow("NHL PE", G.pe, R.pe, v => v, true, "projected FHL pts per 82")}
+      ${cmpRow("Value score", G.val, R.val, sgn, true, "−5 to +5 each")}
+      ${cmpRow("Salary", +G.sal.toFixed(2), +R.sal.toFixed(2), f2, false, "lower is better")}
+      ${cmpRow("Prospect years left", G.yrs, R.yrs, v => v, true, `before ${AGE_OUT}`)}
+      ${cmpRow("Contracts up", G.up, R.up, v => v, false)}
+    </tbody></table>
+    <p class="hint">Your prospect salary ${R.sal > G.sal ? "goes up" : R.sal < G.sal ? "goes down" : "stays the same"}${R.sal !== G.sal ? ` by ${f2(Math.abs(R.sal - G.sal))}` : ""}. The bar compares trade value: each player's rank in the target score (production for league, age and draft slot, plus room under the 1.75 salary max and years before ${AGE_OUT}), scaled 0 to 100 and curved so one top prospect outweighs several depth pieces. Goalies are ranked among goalies and top out at ${GOALIE_TV_MAX}, since the model rates them mostly on draft slot and salary.</p>`}
+  </section>
+  <div class="grid2">${picker(me, "give")}${picker(them, "get")}</div>`;
+  $("tpartner")?.addEventListener("change", e => { T.partner = e.target.value; T.get = []; saveTrade(); renderTrade(); });
+  $("tclear")?.addEventListener("click", () => { T.give = []; T.get = []; saveTrade(); renderTrade(); });
+}
+function tradeClick(e) {
+  const b = e.target.closest("[data-trade]"); if (!b) return;
+  const k = b.dataset.trade, inList = b.classList.contains("pk");
+  toggleTrade(k);
+  // keep keyboard focus on the same player after the re-render
+  const sel = `${inList ? ".pk" : ".x"}[data-trade="${CSS.escape(k)}"]`;
+  (document.querySelector(sel) || document.querySelector(`.pk[data-trade="${CSS.escape(k)}"]`))?.focus({ preventScroll: true });
+}
+
 function renderStatus() {
   const bits = [`<span>Stats through <b>${esc(fmtDate(STATS.asof))}</b></span>`];
   bits.push(AI?.at ? `<span>Takes by <b>Claude</b>, ${esc(fmtWhen(AI.at))}</span>` : `<span>Takes from the <b>${esc(fmtDate(NOTES.asof))}</b> report</span>`);
@@ -317,9 +510,9 @@ function ghRepo() {
 // ---------- tabs ----------
 function route() {
   const h = location.hash.slice(1);
-  const tab = h === "mine" ? "mine" : h === "teams" || h.startsWith("t-") ? "teams" : "league";
+  const tab = ["mine", "pool", "trade"].includes(h) ? h : h === "teams" || h.startsWith("t-") ? "teams" : "league";
   for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.dataset.tab === tab);
-  for (const v of ["league", "teams", "mine"]) $("v-" + v).hidden = v !== tab;
+  for (const v of ["league", "teams", "mine", "pool", "trade"]) $("v-" + v).hidden = v !== tab;
   $("railnav").hidden = tab !== "teams";
   if (h.startsWith("t-")) requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
 }
@@ -328,6 +521,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
   route(); window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 4 });
 }));
 window.addEventListener("hashchange", route);
+$("v-trade").addEventListener("click", tradeClick);
 
 // ---------- progress ----------
 function prog(msg, err = false) { const el = $("prog"); el.textContent = msg || ""; el.classList.toggle("on", !!msg); el.classList.toggle("err", err); }

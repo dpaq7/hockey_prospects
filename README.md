@@ -1,12 +1,14 @@
 # FHL Prospect Report
 
-A phone- and laptop-friendly prospect tool for the FHL keeper league, in three tabs:
+A phone- and laptop-friendly prospect tool for the FHL keeper league, in five tabs:
 
 - **League:** the #1 target in the league, top 10 targets, top 10 under- and over-valued prospects (Tartan Army's bargains flagged as trade bait), and the biggest risers and fallers.
 - **Teams:** every team's top 3 targets plus top 3 under- and top 3 over-valued prospects.
 - **My team:** a whole-team view with hot prospect alerts, contracts coming up, and an "Analyze with Claude" read.
+- **Players:** every prospect in one searchable list, filtered by tag (under-valued, over-valued, hot, contract up, playing in NHL, No FHL), team, position, age, NHL PE and contract year, with several sort orders.
+- **Trade:** a mock trade between your team and any other. Tap players on either side to build the deal; the trade table shows their stats side by side and a bar shows who the deal favours by trade value (0 to 100, from each player's target-score rank). Your trade is saved in this browser.
 
-Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), an NHL PE (projected FHL points per 82 NHL games at this season's league-adjusted pace), an ETA estimate, and, after a Claude refresh, an NHL comparable. Defensemen are left out entirely (Dan's call); the report covers forwards, and goalies appear only in the My team list.
+Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), an NHL PE (projected FHL points per 82 NHL games at this season's league-adjusted pace), an ETA estimate, and, after a Claude refresh, an NHL comparable. Defensemen are left out entirely (Dan's call); the report covers forwards, and goalies appear in the My team, Players and Trade tabs.
 
 ## How it works
 
