@@ -52,6 +52,7 @@ async function loadAll() {
 }
 const MINE = () => store.get(LS_MINE) || ROSTER.teams.find(t => t.mine)?.code || ROSTER.teams[0].code;
 const teamOf = code => ROSTER.teams.find(t => t.code === code);
+const isMine = code => code === MINE(); // the team the reader manages (Tartan Army unless changed on My team)
 
 // ---------- scoring ----------
 const grpOf = p => p.pos.includes("G") ? "G" : /D/.test(p.pos) ? "D" : "F";
@@ -125,6 +126,7 @@ function runModel() {
     x.team = teamOf(x.t);
   }
   tradeValues(all);
+  const week = weeklyMoves(all);
   const byTeam = {};
   for (const t of ROSTER.teams) {
     const ps = all.filter(x => x.t === t.code);
@@ -134,7 +136,83 @@ function runModel() {
     const over = el.filter(x => x.gap < 0).reverse().slice(0, 3);
     byTeam[t.code] = { team: t, ps, sk, top: sk.slice(0, 3), under, over };
   }
-  return { all, byK, byTeam, cmp };
+  return { all, byK, byTeam, cmp, week };
+}
+// ---------- Monday moves: last week's surprise against the model's expectation ----------
+// The stats job keeps the first snapshot of every week (Monday morning's run). The newest of those
+// against the one a week earlier gives each player's last-week line, which is compared with the
+// league-adjusted pace the model expected coming into the week. Fixed until the next Monday run.
+const WEEK_MIN_GP = 2;   // games in the week needed to count
+const BUY_MIN_TV = 25;   // buy-low targets must be in the top half of forwards by target score
+const weekStart = iso => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+function weekDates() {
+  const ds = Object.keys(HIST.dates || {}).filter(d => d <= STATS.asof).sort();
+  if (!ds.length) return null;
+  const wk = weekStart(ds[ds.length - 1]);
+  const now = ds.find(d => weekStart(d) === wk);
+  const prior = ds.filter(d => { const n = daysBetween(d, now); return n >= 4 && n <= 10; });
+  if (!prior.length) return null;
+  const then = prior.reduce((b, d) => Math.abs(daysBetween(d, now) - 7) < Math.abs(daysBetween(b, now) - 7) ? d : b);
+  return { now, then };
+}
+function leagueTotals(lines) {
+  const o = {};
+  for (const l of lines || []) {
+    if (l.w != null || F[l.lg] == null || !l.gp) continue;
+    const a = o[l.lg] ||= { gp: 0, p: 0, fp: 0, hasP: true, hasFp: true };
+    a.gp += l.gp;
+    if (l.p != null) a.p += l.p; else a.hasP = false;
+    if (l.fp != null) a.fp += l.fp; else a.hasFp = false;
+  }
+  return o;
+}
+function weeklyMoves(all) {
+  const wd = weekDates();
+  if (!wd) return null;
+  const snapNow = HIST.dates[wd.now], snapThen = HIST.dates[wd.then];
+  const before = Object.fromEntries(score(Object.fromEntries(Object.entries(STATS.players).map(([k, v]) => [k, { cur: snapThen[k] || [], prv: v.prv }]))).map(o => [o.k, o]));
+  for (const x of all) {
+    const o = before[x.k];
+    if (x.grp !== "F" || !o?.has || o.e == null) continue;
+    const gpBefore = o.cur.reduce((a, l) => a + l.gp, 0);
+    if (gpBefore < 5 && !o.prv) continue; // no real expectation to beat or miss
+    const a = leagueTotals(snapNow[x.k]), b = leagueTotals(snapThen[x.k]);
+    let gp = 0, adj = 0, main = null, ok = true;
+    for (const [lg, n] of Object.entries(a)) {
+      const was = b[lg] || { gp: 0, p: 0, fp: 0, hasP: true, hasFp: true };
+      const dgp = n.gp - was.gp;
+      if (dgp < 0) { ok = false; break; }
+      if (!dgp) continue;
+      const useFp = lg === "NHL" && n.hasFp && was.hasFp;
+      if (!useFp && !(n.hasP && was.hasP)) { ok = false; break; }
+      const pts = useFp ? n.fp - was.fp : n.p - was.p;
+      gp += dgp; adj += useFp ? pts * 0.9 : pts * F[lg];
+      if (!main || dgp > main.gp) main = { lg, gp: dgp, pts, fhl: useFp };
+    }
+    if (!ok || gp < WEEK_MIN_GP) continue;
+    const diff = adj / gp - o.e;
+    x.wk = { gp, main, pe: Math.round(adj / gp * 82), exp: Math.round(o.e * 82), diff, score: diff * Math.sqrt(gp) };
+  }
+  const wk = all.filter(x => x.wk);
+  const sell = wk.filter(x => isMine(x.t) && x.wk.score > 0).sort((p, q) => q.wk.score - p.wk.score);
+  const want = x => -x.wk.score * (0.5 + x.tv / 100); // a bigger slump on a better prospect ranks higher
+  const buy = wk.filter(x => !isMine(x.t) && x.wk.score < 0 && x.tv >= BUY_MIN_TV).sort((p, q) => want(q) - want(p));
+  return { ...wd, sell: sell.slice(0, 3), buy: buy.slice(0, 3) };
+}
+// What the other GM would plausibly ask for: the reader's forwards closest in trade value to that
+// team's top target, leaning to the position where their own prospect list is thinnest.
+const POS_NAME = { C: "center", L: "left wing", R: "right wing" };
+function teamNeed(code) {
+  const sum = { C: 0, L: 0, R: 0 };
+  for (const x of M.byTeam[code].ps) if (x.grp === "F") for (const c of x.pos) if (c in sum) sum[c] += x.tv / x.pos.length;
+  return Object.keys(sum).sort((a, b) => sum[a] - sum[b])[0];
+}
+function asksFor(code, target) {
+  if (!target) return { need: null, list: [] };
+  const need = teamNeed(code);
+  const mine = M.byTeam[MINE()].ps.filter(x => x.grp === "F");
+  const fit = x => -Math.abs(x.tv - target.tv) / 100 + (x.pos.includes(need) ? .12 : 0) + (x.tv > target.tv * 1.15 ? -.25 : 0);
+  return { need, list: mine.slice().sort((a, b) => fit(b) - fit(a)).slice(0, 3) };
 }
 // Trade value 0–100: rank in the target score (forwards among forwards, goalies among goalies),
 // curved so one top prospect outweighs a pile of depth pieces.
@@ -211,7 +289,7 @@ const ICON = {
 const vchip = x => x.deg == null ? `<span class="vchip na" title="No games yet, so no value score">–</span>`
   : `<span class="vchip ${x.deg > 0 ? "pos" : x.deg < 0 ? "neg" : "zero"}" title="Value ${x.deg > 0 ? "+" : ""}${x.deg}: ${x.deg > 0 ? "under-valued" : x.deg < 0 ? "over-valued" : "fairly priced"}" aria-label="Value ${x.deg > 0 ? "plus " : x.deg < 0 ? "minus " : ""}${Math.abs(x.deg)}, ${x.deg > 0 ? "under-valued" : x.deg < 0 ? "over-valued" : "fairly priced"}">${ICON[x.deg > 0 ? "up" : x.deg < 0 ? "down" : "even"]}${x.deg > 0 ? "+" : ""}${x.deg}</span>`;
 const trend = x => x.dPE == null ? "" : `<span class="trend ${x.dPE >= 0 ? "pos" : "neg"}" title="NHL PE change since ${esc(fmtDate(M.cmp))}">${x.dPE >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(x.dPE))}</span>`;
-const pills = x => `${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}${x.up ? `<span class="pill cu" title="Contract expires ${esc(x.exp)}">${ICON.clock}Contract up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.team?.mine ? '<span class="pill mine">Yours</span>' : ""}`;
+const pills = x => `${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}${x.up ? `<span class="pill cu" title="Contract expires ${esc(x.exp)}">${ICON.clock}Contract up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${isMine(x.t) ? '<span class="pill mine">Yours</span>' : ""}`;
 const lineTxt = l => l.fp != null && l.w == null ? `<span class="lg">NHL</span> ${l.fp} FHL pts in ${l.gp} GP · ${f2(l.fp / l.gp)}/gp`
   : l.w != null ? `<span class="lg">${esc(lgName(l.lg))}</span> ${l.gp} GP · ${l.w} W · ${l.sv != null ? Number(l.sv).toFixed(3).replace(/^0/, "") : "–"} sv%`
   : `<span class="lg">${esc(lgName(l.lg))}</span> ${l.gp} GP · ${l.g}-${l.a}-${l.p} · ${f2(l.p / l.gp)}/gp`;
@@ -235,18 +313,55 @@ function render() {
   $("eb").textContent = `FHL 2026–27 · ${ROSTER.week}`;
   renderStatus();
   renderLeague(); renderTeams(); renderMine(); renderPool(); renderTrade();
-  $("foot").textContent = "Value score (−5 to +5): output this season, adjusted for league strength and age, against salary and draft slot, plus years left before the player ages out at 24. Targets also favor players further under the 1.75 salary maximum and with more prospect years left. Defensemen are left out of the report; goalies and players with no games get no value score. NHL PE is projected FHL points per 82 NHL games at this season's league-adjusted pace. ETA is an estimate from league, games and age. NHL lines show FHL points (G + A, +1 for each PP, SH or game-winning goal); other leagues show G-A-P. Contract up means it expires within the next two seasons. Stats from NHL.com, refreshed daily.";
+  $("foot").textContent = "Value score (−5 to +5): output this season, adjusted for league strength and age, against salary and draft slot, plus years left before the player ages out at 24. Targets also favor players further under the 1.75 salary maximum and with more prospect years left. Defensemen are left out of the report; goalies and players with no games get no value score. NHL PE is projected FHL points per 82 NHL games at this season's league-adjusted pace. ETA is an estimate from league, games and age. NHL lines show FHL points (G + A, +1 for each PP, SH or game-winning goal); other leagues show G-A-P. Contract up means it expires within the next two seasons. This week's moves compare each forward's last-week scoring (2+ games) with the league-adjusted pace the model expected coming in: the sell-high is your biggest over-performer, the buy-low is the biggest under-performer among the top half of forwards on other teams, weighted toward better prospects. Team pages are written from your side: who to ask about, who not to overpay for, and which of your forwards match their top target in trade value. Stats from NHL.com, refreshed daily.";
 }
 function listRow(x, i, opts = {}) {
   const c = comp(x);
   return `<li><a href="#t-${esc(x.t)}" class="lr">
     <span class="rk">${i + 1}</span>
-    <span class="lm"><span class="l1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.team?.mine ? `<span class="pill mine">${opts.bait ? "Yours · trade bait" : "Yours"}</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}</span>
+    <span class="lm"><span class="l1"><b>${esc(nm(x.n))}</b>${vchip(x)}${isMine(x.t) ? `<span class="pill mine">${opts.bait ? "Yours · trade bait" : "Yours"}</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}</span>
     <span class="l2">${esc(x.team?.name)} · ${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · ETA ${esc(x.eta)}</span>
     <span class="l3"><span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""}${c ? ` · comp ${esc(c)}` : ""}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></span></a></li>`;
 }
+// ---------- this week's moves ----------
+const wkLine = x => { const m = x.wk.main; return `${m.pts} ${m.fhl ? "FHL pt" : "pt"}${m.pts === 1 ? "" : "s"} in ${m.gp} ${lgName(m.lg)} game${m.gp === 1 ? "" : "s"}`; };
+function wkWhy(x, kind) {
+  const w = x.wk, base = `${wkLine(x)} last week, a ${w.pe} NHL PE pace against the ${w.exp} the model expected.`;
+  if (kind === "sell") return `${base} The asking price should be at a high${x.deg < 0 ? `, and the model already rates the contract over-valued (${x.deg})` : x.up ? `, with the contract up in ${String(x.exp).slice(0, 4)}` : ""}. Shop now, before the pace settles back.`;
+  return `${base} The season still ranks at trade value ${x.tv}${x.deg > 0 ? ` and under-valued (+${x.deg})` : ""}, so a cold week is the time to ask ${x.team.gm} for a price.`;
+}
+const mockBtn = (partner, give, get, label = "Mock this trade") => give && get ? `<button type="button" class="btn sm" data-mock="${esc([partner, give.k, get.k].join("~"))}">${esc(label)}</button>` : "";
+function weekSection() {
+  const W = M.week, me = teamOf(MINE());
+  const head = (sub) => `<div class="wk-h"><h3 id="h-week">This week's moves</h3><p class="hint">${sub}</p></div>`;
+  if (!W) return `<section class="week" aria-labelledby="h-week">${head("Needs two weekly snapshots from the stats job. It fills in after the next Monday morning run.")}</section>`;
+  const card = (kind, list) => {
+    const x = list[0];
+    const lab = kind === "sell" ? `Sell high · from ${esc(me.name)}` : x ? `Buy low · from ${tlink(x)}` : "Buy low · from another team";
+    if (!x) return `<div class="wkc ${kind}"><div class="lab">${lab}</div><p class="empty">${kind === "sell" ? "None of your forwards beat the model's expectation last week." : "No well-rated forward on another team fell short last week."}</p></div>`;
+    return `<div class="wkc ${kind}"><div class="lab">${lab}</div>
+      <h2>${esc(nm(x.n))}</h2>
+      <div class="nm">${vchip(x)}${pills(x)}<span class="tv" title="Trade value, 0 to 100">TV ${x.tv}</span></div>${facts(x)}
+      <div class="wkn"><span class="trend ${kind === "sell" ? "pos" : "neg"}">${kind === "sell" ? "▲" : "▼"} ${x.wk.pe} PE pace</span><span>expected ${x.wk.exp}</span><span>${esc(wkLine(x))}</span></div>
+      <p class="say">${esc(wkWhy(x, kind))}</p>
+      ${list.length > 1 ? `<p class="hint">Next in line: ${list.slice(1).map(y => `<b>${esc(nm(y.n))}</b>${kind === "buy" ? ` (${esc(y.team.name)})` : ""} ${y.wk.pe} vs ${y.wk.exp} expected`).join("; ")}.</p>` : ""}</div>`;
+  };
+  const s = W.sell[0], b = W.buy[0];
+  return `<section class="week" aria-labelledby="h-week">
+    ${head(`Games from ${esc(fmtDate(W.then))} to ${esc(fmtDate(W.now))}, measured against each player's pace coming in. Updates every Monday morning.`)}
+    <div class="grid2">${card("sell", W.sell)}${card("buy", W.buy)}</div>
+    ${s && b ? `<div>${mockBtn(b.t, s, b, `Mock ${nm(s.n)} for ${nm(b.n)}`)}</div>` : ""}</section>`;
+}
+function mockTrade(spec) {
+  const [partner, give, get] = spec.split("~");
+  const T = tradeState();
+  if (!teamOf(partner) || partner === T.mine) return;
+  T.partner = partner; T.give = [give]; T.get = [get];
+  saveTrade(); renderTrade(); poolResults();
+  history.pushState(null, "", "#trade"); route(); window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 4 });
+}
 function renderLeague() {
-  const others = M.all.filter(x => !x.team?.mine && x.grp !== "G");
+  const others = M.all.filter(x => !isMine(x.t) && x.grp !== "G");
   const targets = others.slice().sort((a, b) => b.T - a.T);
   const vals = M.all.filter(x => x.gap != null);
   const under = vals.slice().sort((a, b) => b.gap - a.gap).slice(0, 10);
@@ -260,31 +375,39 @@ function renderLeague() {
   const mvRow = (x, i) => listRow(x, i).replace('<span class="l3">', `<span class="l3"><span class="trend ${mv(x) >= 0 ? "pos" : "neg"}">${mv(x) >= 0 ? "▲" : "▼"} ${Math.abs(Math.round(mv(x)))} PE</span> · `);
   const top = targets[0];
   $("v-league").innerHTML = `
+  ${weekSection()}
   <section class="hero" aria-labelledby="h-top"><div class="hero-l"><div class="lab" id="h-top">Top target in the league</div>
     <h2>${esc(nm(top.n))}</h2><div class="meta">${tlink(top)} · GM ${esc(top.team.gm)}</div></div>
     <div class="hero-r"><div class="nm">${vchip(top)}${pills(top)}</div>${facts(top)}${stats(top, true)}${extras(top)}${say(take("top", top.t, top))}</div></section>
   <div class="grid2">
-    <section class="col"><h3>Top 10 targets</h3><p class="hint">Best forward prospects on other teams.</p><ol>${targets.slice(0, 10).map((x, i) => listRow(x, i)).join("")}</ol></section>
+    <section class="col"><h3>Top 10 targets</h3><p class="hint">Best forward prospects on other teams, for ${esc(teamOf(MINE()).name)} to go after.</p><ol>${targets.slice(0, 10).map((x, i) => listRow(x, i)).join("")}</ol></section>
     <section class="col"><h3>Biggest movers</h3>${useHist ? `<p class="hint">Change in NHL PE since ${esc(fmtDate(M.cmp))} (${daysBetween(M.cmp, STATS.asof)} days).${daysBetween(M.cmp, STATS.asof) < 21 ? " The daily stats job builds this up to a full month." : ""}</p>` : '<p class="hint">This season\'s league-adjusted pace against last season\'s (8+ games). Switches to the past month once the daily stats job has a few weeks of history.</p>'}
       ${up.length ? `<div class="lab good">Risers</div><ol>${up.map(mvRow).join("")}</ol>` : ""}
       ${dn.length ? `<div class="lab bad">Fallers</div><ol>${dn.map(mvRow).join("")}</ol>` : ""}
       ${!up.length && !dn.length ? '<p class="empty">No movement to show yet.</p>' : ""}</section>
-    <section class="col u"><h3>${ICON.up} Top 10 under-valued</h3><p class="hint">Producing above their salary and draft slot. Yours are trade bait.</p><ol>${under.map((x, i) => listRow(x, i, { bait: true })).join("")}</ol></section>
-    <section class="col o"><h3>${ICON.down} Top 10 over-valued</h3><p class="hint">Salary or draft slot well above their output.</p><ol>${over.map((x, i) => listRow(x, i)).join("")}</ol></section>
+    <section class="col u"><h3>${ICON.up} Top 10 under-valued</h3><p class="hint">Producing above their salary and draft slot. On other teams these are the ones to ask about; yours are trade bait.</p><ol>${under.map((x, i) => listRow(x, i, { bait: true })).join("")}</ol></section>
+    <section class="col o"><h3>${ICON.down} Top 10 over-valued</h3><p class="hint">Salary or draft slot well above their output. Don't pay full price for these; shop your own.</p><ol>${over.map((x, i) => listRow(x, i)).join("")}</ol></section>
   </div>`;
 }
 function renderTeams() {
-  const teams = ROSTER.teams;
+  const teams = ROSTER.teams, me = teamOf(MINE());
   $("rail").innerHTML = teams.map(t => `<a href="#t-${esc(t.code)}">${esc(t.name)}</a>`).join("");
   $("teamlist").innerHTML = teams.map(t => {
     const pk = picks(t.code);
     const vbox = (k, label, list) => list.length ? `<div class="vgrp ${k}"><div class="tag">${k === "under" ? ICON.up : ICON.down}${label}</div>${list.map((p, i) => `<div class="v">
       <div class="nm"><b>${esc(nm(p.n))}</b>${vchip(p)}${pills(p)}</div>${facts(p)}${stats(p, false)}${extras(p)}${say(take(k, t.code, p, i))}</div>`).join("")}</div>` : "";
+    const mine = isMine(t.code), ask = mine ? null : asksFor(t.code, pk.top[0]);
+    const wants = ask?.list.length ? `<div class="sec wants"><div class="lab">What they'd want from ${esc(me.name)}</div>
+      <p class="hint">Your forwards closest in trade value to ${esc(nm(pk.top[0].n))} (TV ${pk.top[0].tv}). ${esc(t.name)} are thinnest at ${POS_NAME[ask.need]}, so those come first when it's close.</p>
+      <ul class="asks">${ask.list.map(x => `<li><span class="a1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}<span class="tv">TV ${x.tv}</span></span>
+        <span class="a2">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · ${esc(keyTxt(x))}${x.pe != null ? ` · PE ${x.pe}` : ""}</span>
+        ${mockBtn(t.code, x, pk.top[0], `Mock for ${nm(pk.top[0].n)}`)}</li>`).join("")}</ul></div>` : "";
     return `<section class="team" id="t-${esc(t.code)}">
-  <div class="th"><h2><span class="rk">#${t.rank}</span>${esc(t.name)}${t.mine ? ' <span class="pill mine">Yours</span>' : ""}</h2><span class="meta">GM ${esc(t.gm)}</span></div>
-  <div class="sec"><div class="lab">${t.mine ? "Your top 3 prospects" : "Top 3 targets"}</div>
+  <div class="th"><h2><span class="rk">#${t.rank}</span>${esc(t.name)}${mine ? ' <span class="pill mine">Yours</span>' : ""}</h2><span class="meta">GM ${esc(t.gm)}</span></div>
+  <div class="sec"><div class="lab">${mine ? "Your top 3 prospects" : `Top 3 for ${esc(me.name)} to target`}</div>
   ${pk.top.map((p, i) => playerBlock(p, "top", t.code, i + 1)).join("")}</div>
-  <div class="vc">${vbox("under", t.mine ? "Under-valued · trade bait" : "Under-valued", pk.under)}${vbox("over", "Over-valued", pk.over)}</div>
+  <div class="vc">${vbox("under", mine ? "Under-valued · your trade bait" : "Under-priced · ask about these", pk.under)}${vbox("over", mine ? "Over-valued · shop before the price drops" : "Over-priced · don't pay full value", pk.over)}</div>
+  ${wants}
 </section>`;
   }).join("");
 }
@@ -315,7 +438,7 @@ function renderMine() {
     <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}</span>
     <span class="rm">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></summary>
     <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", code, x))}</div></details>`).join("")}</div></section>`;
-  $("minesel").addEventListener("change", e => { store.set(LS_MINE, e.target.value); renderMine(); renderTrade(); poolResults(); });
+  $("minesel").addEventListener("change", e => { store.set(LS_MINE, e.target.value); render(); $("minesel").focus(); });
   $("analyze").addEventListener("click", analyzeTeam);
 }
 // ---------- player pool (search + tag filters) ----------
@@ -328,7 +451,7 @@ const TAGS = [
   ["up", "Contract up", x => x.up],
   ["nhl", "Playing in NHL", x => x.cur.some(l => l.lg === "NHL")],
   ["nofhl", "No FHL", x => x.nofhl],
-  ["mine", "Yours", x => x.team?.mine],
+  ["mine", "Yours", x => isMine(x.t)],
 ];
 const SORTS = {
   T: ["Target score", (a, b) => (b.grp !== "G") - (a.grp !== "G") || (b.T ?? -9) - (a.T ?? -9)],
@@ -400,7 +523,7 @@ function poolResults() {
     <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${pills(x)}<span class="tv" title="Trade value, 0 to 100">TV ${x.tv}</span></span>
     <span class="rm">${esc(x.team?.name)} · ${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></summary>
     <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", x.t, x))}
-      <div><button type="button" class="btn sm${inT ? " on" : ""}" data-trade="${esc(x.k)}">${inT ? "In the trade · remove" : x.team?.mine ? "Offer in a trade" : "Add to a trade"}</button></div></div></details>`;
+      <div><button type="button" class="btn sm${inT ? " on" : ""}" data-trade="${esc(x.k)}">${inT ? "In the trade · remove" : isMine(x.t) ? "Offer in a trade" : "Add to a trade"}</button></div></div></details>`;
   }).join("") : '<p class="empty">No players match these filters.</p>';
   $("pmore").hidden = list.length <= shown.length;
 }
@@ -522,6 +645,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
 }));
 window.addEventListener("hashchange", route);
 $("v-trade").addEventListener("click", tradeClick);
+document.addEventListener("click", e => { const b = e.target.closest("[data-mock]"); if (b) mockTrade(b.dataset.mock); });
 
 // ---------- progress ----------
 function prog(msg, err = false) { const el = $("prog"); el.textContent = msg || ""; el.classList.toggle("on", !!msg); el.classList.toggle("err", err); }
@@ -585,7 +709,7 @@ function playerLine(x) {
 }
 function teamPayload(code) {
   const m = M.byTeam[code];
-  return `Team: ${m.team.name} (standings #${m.team.rank})${m.team.mine ? " — this is the reader's own team, so 'under-valued' players are trade bait to shop" : ""}\nStats through ${STATS.asof}.\nModel picks: top ${m.top.map(x => x.n).join(" / ")}; under ${m.under.map(x => x.n).join(" / ") || "none"}; over ${m.over.map(x => x.n).join(" / ") || "none"}.\n\nProspects (name | pos | age | NHL org | contract | draft | stats | model):\n${m.ps.map(playerLine).join("\n")}`;
+  return `Team: ${m.team.name} (standings #${m.team.rank})${isMine(code) ? " — this is the reader's own team, so 'under-valued' players are trade bait to shop" : ` — the reader manages ${teamOf(MINE()).name}, a rival team. Write every take as advice to that reader: is this player worth trading for, and at what price. Under-valued players here are the ones to ask about; over-valued ones are not worth full price.`}\nStats through ${STATS.asof}.\nModel picks: top ${m.top.map(x => x.n).join(" / ")}; under ${m.under.map(x => x.n).join(" / ") || "none"}; over ${m.over.map(x => x.n).join(" / ") || "none"}.\n\nProspects (name | pos | age | NHL org | contract | draft | stats | model):\n${m.ps.map(playerLine).join("\n")}`;
 }
 function schemaFor(code) {
   const names = M.byTeam[code].ps.map(x => x.n);

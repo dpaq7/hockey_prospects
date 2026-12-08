@@ -2,8 +2,8 @@
 
 A phone- and laptop-friendly prospect tool for the FHL keeper league, in five tabs:
 
-- **League:** the #1 target in the league, top 10 targets, top 10 under- and over-valued prospects (Tartan Army's bargains flagged as trade bait), and the biggest risers and fallers.
-- **Teams:** every team's top 3 targets plus top 3 under- and top 3 over-valued prospects.
+- **League:** this week's moves (the Tartan Army forward to sell high and the forward on another team to buy low, reset every Monday morning), the #1 target in the league, top 10 targets, top 10 under- and over-valued prospects (Tartan Army's bargains flagged as trade bait), and the biggest risers and fallers.
+- **Teams:** every other team seen from Tartan Army's side: their top 3 to target, who is under-priced (ask about) and over-priced (don't pay full value), and which of your forwards they'd likely want back, each with a one-tap mock trade.
 - **My team:** a whole-team view with hot prospect alerts, contracts coming up, and an "Analyze with Claude" read.
 - **Players:** every prospect in one searchable list, filtered by tag (under-valued, over-valued, hot, contract up, playing in NHL, No FHL), team, position, age, NHL PE and contract year, with several sort orders.
 - **Trade:** a mock trade between your team and any other. Tap players on either side to build the deal; the trade table shows their stats side by side and a bar shows who the deal favours by trade value (0 to 100, from each player's target-score rank). Your trade is saved in this browser.
@@ -17,8 +17,12 @@ Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), 
 - `data/stats.json`: this season's and last season's stats in every league. Written by the daily GitHub Action.
 - `data/notes.json`: the hand-written takes from the last weekly report. Shown until Claude re-assesses.
 - `data/ids.json`: NHL player ids, matched automatically by the stats job.
-- `data/history.json`: roughly weekly snapshots kept by the stats job, used for the past-month movers.
+- `data/history.json`: one snapshot per week (the first run of each week, normally Monday 5 AM Eastern) plus the latest day, kept by the stats job. Used for this week's moves and the past-month movers.
 - `scripts/update_stats.py` + `.github/workflows/stats.yml`: daily stats refresh from the NHL's public API (the API blocks browser calls, so this runs server-side). Run it any time from **Actions > Update prospect stats > Run workflow**.
+
+## This week's moves
+
+Each forward's scoring over the last week (the newest weekly snapshot against the one before it, 2+ games) is put on the same league-adjusted scale as NHL PE and compared with the pace the model expected coming in. The sell-high is your biggest over-performer. The buy-low is the biggest under-performer among the top half of forwards on other teams, weighted toward better prospects. The picks hold until the next Monday run.
 
 ## The Refresh button
 
