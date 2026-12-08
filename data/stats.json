@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07",
+ "asof": "2026-12-08",
  "source": "api-web.nhle.com",
  "players": {
   "hagens|james": {
@@ -6564,8 +6564,8 @@
      "tm": "Boston College",
      "gp": 16,
      "g": 6,
-     "a": 9,
-     "p": 15
+     "a": 10,
+     "p": 16
     }
    ],
    "prv": [
@@ -7319,6 +7319,15 @@
   "cootes|braeden": {
    "cur": [
     {
+     "lg": "NHL",
+     "tm": "Vancouver Canucks",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "fp": 0
+    },
+    {
      "lg": "AHL",
      "tm": "Abbotsford Canucks",
      "gp": 14,
@@ -7975,7 +7984,7 @@
     {
      "lg": "NHL",
      "tm": "New Jersey Devils",
-     "gp": 6,
+     "gp": 7,
      "g": 2,
      "a": 4,
      "p": 6,
