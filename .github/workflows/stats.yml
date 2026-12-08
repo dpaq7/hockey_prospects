@@ -2,7 +2,9 @@ name: Update prospect stats
 
 on:
   schedule:
-    - cron: "0 10 * * *"   # daily, 10:00 UTC (5 AM Eastern)
+    # Daily at 10:00 UTC (5 AM Eastern). Monday's run also sets the weekly snapshot
+    # that "This week's moves" (sell high / buy low) is built from.
+    - cron: "0 10 * * *"
   workflow_dispatch: {}     # "Run workflow" button on the Actions tab
 
 permissions:

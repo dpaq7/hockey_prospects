@@ -91,22 +91,22 @@ def lines_for(land, season):
 
 
 def save_history(out):
-    """Keep roughly weekly snapshots of this season's lines (last 70 days) so the
-    site can show who moved most over the past month."""
+    """Keep one snapshot per week (the first run of each Monday-start week, normally
+    Monday morning's) plus today's, for the last 70 days. The site uses the weekly
+    ones for "This week's moves" and the past-month movers."""
     hp = DATA / "history.json"
     hist = json.loads(hp.read_text()) if hp.exists() else {"dates": {}}
     dates = hist.setdefault("dates", {})
     today = out["asof"]
-    snap = {k: v["cur"] for k, v in out["players"].items() if v.get("cur")}
-    kept = sorted(d for d in dates if d != today)
-    # Keep about one snapshot per week: if the one before the newest is under a week
-    # old, the newest is an in-between day and gets replaced by today's.
-    if len(kept) >= 2 and (date.fromisoformat(today) - date.fromisoformat(kept[-2])).days < 7:
-        del dates[kept[-1]]
-    dates[today] = snap
+    dates[today] = {k: v["cur"] for k, v in out["players"].items() if v.get("cur")}
+    week = lambda d: date.fromisoformat(d) - timedelta(days=date.fromisoformat(d).weekday())
     cutoff = (date.fromisoformat(today) - timedelta(days=70)).isoformat()
-    for d in [d for d in dates if d < cutoff]:
-        del dates[d]
+    first = {}
+    for d in sorted(dates):
+        first.setdefault(week(d), d)
+    for d in list(dates):
+        if d < cutoff or (d != today and first[week(d)] != d):
+            del dates[d]
     hp.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
