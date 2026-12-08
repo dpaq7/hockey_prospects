@@ -291,3 +291,6 @@ header>.in{width:100%}
 .asks .a2{grid-column:1;font-size:.78rem;color:var(--muted)}
 .asks .btn{grid-column:2;grid-row:1 / span 2}
 @media (max-width:480px){.asks li{grid-template-columns:1fr}.asks .btn{grid-column:1;grid-row:auto;justify-self:start}}
+.scout{margin:0;padding:8px 12px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;font-size:.88rem}
+.col .sec.wants{padding-inline:0;padding-bottom:0;margin-top:6px}
+.act.target,.act.buy-low,.act.offer{color:var(--good)} .act.avoid{color:var(--bad)}

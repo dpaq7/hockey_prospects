@@ -5,8 +5,8 @@ const SDK_URL = "./vendor/anthropic-sdk.js"; // @anthropic-ai/sdk 1.8.0, bundled
 const MODEL = "claude-opus-5-5";
 const LS_KEY = "fhl.anthropicKey";
 const LS_AI = "fhl.aiTakes.v2";
-const LS_TEAMAI = "fhl.teamAnalysis.v1";
-const LS_MINE = "fhl.myTeam";
+const LS_TEAMAI = "fhl.teamAnalysis.v2";
+const LS_VIEW = "fhl.viewTeam"; // which team the My team tab is showing; never changes whose side the app is on
 const CONCURRENCY = 4;
 const VALUE_SCALE = 2; // value gap (in standard deviations) × this, rounded, clamped to −5..+5
 const HOT_PE_JUMP = 6;
@@ -50,9 +50,12 @@ async function loadAll() {
   try { AI = JSON.parse(store.get(LS_AI) || "null"); } catch { AI = null; }
   try { TEAMAI = JSON.parse(store.get(LS_TEAMAI) || "{}"); } catch { TEAMAI = {}; }
 }
-const MINE = () => store.get(LS_MINE) || ROSTER.teams.find(t => t.mine)?.code || ROSTER.teams[0].code;
+// The app has one reader: the manager of the team flagged "mine" in players.json (Tartan Army).
+// Every view, including a look at another team, is advice for that manager.
+const MINE = () => ROSTER.teams.find(t => t.mine)?.code || ROSTER.teams[0].code;
+const VIEW = () => { const v = store.get(LS_VIEW); return teamOf(v) ? v : MINE(); };
 const teamOf = code => ROSTER.teams.find(t => t.code === code);
-const isMine = code => code === MINE(); // the team the reader manages (Tartan Army unless changed on My team)
+const isMine = code => code === MINE(); // the reader's own team
 
 // ---------- scoring ----------
 const grpOf = p => p.pos.includes("G") ? "G" : /D/.test(p.pos) ? "D" : "F";
@@ -389,6 +392,15 @@ function renderLeague() {
     <section class="col o"><h3>${ICON.down} Top 10 over-valued</h3><p class="hint">Salary or draft slot well above their output. Don't pay full price for these; shop your own.</p><ol>${over.map((x, i) => listRow(x, i)).join("")}</ol></section>
   </div>`;
 }
+function wantsBlock(t, target) {
+  const ask = asksFor(t.code, target), me = teamOf(MINE());
+  if (!ask.list.length) return "";
+  return `<div class="sec wants"><div class="lab">What they'd want from ${esc(me.name)}</div>
+      <p class="hint">Your forwards closest in trade value to ${esc(nm(target.n))} (TV ${target.tv}). ${esc(t.name)} are thinnest at ${POS_NAME[ask.need]}, so those come first when it's close.</p>
+      <ul class="asks">${ask.list.map(x => `<li><span class="a1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}<span class="tv">TV ${x.tv}</span></span>
+        <span class="a2">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · ${esc(keyTxt(x))}${x.pe != null ? ` · PE ${x.pe}` : ""}</span>
+        ${mockBtn(t.code, x, target, `Mock for ${nm(target.n)}`)}</li>`).join("")}</ul></div>`;
+}
 function renderTeams() {
   const teams = ROSTER.teams, me = teamOf(MINE());
   $("rail").innerHTML = teams.map(t => `<a href="#t-${esc(t.code)}">${esc(t.name)}</a>`).join("");
@@ -396,12 +408,7 @@ function renderTeams() {
     const pk = picks(t.code);
     const vbox = (k, label, list) => list.length ? `<div class="vgrp ${k}"><div class="tag">${k === "under" ? ICON.up : ICON.down}${label}</div>${list.map((p, i) => `<div class="v">
       <div class="nm"><b>${esc(nm(p.n))}</b>${vchip(p)}${pills(p)}</div>${facts(p)}${stats(p, false)}${extras(p)}${say(take(k, t.code, p, i))}</div>`).join("")}</div>` : "";
-    const mine = isMine(t.code), ask = mine ? null : asksFor(t.code, pk.top[0]);
-    const wants = ask?.list.length ? `<div class="sec wants"><div class="lab">What they'd want from ${esc(me.name)}</div>
-      <p class="hint">Your forwards closest in trade value to ${esc(nm(pk.top[0].n))} (TV ${pk.top[0].tv}). ${esc(t.name)} are thinnest at ${POS_NAME[ask.need]}, so those come first when it's close.</p>
-      <ul class="asks">${ask.list.map(x => `<li><span class="a1"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}<span class="tv">TV ${x.tv}</span></span>
-        <span class="a2">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · ${esc(keyTxt(x))}${x.pe != null ? ` · PE ${x.pe}` : ""}</span>
-        ${mockBtn(t.code, x, pk.top[0], `Mock for ${nm(pk.top[0].n)}`)}</li>`).join("")}</ul></div>` : "";
+    const mine = isMine(t.code), wants = mine ? "" : wantsBlock(t, pk.top[0]);
     return `<section class="team" id="t-${esc(t.code)}">
   <div class="th"><h2><span class="rk">#${t.rank}</span>${esc(t.name)}${mine ? ' <span class="pill mine">Yours</span>' : ""}</h2><span class="meta">GM ${esc(t.gm)}</span></div>
   <div class="sec"><div class="lab">${mine ? "Your top 3 prospects" : `Top 3 for ${esc(me.name)} to target`}</div>
@@ -412,34 +419,49 @@ function renderTeams() {
   }).join("");
 }
 function renderMine() {
-  const code = MINE(), t = teamOf(code), m = M.byTeam[code];
+  const code = VIEW(), t = teamOf(code), m = M.byTeam[code], own = isMine(code), me = teamOf(MINE());
   const ps = m.ps.slice().sort((a, b) => (b.grp !== "G") - (a.grp !== "G") || (b.T ?? -9) - (a.T ?? -9));
-  const hot = ps.filter(x => x.hot);
-  const ups = ps.filter(x => x.up);
-  const ta = TEAMAI[code];
+  const hot = ps.filter(x => x.hot), ups = ps.filter(x => x.up);
+  const cold = ps.filter(x => x.wk && x.wk.score < 0 && x.tv >= BUY_MIN_TV).sort((a, b) => a.wk.score - b.wk.score).slice(0, 3);
+  const pk = picks(code), ta = TEAMAI[code];
+  const mvList = (list, names) => list?.length ? `<ul class="moves">${list.map(mv => `<li><span class="act ${esc(mv.action.replace(/\s+/g, "-"))}">${esc(mv.action)}</span> <b>${esc(nm(mv.name))}</b> ${esc(mv.why)}</li>`).join("")}</ul>` : "";
+  const hotLine = x => `<li><b>${esc(nm(x.n))}</b> ${esc(x.pos)}, ${x.age}: ${esc(keyTxt(x))}${x.dPE != null ? `, NHL PE up ${Math.round(x.dPE)} since ${esc(fmtDate(M.cmp))}` : x.prvE && x.eRaw ? `, ${Math.round((x.eRaw / x.prvE - 1) * 100)}% above last year's league-adjusted pace` : ""}.</li>`;
+  const kpi = (n, label, cls = "") => `<div class="kpi ${cls}"><b>${n}</b><span>${label}</span></div>`;
   $("v-mine").innerHTML = `
   <div class="mine-h">
-    <label class="sel">Team <select id="minesel">${ROSTER.teams.map(x => `<option value="${esc(x.code)}"${x.code === code ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <label class="sel">${own ? "Team" : "Scouting"} <select id="minesel">${ROSTER.teams.map(x => `<option value="${esc(x.code)}"${x.code === code ? " selected" : ""}>${esc(x.name)}${isMine(x.code) ? " (yours)" : ""}</option>`).join("")}</select></label>
+    ${own ? "" : `<button class="btn" id="backmine" type="button">Back to ${esc(me.name)}</button>`}
     <button class="btn" id="analyze" type="button">${ICON.fire.replace('aria-hidden="true"', 'aria-hidden="true" class="ic"')}<span>Analyze with Claude</span></button>
   </div>
-  <div class="kpis">
-    <div class="kpi"><b>${ps.length}</b><span>prospects</span></div>
-    <div class="kpi hot"><b>${hot.length}</b><span>hot</span></div>
-    <div class="kpi"><b>${ps.filter(x => x.deg > 0).length}</b><span>under-valued</span></div>
-    <div class="kpi"><b>${ps.filter(x => x.deg < 0).length}</b><span>over-valued</span></div>
-    <div class="kpi"><b>${ups.length}</b><span>contracts up</span></div>
+  ${own ? "" : `<p class="scout">Scouting <b>${esc(t.name)}</b> (GM ${esc(t.gm)}, #${t.rank}) for ${esc(me.name)}. Everything below is advice for your side of a trade.</p>`}
+  <div class="kpis">${own
+    ? kpi(ps.length, "prospects") + kpi(hot.length, "hot", "hot") + kpi(ps.filter(x => x.deg > 0).length, "under-valued · trade bait") + kpi(ps.filter(x => x.deg < 0).length, "over-valued · shop") + kpi(ups.length, "contracts up")
+    : kpi(ps.length, "prospects") + kpi(ps.filter(x => x.deg > 0).length, "under-priced · ask about") + kpi(ps.filter(x => x.deg < 0).length, "over-priced · avoid") + kpi(hot.length, "hot · price rising", "hot") + kpi(ups.length, "contracts up · leverage")}
   </div>
-  ${ta ? `<section class="col analysis"><h3>Claude's read on ${esc(t.name)}</h3><p class="hint">${esc(fmtWhen(ta.at))}</p><p>${esc(ta.summary)}</p>${ta.moves?.length ? `<ul class="moves">${ta.moves.map(mv => `<li><span class="act ${esc(mv.action)}">${esc(mv.action)}</span> <b>${esc(nm(mv.name))}</b> ${esc(mv.why)}</li>`).join("")}</ul>` : ""}</section>` : ""}
-  <section class="col alert"><h3>${ICON.fire} Hot prospect alerts</h3>
-    ${hot.length ? `<ul class="alerts">${hot.map(x => `<li><b>${esc(nm(x.n))}</b> ${esc(x.pos)}, ${x.age}: ${esc(keyTxt(x))}${x.dPE != null ? `, NHL PE up ${Math.round(x.dPE)} since ${esc(fmtDate(M.cmp))}` : x.prvE && x.eRaw ? `, ${Math.round((x.eRaw / x.prvE - 1) * 100)}% above last year's league-adjusted pace` : ""}.</li>`).join("")}</ul>` : '<p class="empty">No one is heating up right now.</p>'}
-  </section>
-  <section class="col"><h3>Whole prospect list</h3><p class="hint">Sorted by target score. Tap a row for stats.</p>
-  <div class="roster">${ps.map(x => `<details class="rr${x.hot ? " is-hot" : ""}"><summary>
-    <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}</span>
+  ${ta ? `<section class="col analysis"><h3>${own ? `Claude's read on ${esc(t.name)}` : `Claude's read on ${esc(t.name)}, for ${esc(me.name)}`}</h3><p class="hint">${esc(fmtWhen(ta.at))}</p><p>${esc(ta.summary)}</p>${mvList(ta.moves)}${ta.offers?.length ? `<div class="lab">What to offer from ${esc(me.name)}</div>${mvList(ta.offers.map(o => ({ ...o, action: "offer" })))}` : ""}</section>` : ""}
+  ${own ? `<section class="col alert"><h3>${ICON.fire} Hot prospect alerts</h3>
+    ${hot.length ? `<ul class="alerts">${hot.map(hotLine).join("")}</ul>` : '<p class="empty">No one is heating up right now.</p>'}
+  </section>` : `
+  <section class="col"><h3>Who to target</h3><p class="hint">${esc(t.name)}'s best forwards for ${esc(me.name)} to go after.</p>
+    ${pk.top.map((p, i) => playerBlock(p, "top", code, i + 1)).join("")}
+    ${wantsBlock(t, pk.top[0])}</section>
+  <div class="grid2">
+    <section class="col u"><h3>${ICON.up} Buy windows</h3><p class="hint">Well-rated forwards who fell short of the model's pace last week, so the price may be soft.</p>
+      ${cold.length ? `<ul class="alerts">${cold.map(x => `<li><b>${esc(nm(x.n))}</b> ${esc(x.pos)}, ${x.age}: ${esc(wkLine(x))}, a ${x.wk.pe} PE pace against ${x.wk.exp} expected. TV ${x.tv}.</li>`).join("")}</ul>` : '<p class="empty">Nobody worth chasing had a cold week.</p>'}</section>
+    <section class="col o"><h3>${ICON.fire} Price rising</h3><p class="hint">Hot right now. Expect ${esc(t.gm)} to ask for more; wait unless you rate the player long term.</p>
+      ${hot.length ? `<ul class="alerts">${hot.map(hotLine).join("")}</ul>` : '<p class="empty">No one here is heating up.</p>'}</section>
+  </div>`}
+  <section class="col"><h3>${own ? "Whole prospect list" : `${esc(t.name)} prospect list`}</h3><p class="hint">Sorted by target score. Tap a row for stats${own ? "" : " and to add a player to a mock trade"}.</p>
+  <div class="roster" id="minelist">${ps.map(x => `<details class="rr${x.hot ? " is-hot" : ""}"><summary>
+    <span class="rn"><b>${esc(nm(x.n))}</b>${vchip(x)}${x.hot ? `<span class="pill hot">${ICON.fire}Hot</span>` : ""}${x.up ? `<span class="pill cu">${ICON.clock}Up ${esc(String(x.exp).slice(0, 4))}</span>` : ""}${x.nofhl ? '<span class="pill nf">No FHL</span>' : ""}<span class="tv" title="Trade value, 0 to 100">TV ${x.tv}</span></span>
     <span class="rm">${esc(x.pos)} · ${x.age} · ${f2(x.sal)} thru ${esc(x.exp)} · <span class="ks">${esc(keyTxt(x))}</span>${x.pe != null ? ` · PE ${x.pe}` : ""} · ETA ${esc(x.eta)}${x.dPE != null ? ` · ${x.dPE >= 0 ? "▲" : "▼"}${Math.abs(Math.round(x.dPE))}` : ""}</span></summary>
-    <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", code, x))}</div></details>`).join("")}</div></section>`;
-  $("minesel").addEventListener("change", e => { store.set(LS_MINE, e.target.value); render(); $("minesel").focus(); });
+    <div class="rd">${facts(x)}${stats(x, true)}${extras(x)}${say(take("top", code, x))}
+      <div><button type="button" class="btn sm${inTrade(x.k) ? " on" : ""}" data-trade="${esc(x.k)}">${inTrade(x.k) ? "In the trade · remove" : own ? "Offer in a trade" : "Add to a trade"}</button></div></div></details>`).join("")}</div></section>`;
+  const view = v => { store.set(LS_VIEW, v); renderMine(); $("minesel").focus(); };
+  $("minesel").addEventListener("change", e => view(e.target.value));
+  $("backmine")?.addEventListener("click", () => view(MINE()));
   $("analyze").addEventListener("click", analyzeTeam);
+  $("minelist").addEventListener("click", e => { const b = e.target.closest("[data-trade]"); if (b) { const k = b.dataset.trade, open = [...document.querySelectorAll("#minelist details[open] [data-trade]")].map(d => d.dataset.trade); toggleTrade(k); poolResults(); renderMine(); for (const o of open) document.querySelector(`#minelist [data-trade="${CSS.escape(o)}"]`)?.closest("details")?.setAttribute("open", ""); } });
 }
 // ---------- player pool (search + tag filters) ----------
 const POOL = { q: "", team: "", pos: "", tags: new Set(), age: "", pe: "", exp: "", sort: "T", limit: 60 };
@@ -688,7 +710,7 @@ const LEAGUE_FACTS = `League facts:
 - Defensemen are left out of this report entirely; you will only see forwards and goalies. Judge forwards on offense.
 - Prospects age out at 24. More years left as a prospect and a salary further under the 1.75 maximum both add value.
 - Value score runs from −5 (badly over-valued) to +5 (badly under-valued). NHL PE is projected FHL points per 82 NHL games at the current league-adjusted pace.`;
-const SYSTEM = `You are a sharp fantasy hockey analyst writing a prospect report for a keeper league called the FHL.
+const SYSTEM = `You are a sharp fantasy hockey analyst writing a prospect report for a keeper league called the FHL. The report has exactly one reader: the manager of one team (named in each request). Everything you write is advice for that manager, never for the manager of the team being described.
 
 ${LEAGUE_FACTS}
 
@@ -709,7 +731,7 @@ function playerLine(x) {
 }
 function teamPayload(code) {
   const m = M.byTeam[code];
-  return `Team: ${m.team.name} (standings #${m.team.rank})${isMine(code) ? " — this is the reader's own team, so 'under-valued' players are trade bait to shop" : ` — the reader manages ${teamOf(MINE()).name}, a rival team. Write every take as advice to that reader: is this player worth trading for, and at what price. Under-valued players here are the ones to ask about; over-valued ones are not worth full price.`}\nStats through ${STATS.asof}.\nModel picks: top ${m.top.map(x => x.n).join(" / ")}; under ${m.under.map(x => x.n).join(" / ") || "none"}; over ${m.over.map(x => x.n).join(" / ") || "none"}.\n\nProspects (name | pos | age | NHL org | contract | draft | stats | model):\n${m.ps.map(playerLine).join("\n")}`;
+  return `Team: ${m.team.name} (standings #${m.team.rank})${isMine(code) ? ` — this is the reader's own team (${teamOf(MINE()).name}), so 'top' means the prospects to build around or sell for the most, and 'under-valued' players are trade bait to shop` : ` — the reader manages ${teamOf(MINE()).name}, a rival team. Write every take as advice to that reader: is this player worth trading for, and at what price. Under-valued players here are the ones to ask about; over-valued ones are not worth full price.`}\nStats through ${STATS.asof}.\nModel picks: top ${m.top.map(x => x.n).join(" / ")}; under ${m.under.map(x => x.n).join(" / ") || "none"}; over ${m.over.map(x => x.n).join(" / ") || "none"}.\n\nProspects (name | pos | age | NHL org | contract | draft | stats | model):\n${m.ps.map(playerLine).join("\n")}`;
 }
 function schemaFor(code) {
   const names = M.byTeam[code].ps.map(x => x.n);
@@ -786,17 +808,27 @@ async function withKey(reason, fn) {
   }
 }
 async function analyzeTeam() {
-  const code = MINE(), t = teamOf(code), btn = $("analyze");
-  btn.disabled = true; btn.classList.add("spin"); prog(`Claude is analyzing ${t.name}…`);
+  const code = VIEW(), t = teamOf(code), own = isMine(code), me = teamOf(MINE()), btn = $("analyze");
+  btn.disabled = true; btn.classList.add("spin"); prog(own ? `Claude is analyzing ${t.name}…` : `Claude is scouting ${t.name} for ${me.name}…`);
   try {
-    const schema = { type: "object", additionalProperties: false, required: ["summary", "moves"], properties: {
-      summary: { type: "string", description: "3 or 4 sentences on the state of this prospect pool" },
-      moves: { type: "array", description: "4 to 6 suggested moves, most important first", items: { type: "object", additionalProperties: false, required: ["name", "action", "why"], properties: {
-        name: { type: "string", enum: M.byTeam[code].ps.map(x => x.n) }, action: { type: "string", enum: ["hold", "sell", "promote", "watch", "drop"] }, why: { type: "string", description: "One sentence, 25 words at most, citing a number given" } } } } } };
-    const sys = `You are a fantasy hockey analyst advising the GM of one FHL keeper-league team on their prospect list.\n\n${LEAGUE_FACTS}\n\nGive a quick, practical read: where the pool is strong or thin, who is heating up, contracts coming up, and who to hold, sell (trade bait), promote to the active roster, watch, or drop. Use only the numbers given. Plain sentences, no hype, no emojis.`;
+    const move = (names, actions) => ({ type: "object", additionalProperties: false, required: ["name", "action", "why"], properties: {
+      name: { type: "string", enum: names }, action: { type: "string", enum: actions }, why: { type: "string", description: "One sentence, 25 words at most, citing a number given" } } });
+    const names = M.byTeam[code].ps.map(x => x.n);
+    const schema = own
+      ? { type: "object", additionalProperties: false, required: ["summary", "moves"], properties: {
+          summary: { type: "string", description: "3 or 4 sentences on the state of this prospect pool" },
+          moves: { type: "array", description: "4 to 6 suggested moves, most important first", items: move(names, ["hold", "sell", "promote", "watch", "drop"]) } } }
+      : { type: "object", additionalProperties: false, required: ["summary", "moves", "offers"], properties: {
+          summary: { type: "string", description: `3 or 4 sentences for the ${me.name} manager: what this team has worth going after, where its list is thin, and how to approach its GM` },
+          moves: { type: "array", description: `4 to 6 of THIS team's players, most important first, each with what the ${me.name} manager should do about them`, items: move(names, ["target", "buy low", "watch", "avoid"]) },
+          offers: { type: "array", description: `2 or 3 ${me.name} players to offer this team, best fit first`, items: { type: "object", additionalProperties: false, required: ["name", "why"], properties: { name: { type: "string", enum: M.byTeam[MINE()].ps.map(x => x.n) }, why: { type: "string", description: "One sentence, 25 words at most: why this team would want the player and why the reader can spare them" } } } } } };
+    const sys = own
+      ? `You are a fantasy hockey analyst advising the GM of one FHL keeper-league team on their prospect list.\n\n${LEAGUE_FACTS}\n\nGive a quick, practical read: where the pool is strong or thin, who is heating up, contracts coming up, and who to hold, sell (trade bait), promote to the active roster, watch, or drop. Use only the numbers given. Plain sentences, no hype, no emojis.`
+      : `You are a fantasy hockey analyst advising the GM of ${me.name}, an FHL keeper-league team. You are scouting a rival team's prospect list for a possible trade. Your only reader is the ${me.name} GM: never give advice to the rival's manager, and never say what the rival should hold, sell, promote or drop.\n\n${LEAGUE_FACTS}\n\nSay which of the rival's prospects to target, which are under-priced or in a cold spell (buy low), which to watch, and which to avoid because salary or draft slot outruns output. Then pick ${me.name} players to offer: ones the rival would want (their thin positions, comparable trade value) that ${me.name} can spare (over-valued, hot and likely to cool, or surplus at a position). Use only the numbers given. Plain sentences, no hype, no emojis.`;
+    const user = own ? teamPayload(code) : `RIVAL TEAM TO SCOUT\n${teamPayload(code)}\n\nTrade value (0 to 100) for the rival's players: ${M.byTeam[code].ps.map(x => `${x.n} ${x.tv}`).join("; ")}\n\nTHE READER'S OWN TEAM\n${teamPayload(MINE())}\n\nTrade value for the reader's players: ${M.byTeam[MINE()].ps.map(x => `${x.n} ${x.tv}`).join("; ")}`;
     const ok = await withKey("Analyze with Claude needs an Anthropic API key.", async key => {
       const client = await sdkClient(key);
-      const out = await ask(client, sys, teamPayload(code), schema, 8000);
+      const out = await ask(client, sys, user, schema, 8000);
       TEAMAI[code] = { ...out, at: new Date().toISOString() };
       store.set(LS_TEAMAI, JSON.stringify(TEAMAI));
     });

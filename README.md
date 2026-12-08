@@ -4,7 +4,7 @@ A phone- and laptop-friendly prospect tool for the FHL keeper league, in five ta
 
 - **League:** this week's moves (the Tartan Army forward to sell high and the forward on another team to buy low, reset every Monday morning), the #1 target in the league, top 10 targets, top 10 under- and over-valued prospects (Tartan Army's bargains flagged as trade bait), and the biggest risers and fallers.
 - **Teams:** every other team seen from Tartan Army's side: their top 3 to target, who is under-priced (ask about) and over-priced (don't pay full value), and which of your forwards they'd likely want back, each with a one-tap mock trade.
-- **My team:** a whole-team view with hot prospect alerts, contracts coming up, and an "Analyze with Claude" read.
+- **My team:** Tartan Army's whole list with hot prospect alerts, contracts coming up, and an "Analyze with Claude" read. The team picker turns the tab into a scouting page for any other team, still written for Tartan Army: who to target, what they'd want back, buy windows (cold weeks), whose price is rising, and a Claude read that says who to go after and what to offer. The app always speaks to the Tartan Army manager, whichever team is on screen.
 - **Players:** every prospect in one searchable list, filtered by tag (under-valued, over-valued, hot, contract up, playing in NHL, No FHL), team, position, age, NHL PE and contract year, with several sort orders.
 - **Trade:** a mock trade between your team and any other. Tap players on either side to build the deal; the trade table shows their stats side by side and a bar shows who the deal favours by trade value (0 to 100, from each player's target-score rank). Your trade is saved in this browser.
 
