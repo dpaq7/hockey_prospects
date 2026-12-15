@@ -9,11 +9,14 @@ const LS_TEAMAI = "fhl.teamAnalysis.v1";
 const LS_MINE = "fhl.myTeam";
 const CONCURRENCY = 4;
 const VALUE_SCALE = 2; // value gap (in standard deviations) × this, rounded, clamped to −5..+5
-const HOT_PE_JUMP = 6;
+const HOT_PE_JUMP = 6; // NHL PE points gained since the comparison date that counts as "hot"
 const AGE_OUT = 24;   // prospects lose prospect status at this age
 const MAX_SAL = 1.75; // top prospect salary; "cap room" = how far under it a player sits
 const W_CAP = 0.4, W_RUNWAY = 0.4; // weight of cap room and years-to-24 in the target score (Dan, Dec 1)
-const W_RUNWAY_VAL = 0.3;            // and of years-to-24 in the value score // NHL PE points gained since the comparison date that counts as "hot"
+const W_RUNWAY_VAL = 0.3;            // and of years-to-24 in the value score
+// NHL PE is a rolling average (Dan, Dec 15): pace over about the last ROLL_DAYS days of games, not the whole season.
+const ROLL_DAYS = 30;    // length of the rolling window
+const ROLL_MIN_GP = 10;  // with fewer games than this in the window, season pace fills in the missing games
 
 // League strength (NHL equivalency) factors and short labels.
 const F = { NHL: 1, KHL: .77, SHL: .57, Liiga: .43, DEL: .5, AHL: .39, HockeyAllsvenskan: .3, VHL: .3, NCAA: .21, ECHL: .2,
@@ -58,7 +61,32 @@ const isMine = code => code === MINE(); // the team the reader manages (Tartan A
 const grpOf = p => p.pos.includes("G") ? "G" : /D/.test(p.pos) ? "D" : "F";
 // Dan asked to drop defensemen from the report entirely (Dec 1).
 const noD = r => ({ ...r, players: r.players.filter(p => grpOf(p) !== "D") });
-function rate(p, st) {
+// League-adjusted scoring between two sets of season lines (an older snapshot and a newer one).
+// ok is false when the two can't be compared (games went down, or the point columns don't line up).
+function span(nowLines, thenLines) {
+  const a = leagueTotals(nowLines), b = leagueTotals(thenLines);
+  let gp = 0, adj = 0, main = null;
+  for (const [lg, n] of Object.entries(a)) {
+    const was = b[lg] || { gp: 0, p: 0, fp: 0, hasP: true, hasFp: true };
+    const dgp = n.gp - was.gp;
+    if (dgp < 0) return { ok: false };
+    if (!dgp) continue;
+    const useFp = lg === "NHL" && n.hasFp && was.hasFp;
+    if (!useFp && !(n.hasP && was.hasP)) return { ok: false };
+    const pts = useFp ? n.fp - was.fp : n.p - was.p;
+    gp += dgp; adj += useFp ? pts * 0.9 : pts * F[lg];
+    if (!main || dgp > main.gp) main = { lg, gp: dgp, pts, fhl: useFp };
+  }
+  return { ok: true, gp, adj, main };
+}
+// Snapshots that can start the rolling window ending on `asof`, the one closest to ROLL_DAYS back first.
+// Empty while there is no snapshot at least a week old (the season pace is used until then).
+function rollBases(asof) {
+  const off = d => Math.abs(daysBetween(d, asof) - ROLL_DAYS);
+  return Object.keys(HIST.dates || {}).filter(d => { const n = daysBetween(d, asof); return n >= 7 && n <= ROLL_DAYS * 1.5; }).sort((a, b) => off(a) - off(b));
+}
+// base = the player's lines at the start of the rolling window (omit for plain season pace).
+function rate(p, st, base) {
   st = st || { cur: [], prv: [] };
   const grp = grpOf(p);
   const cur = (st.cur || []).filter(l => (F[l.lg] != null || l.w != null) && l.gp);
@@ -74,6 +102,14 @@ function rate(p, st) {
   let e = wt ? tot / wt : null;
   const eRaw = wt >= 8 ? e : null; // unblended pace, only with a real sample
   if (e != null && wt < 8 && prv) { const pe = (prv.p / prv.gp) * F[prv.lg]; e = (e * wt + pe * 8) / (wt + 8); }
+  // Rolling average: pace over the games played since the window opened. A thin window is topped up
+  // with games at the season pace, so a two-game week can't swing the number on its own.
+  const eSeason = e;
+  let rollGp = null;
+  if (e != null && base) {
+    const w = span(cur, base);
+    if (w.ok) { rollGp = w.gp; e = (w.adj + eSeason * Math.max(0, ROLL_MIN_GP - w.gp)) / Math.max(w.gp, ROLL_MIN_GP); }
+  }
   const proj = (e || 0) * 82;
   const agef = 1 + 0.12 * Math.max(0, 21 - p.age);
   const ped = p.dr ? 30 / Math.sqrt(p.dr[2]) : 0;
@@ -82,12 +118,16 @@ function rate(p, st) {
   if (!has) s = ped * 0.5 + p.sal * 3;
   const prvE = prv ? (prv.p / prv.gp) * F[prv.lg] : null;
   const runway = Math.max(0, AGE_OUT - p.age), capRoom = Math.max(0, MAX_SAL - p.sal);
-  return { ...p, grp, cur, prv, key, e, eRaw, prvE, proj, perf: proj * agef, ped, has, s, runway, capRoom };
+  return { ...p, grp, cur, prv, key, e, eSeason, rollGp, eRaw, prvE, proj, perf: proj * agef, ped, has, s, runway, capRoom };
 }
 function zs(xs) { if (!xs.length) return () => 0; const m = xs.reduce((a, b) => a + b, 0) / xs.length; const sd = Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length) || 1; return x => (x - m) / sd; }
 // Forwards only (defensemen are left out); goalies get no value score.
-function score(statsMap) {
-  const all = ROSTER.players.map(p => rate(p, statsMap[p.k]));
+// asof = the date the stats in statsMap are from; it sets where the rolling window starts.
+function score(statsMap, asof) {
+  const bases = asof ? rollBases(asof) : [];
+  // A player missing from the best snapshot (added to the roster later) uses the next closest one they are in.
+  const baseOf = k => { const d = bases.find(d => HIST.dates[d][k]); return d ? HIST.dates[d][k] : null; };
+  const all = ROSTER.players.map(p => rate(p, statsMap[p.k], baseOf(p.k)));
   for (const g of ["F"]) {
     const pool = all.filter(x => x.grp === g);
     const zt = zs(pool.map(x => x.s)), zc = zs(pool.map(x => x.capRoom)), zr = zs(pool.map(x => x.runway));
@@ -105,12 +145,12 @@ function compareDate() {
   return ds.reduce((best, d) => Math.abs(daysBetween("2000-01-01", d) - target) < Math.abs(daysBetween("2000-01-01", best) - target) ? d : best, ds[0]);
 }
 function runModel() {
-  const all = score(STATS.players);
+  const all = score(STATS.players, STATS.asof);
   const byK = Object.fromEntries(all.map(x => [x.k, x]));
   const cmp = compareDate();
   if (cmp) {
     const snap = HIST.dates[cmp];
-    const old = score(Object.fromEntries(Object.entries(STATS.players).map(([k, v]) => [k, { cur: snap[k] || [], prv: v.prv }])));
+    const old = score(Object.fromEntries(Object.entries(STATS.players).map(([k, v]) => [k, { cur: snap[k] || [], prv: v.prv }])), cmp);
     for (const o of old) {
       const x = byK[o.k];
       if (!x.has || !o.has || x.grp === "G") continue;
@@ -120,6 +160,7 @@ function runModel() {
   }
   for (const x of all) {
     x.pe = x.has && x.grp !== "G" ? Math.round(x.proj) : null;
+    x.peSeason = x.pe != null ? Math.round(x.eSeason * 82) : null;
     x.tier = tier(x); x.eta = eta(x);
     x.up = Number(String(x.exp).slice(0, 4)) <= seasonEnd() + 1;
     x.hot = x.grp !== "G" && x.has && (x.dPE != null ? x.dPE >= HOT_PE_JUMP : (x.prvE && x.eRaw != null && x.eRaw >= x.prvE * 1.3 && x.eRaw - x.prvE >= .08));
@@ -136,7 +177,8 @@ function runModel() {
     const over = el.filter(x => x.gap < 0).reverse().slice(0, 3);
     byTeam[t.code] = { team: t, ps, sk, top: sk.slice(0, 3), under, over };
   }
-  return { all, byK, byTeam, cmp, week };
+  const from = rollBases(STATS.asof)[0];
+  return { all, byK, byTeam, cmp, week, rollDays: from ? daysBetween(from, STATS.asof) : null };
 }
 // ---------- Monday moves: last week's surprise against the model's expectation ----------
 // The stats job keeps the first snapshot of every week (Monday morning's run). The newest of those
@@ -176,22 +218,12 @@ function weeklyMoves(all) {
     if (x.grp !== "F" || !o?.has || o.e == null) continue;
     const gpBefore = o.cur.reduce((a, l) => a + l.gp, 0);
     if (gpBefore < 5 && !o.prv) continue; // no real expectation to beat or miss
-    const a = leagueTotals(snapNow[x.k]), b = leagueTotals(snapThen[x.k]);
-    let gp = 0, adj = 0, main = null, ok = true;
-    for (const [lg, n] of Object.entries(a)) {
-      const was = b[lg] || { gp: 0, p: 0, fp: 0, hasP: true, hasFp: true };
-      const dgp = n.gp - was.gp;
-      if (dgp < 0) { ok = false; break; }
-      if (!dgp) continue;
-      const useFp = lg === "NHL" && n.hasFp && was.hasFp;
-      if (!useFp && !(n.hasP && was.hasP)) { ok = false; break; }
-      const pts = useFp ? n.fp - was.fp : n.p - was.p;
-      gp += dgp; adj += useFp ? pts * 0.9 : pts * F[lg];
-      if (!main || dgp > main.gp) main = { lg, gp: dgp, pts, fhl: useFp };
-    }
+    const { ok, gp, adj, main } = span(snapNow[x.k], snapThen[x.k]);
     if (!ok || gp < WEEK_MIN_GP) continue;
-    const diff = adj / gp - o.e;
-    x.wk = { gp, main, pe: Math.round(adj / gp * 82), exp: Math.round(o.e * 82), diff, score: diff * Math.sqrt(gp) };
+    // Expectation = the season pace coming in, not the rolling one: a hot fortnight shouldn't turn
+    // an ordinary week into a "slump".
+    const diff = adj / gp - o.eSeason;
+    x.wk = { gp, main, pe: Math.round(adj / gp * 82), exp: Math.round(o.eSeason * 82), diff, score: diff * Math.sqrt(gp) };
   }
   const wk = all.filter(x => x.wk);
   const sell = wk.filter(x => isMine(x.t) && x.wk.score > 0).sort((p, q) => q.wk.score - p.wk.score);
@@ -297,7 +329,8 @@ const keyTxt = x => !x.key ? "No games yet" : x.key.fp != null && x.key.w == nul
 const drs = p => p.dr ? `${p.dr[0]} R${p.dr[1]} #${p.dr[2]}` : "Undrafted";
 const contract = x => `<span class="${x.up ? "hl-up" : ""}">${f2(x.sal)} thru ${esc(x.exp)}</span>`;
 const facts = p => `<div class="facts"><span>${esc(p.pos)} · ${esc(p.nhl || "unsigned")}</span><span>age ${p.age} · ${p.runway} yr${p.runway === 1 ? "" : "s"} to ${AGE_OUT}</span><span>${esc(drs(p))}</span>${contract(p)}</div>`;
-const pe = x => x.pe == null ? "" : `<span class="pe" title="NHL performance expectation: projected FHL points per 82 NHL games at this season's league-adjusted pace">NHL PE <b>${x.pe}</b> · ${esc(x.tier)}</span>`;
+const rollTxt = () => M.rollDays ? `the last ${M.rollDays} days` : "this season";
+const pe = x => x.pe == null ? "" : `<span class="pe" title="NHL performance expectation: projected FHL points per 82 NHL games at the league-adjusted pace of ${rollTxt()}${x.peSeason != null && M.rollDays ? `. Whole season: ${x.peSeason}` : ""}">NHL PE <b>${x.pe}</b> · ${esc(x.tier)}</span>`;
 const stats = (p, showPrv) => `<div class="stat">${p.cur.length ? p.cur.map(l => `<div class="${l === p.key && p.cur.length > 1 ? "key" : l === p.key ? "key solo" : ""}">${lineTxt(l)}</div>`).join("") : "<div>No games yet this season</div>"}${showPrv && p.prv ? `<div class="last">last yr ${esc(lgName(p.prv.lg))} ${p.prv.p} pts in ${p.prv.gp}</div>` : ""}</div>`;
 const extras = x => { const c = comp(x); const bits = [pe(x), `<span>ETA ${esc(x.eta)}</span>`, c ? `<span>Comp: ${esc(c)}</span>` : "", trend(x)].filter(Boolean); return `<div class="xtra">${bits.join("")}</div>`; };
 const say = t => `<p class="say">${esc(t.text)}${t.src === "ai" ? ' <span class="src ai">Claude</span>' : t.src === "old" ? ` <span class="src">take from ${esc(fmtDate(NOTES.asof))}</span>` : ""}</p>`;
@@ -313,7 +346,7 @@ function render() {
   $("eb").textContent = `FHL 2026–27 · ${ROSTER.week}`;
   renderStatus();
   renderLeague(); renderTeams(); renderMine(); renderPool(); renderTrade();
-  $("foot").textContent = "Value score (−5 to +5): output this season, adjusted for league strength and age, against salary and draft slot, plus years left before the player ages out at 24. Targets also favor players further under the 1.75 salary maximum and with more prospect years left. Defensemen are left out of the report; goalies and players with no games get no value score. NHL PE is projected FHL points per 82 NHL games at this season's league-adjusted pace. ETA is an estimate from league, games and age. NHL lines show FHL points (G + A, +1 for each PP, SH or game-winning goal); other leagues show G-A-P. Contract up means it expires within the next two seasons. This week's moves compare each forward's last-week scoring (2+ games) with the league-adjusted pace the model expected coming in: the sell-high is your biggest over-performer, the buy-low is the biggest under-performer among the top half of forwards on other teams, weighted toward better prospects. Team pages are written from your side: who to ask about, who not to overpay for, and which of your forwards match their top target in trade value. Stats from NHL.com, refreshed daily.";
+  $("foot").textContent = "Value score (−5 to +5): recent output, adjusted for league strength and age, against salary and draft slot, plus years left before the player ages out at 24. Targets also favor players further under the 1.75 salary maximum and with more prospect years left. Defensemen are left out of the report; goalies and players with no games get no value score. NHL PE is a rolling average: projected FHL points per 82 NHL games at the league-adjusted pace of " + (M.rollDays ? `the last ${M.rollDays} days (the window settles at about ${ROLL_DAYS}); a player with fewer than ${ROLL_MIN_GP} games in that stretch is topped up with season pace` : "this season, moving to about the last " + ROLL_DAYS + " days once the stats job has a week of history") + ". ETA is an estimate from league, games and age. NHL lines show FHL points (G + A, +1 for each PP, SH or game-winning goal); other leagues show G-A-P. Contract up means it expires within the next two seasons. This week's moves compare each forward's last-week scoring (2+ games) with the league-adjusted pace the model expected coming in: the sell-high is your biggest over-performer, the buy-low is the biggest under-performer among the top half of forwards on other teams, weighted toward better prospects. Team pages are written from your side: who to ask about, who not to overpay for, and which of your forwards match their top target in trade value. Stats from NHL.com, refreshed daily.";
 }
 function listRow(x, i, opts = {}) {
   const c = comp(x);
@@ -687,7 +720,7 @@ const LEAGUE_FACTS = `League facts:
 - League-strength factors used to compare scoring across leagues (NHL = 1): KHL .77, SHL .57, DEL .5, Liiga .43, AHL .39, Allsvenskan/VHL .3, NCAA .21, ECHL .2, OHL/WHL .14, USHL/NTDP/MHL .12, QMJHL .11, Swedish/Finnish U20 .08.
 - Defensemen are left out of this report entirely; you will only see forwards and goalies. Judge forwards on offense.
 - Prospects age out at 24. More years left as a prospect and a salary further under the 1.75 maximum both add value.
-- Value score runs from −5 (badly over-valued) to +5 (badly under-valued). NHL PE is projected FHL points per 82 NHL games at the current league-adjusted pace.`;
+- Value score runs from −5 (badly over-valued) to +5 (badly under-valued). NHL PE is a rolling average: projected FHL points per 82 NHL games at the league-adjusted pace of about the last ${ROLL_DAYS} days (thin samples are topped up with season pace). The season-long PE is given beside it; a big gap between the two means a hot or cold stretch, not a new level.`;
 const SYSTEM = `You are a sharp fantasy hockey analyst writing a prospect report for a keeper league called the FHL.
 
 ${LEAGUE_FACTS}
@@ -705,7 +738,7 @@ For every pick give:
 function playerLine(x) {
   const cur = x.cur.length ? x.cur.map(l => l.fp != null && l.w == null ? `NHL ${l.gp}gp ${l.fp} FHL pts${l.g != null ? ` (${l.g}-${l.a}-${l.p})` : ""}` : l.w != null ? `${lgName(l.lg)} ${l.gp}gp ${l.w}W sv ${l.sv ?? "?"}` : `${lgName(l.lg)} ${l.gp}gp ${l.g}-${l.a}-${l.p}`).join("; ") : "no games";
   const prv = x.prv ? `${lgName(x.prv.lg)} ${x.prv.gp}gp ${x.prv.p}pts` : "–";
-  return `${x.n} | ${x.pos} | age ${x.age} (${x.runway} yrs to 24) | ${x.nhl || "unsigned"} | salary ${x.sal} thru ${x.exp} (${f2(x.capRoom)} under max)${x.up ? " (contract up soon)" : ""} | ${drs(x)}${x.nofhl ? " | NO FHL" : ""} | this season: ${cur} | last season: ${prv} | value ${x.deg ?? "n/a"} | NHL PE ${x.pe ?? "n/a"} | ETA ${x.eta}${x.dPE != null ? ` | PE change ${Math.round(x.dPE)}` : ""}`;
+  return `${x.n} | ${x.pos} | age ${x.age} (${x.runway} yrs to 24) | ${x.nhl || "unsigned"} | salary ${x.sal} thru ${x.exp} (${f2(x.capRoom)} under max)${x.up ? " (contract up soon)" : ""} | ${drs(x)}${x.nofhl ? " | NO FHL" : ""} | this season: ${cur} | last season: ${prv} | value ${x.deg ?? "n/a"} | NHL PE ${x.pe ?? "n/a"}${x.peSeason != null && M.rollDays ? ` (season ${x.peSeason})` : ""} | ETA ${x.eta}${x.dPE != null ? ` | PE change ${Math.round(x.dPE)}` : ""}`;
 }
 function teamPayload(code) {
   const m = M.byTeam[code];

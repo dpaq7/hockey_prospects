@@ -8,7 +8,7 @@ A phone- and laptop-friendly prospect tool for the FHL keeper league, in five ta
 - **Players:** every prospect in one searchable list, filtered by tag (under-valued, over-valued, hot, contract up, playing in NHL, No FHL), team, position, age, NHL PE and contract year, with several sort orders.
 - **Trade:** a mock trade between your team and any other. Tap players on either side to build the deal; the trade table shows their stats side by side and a bar shows who the deal favours by trade value (0 to 100, from each player's target-score rank). Your trade is saved in this browser.
 
-Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), an NHL PE (projected FHL points per 82 NHL games at this season's league-adjusted pace), an ETA estimate, and, after a Claude refresh, an NHL comparable. Defensemen are left out entirely (Dan's call); the report covers forwards, and goalies appear in the My team, Players and Trade tabs.
+Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), an NHL PE (a rolling average: projected FHL points per 82 NHL games at the league-adjusted pace of about the last 30 days; a player with fewer than 10 games in that stretch is topped up with season pace), an ETA estimate, and, after a Claude refresh, an NHL comparable. Defensemen are left out entirely (Dan's call); the report covers forwards, and goalies appear in the My team, Players and Trade tabs.
 
 ## How it works
 
@@ -17,7 +17,7 @@ Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), 
 - `data/stats.json`: this season's and last season's stats in every league. Written by the daily GitHub Action.
 - `data/notes.json`: the hand-written takes from the last weekly report. Shown until Claude re-assesses.
 - `data/ids.json`: NHL player ids, matched automatically by the stats job.
-- `data/history.json`: one snapshot per week (the first run of each week, normally Monday 5 AM Eastern) plus the latest day, kept by the stats job. Used for this week's moves and the past-month movers.
+- `data/history.json`: one snapshot per week (the first run of each week, normally Monday 5 AM Eastern) plus the latest day, kept by the stats job. Used for the rolling NHL PE, this week's moves and the past-month movers.
 - `scripts/update_stats.py` + `.github/workflows/stats.yml`: daily stats refresh from the NHL's public API (the API blocks browser calls, so this runs server-side). Run it any time from **Actions > Update prospect stats > Run workflow**.
 
 ## This week's moves
