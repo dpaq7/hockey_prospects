@@ -13,7 +13,7 @@ Every prospect gets a value score from −5 (over-valued) to +5 (under-valued), 
 ## How it works
 
 - `index.html`, `app.js`, `style.css`: the site. It ranks every prospect in the browser from the JSON in `data/`.
-- `data/players.json`: prospect lists by fantasy team (from the weekly Superpack). Update this when rosters change.
+- `data/players.json`: prospect lists by fantasy team (from the weekly Superpack). Rebuild it when a new Superpack lands with `python3 scripts/update_rosters.py "<Superpack file>.xlsx"`; it prints every trade, add, drop and standings change.
 - `data/stats.json`: this season's and last season's stats in every league. Written by the daily GitHub Action.
 - `data/notes.json`: the hand-written takes from the last weekly report. Shown until Claude re-assesses.
 - `data/ids.json`: NHL player ids, matched automatically by the stats job.

@@ -1,49 +1,49 @@
 {
- "week": "Week 8 (Nov 16 Superpack)",
+ "week": "Week 12 (Dec 14 Superpack)",
  "season": "20262027",
  "teams": [
   {
-   "code": "CON",
-   "name": "Condors",
-   "rank": 1,
-   "gm": "Chris Mortimer"
-  },
-  {
    "code": "PIS",
    "name": "Pistols",
-   "rank": 2,
+   "rank": 1,
    "gm": "Phil Bennett"
   },
   {
-   "code": "HIT",
-   "name": "Hitmen",
-   "rank": 3,
-   "gm": "Brett Rayne"
+   "code": "CON",
+   "name": "Condors",
+   "rank": 2,
+   "gm": "Chris Mortimer"
   },
   {
    "code": "TA",
    "name": "Tartan Army",
-   "rank": 4,
+   "rank": 3,
    "gm": "Gavin Whillans",
    "mine": true
   },
   {
-   "code": "MC",
-   "name": "Midlife Crisis",
-   "rank": 5,
-   "gm": "Mike Stuart"
+   "code": "HIT",
+   "name": "Hitmen",
+   "rank": 4,
+   "gm": "Brett Rayne"
   },
   {
    "code": "SLA",
    "name": "Slackers",
-   "rank": 6,
+   "rank": 5,
    "gm": "Jay Moore"
   },
   {
-   "code": "LAD",
-   "name": "Lard Lads",
+   "code": "MC",
+   "name": "Midlife Crisis",
+   "rank": 6,
+   "gm": "Mike Stuart"
+  },
+  {
+   "code": "WAS",
+   "name": "Washups",
    "rank": 7,
-   "gm": "Darren Spreadbury"
+   "gm": "Kevin Washer"
   },
   {
    "code": "BOM",
@@ -52,46 +52,46 @@
    "gm": "Geoff Bongard"
   },
   {
-   "code": "BER",
-   "name": "Berserkers",
-   "rank": 9,
-   "gm": "Rob Manger"
-  },
-  {
-   "code": "BAS",
-   "name": "Bassholes",
-   "rank": 10,
-   "gm": "Scott Anderson"
-  },
-  {
    "code": "CHI",
    "name": "The Chill",
-   "rank": 11,
+   "rank": 9,
    "gm": "Jon LePage"
   },
   {
-   "code": "WAS",
-   "name": "Washups",
-   "rank": 12,
-   "gm": "Kevin Washer"
+   "code": "BER",
+   "name": "Berserkers",
+   "rank": 10,
+   "gm": "Rob Manger"
   },
   {
    "code": "FLA",
    "name": "Flames",
-   "rank": 13,
+   "rank": 11,
    "gm": "Arvind Saxena"
   },
   {
-   "code": "NOR",
-   "name": "Northmen",
-   "rank": 14,
-   "gm": "Jayde Gibbs"
+   "code": "BAS",
+   "name": "Bassholes",
+   "rank": 12,
+   "gm": "Scott Anderson"
   },
   {
    "code": "SS",
    "name": "Super Snipers",
-   "rank": 15,
+   "rank": 13,
    "gm": "Liam McCavanaugh"
+  },
+  {
+   "code": "LAD",
+   "name": "Lard Lads",
+   "rank": 14,
+   "gm": "Darren Spreadbury"
+  },
+  {
+   "code": "NOR",
+   "name": "Northmen",
+   "rank": 15,
+   "gm": "Jayde Gibbs"
   },
   {
    "code": "GK",
@@ -1338,38 +1338,6 @@
    ]
   },
   {
-   "k": "poirier|justin",
-   "n": "Poirier, Justin",
-   "t": "BOM",
-   "nhl": "CAR",
-   "age": 20,
-   "pos": "R",
-   "sal": 0.75,
-   "exp": "2031",
-   "nofhl": false,
-   "dr": [
-    2024,
-    5,
-    156
-   ]
-  },
-  {
-   "k": "mustard|john",
-   "n": "Mustard, John",
-   "t": "BOM",
-   "nhl": "CHI",
-   "age": 20,
-   "pos": "L",
-   "sal": 0.75,
-   "exp": "2028",
-   "nofhl": false,
-   "dr": [
-    2024,
-    3,
-    67
-   ]
-  },
-  {
    "k": "bystedt|filip",
    "n": "Bystedt, Filip",
    "t": "BOM",
@@ -2530,6 +2498,22 @@
    ]
   },
   {
+   "k": "stenberg|otto",
+   "n": "Stenberg, Otto",
+   "t": "CRE",
+   "nhl": "STL",
+   "age": 21,
+   "pos": "C",
+   "sal": 1,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": [
+    2023,
+    1,
+    25
+   ]
+  },
+  {
    "k": "trejbal|tobias",
    "n": "Trejbal, Tobias",
    "t": "CRE",
@@ -2982,22 +2966,6 @@
    ]
   },
   {
-   "k": "berglund|jack",
-   "n": "Berglund, Jack",
-   "t": "EAG",
-   "nhl": "PHA",
-   "age": 20,
-   "pos": "C",
-   "sal": 0.75,
-   "exp": "2031",
-   "nofhl": false,
-   "dr": [
-    2024,
-    2,
-    51
-   ]
-  },
-  {
    "k": "gard|matthew",
    "n": "Gard, Matthew",
    "t": "EAG",
@@ -3134,6 +3102,18 @@
    "dr": null
   },
   {
+   "k": "havelid|mattias",
+   "n": "Havelid, Mattias",
+   "t": "EAG",
+   "nhl": "SJ",
+   "age": 22,
+   "pos": "D",
+   "sal": 0.5,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
    "k": "mutryn|teddy",
    "n": "Mutryn, Teddy",
    "t": "EAG",
@@ -3166,12 +3146,48 @@
    ]
   },
   {
+   "k": "suzdalev|alexander",
+   "n": "Suzdalev, Alexander",
+   "t": "EAG",
+   "nhl": "WSH",
+   "age": 22,
+   "pos": "L",
+   "sal": 0.3,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "radkov|arseni",
+   "n": "Radkov, Arseni",
+   "t": "EAG",
+   "nhl": "MON",
+   "age": 19,
+   "pos": "G",
+   "sal": 0.3,
+   "exp": "2030",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "powell|noah",
+   "n": "Powell, Noah",
+   "t": "EAG",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.3,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": null
+  },
+  {
    "k": "miller|ryan",
    "n": "Miller, Ryan",
    "t": "EAG",
-   "nhl": "",
-   "age": 24,
-   "pos": "D",
+   "nhl": "PIT",
+   "age": 19,
+   "pos": "L",
    "sal": 0.2,
    "exp": "2029",
    "nofhl": false,
@@ -3206,6 +3222,42 @@
    "dr": null
   },
   {
+   "k": "fernstrom|melvin",
+   "n": "Fernstrom, Melvin",
+   "t": "EAG",
+   "nhl": "PIT",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "ciernik|alex",
+   "n": "Ciernik, Alex",
+   "t": "EAG",
+   "nhl": "PHA",
+   "age": 21,
+   "pos": "LR",
+   "sal": 0.2,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
+  },
+  {
+   "k": "morrison|logan",
+   "n": "Morrison, Logan",
+   "t": "EAG",
+   "nhl": "SEA",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.2,
+   "exp": "2029",
+   "nofhl": false,
+   "dr": null
+  },
+  {
    "k": "foster|aiden",
    "n": "Foster, Aiden",
    "t": "EAG",
@@ -3236,6 +3288,18 @@
     6,
     180
    ]
+  },
+  {
+   "k": "wheatcroft|chase",
+   "n": "Wheatcroft, Chase",
+   "t": "EAG",
+   "nhl": "DAL",
+   "age": 24,
+   "pos": "C",
+   "sal": 0.1,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": null
   },
   {
    "k": "greentree|liam",
@@ -3701,7 +3765,7 @@
    "k": "hage|michael",
    "n": "Hage, Michael",
    "t": "MC",
-   "nhl": "MON",
+   "nhl": "DET",
    "age": 20,
    "pos": "C",
    "sal": 1.25,
@@ -4694,6 +4758,38 @@
    ]
   },
   {
+   "k": "poirier|justin",
+   "n": "Poirier, Justin",
+   "t": "NYL",
+   "nhl": "CAR",
+   "age": 20,
+   "pos": "R",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    5,
+    156
+   ]
+  },
+  {
+   "k": "mustard|john",
+   "n": "Mustard, John",
+   "t": "NYL",
+   "nhl": "CHI",
+   "age": 20,
+   "pos": "L",
+   "sal": 0.75,
+   "exp": "2028",
+   "nofhl": false,
+   "dr": [
+    2024,
+    3,
+    67
+   ]
+  },
+  {
    "k": "berchild|mikey",
    "n": "Berchild, Mikey",
    "t": "NYL",
@@ -5026,8 +5122,8 @@
    ]
   },
   {
-   "k": "boisvert|sascha",
-   "n": "Boisvert, Sascha",
+   "k": "boisvert|sacha",
+   "n": "Boisvert, Sacha",
    "t": "SLA",
    "nhl": "CHI",
    "age": 20,
@@ -5950,6 +6046,22 @@
    "dr": null
   },
   {
+   "k": "berglund|jack",
+   "n": "Berglund, Jack",
+   "t": "TA",
+   "nhl": "PHA",
+   "age": 20,
+   "pos": "C",
+   "sal": 0.75,
+   "exp": "2031",
+   "nofhl": false,
+   "dr": [
+    2024,
+    2,
+    51
+   ]
+  },
+  {
    "k": "mbuyi|pierce",
    "n": "Mbuyi, Pierce",
    "t": "TA",
@@ -6034,18 +6146,6 @@
    "dr": null
   },
   {
-   "k": "havelid|mattias",
-   "n": "Havelid, Mattias",
-   "t": "TA",
-   "nhl": "SJ",
-   "age": 22,
-   "pos": "D",
-   "sal": 0.5,
-   "exp": "2028",
-   "nofhl": false,
-   "dr": null
-  },
-  {
    "k": "king|benjamin",
    "n": "King, Benjamin",
    "t": "TA",
@@ -6079,30 +6179,6 @@
    "sal": 0.3,
    "exp": "2032",
    "nofhl": true,
-   "dr": null
-  },
-  {
-   "k": "radkov|arseni",
-   "n": "Radkov, Arseni",
-   "t": "TA",
-   "nhl": "MON",
-   "age": 19,
-   "pos": "G",
-   "sal": 0.3,
-   "exp": "2030",
-   "nofhl": false,
-   "dr": null
-  },
-  {
-   "k": "powell|noah",
-   "n": "Powell, Noah",
-   "t": "TA",
-   "nhl": "PHA",
-   "age": 20,
-   "pos": "R",
-   "sal": 0.3,
-   "exp": "2031",
-   "nofhl": false,
    "dr": null
   },
   {
@@ -6214,18 +6290,6 @@
    "dr": null
   },
   {
-   "k": "suzdalev|alexander",
-   "n": "Suzdalev, Alexander",
-   "t": "TA",
-   "nhl": "WSH",
-   "age": 22,
-   "pos": "L",
-   "sal": 0.3,
-   "exp": "2029",
-   "nofhl": false,
-   "dr": null
-  },
-  {
    "k": "lipkin|sam",
    "n": "Lipkin, Sam",
    "t": "TA",
@@ -6310,36 +6374,12 @@
    "dr": null
   },
   {
-   "k": "fernstrom|melvin",
-   "n": "Fernstrom, Melvin",
-   "t": "TA",
-   "nhl": "PIT",
-   "age": 20,
-   "pos": "R",
-   "sal": 0.2,
-   "exp": "2028",
-   "nofhl": false,
-   "dr": null
-  },
-  {
    "k": "cataford|mathieu",
    "n": "Cataford, Mathieu",
    "t": "TA",
    "nhl": "VGK",
    "age": 21,
    "pos": "CR",
-   "sal": 0.2,
-   "exp": "2028",
-   "nofhl": false,
-   "dr": null
-  },
-  {
-   "k": "ciernik|alex",
-   "n": "Ciernik, Alex",
-   "t": "TA",
-   "nhl": "PHA",
-   "age": 21,
-   "pos": "LR",
    "sal": 0.2,
    "exp": "2028",
    "nofhl": false,
@@ -6402,18 +6442,6 @@
    "pos": "R",
    "sal": 0.2,
    "exp": "2030",
-   "nofhl": false,
-   "dr": null
-  },
-  {
-   "k": "morrison|logan",
-   "n": "Morrison, Logan",
-   "t": "TA",
-   "nhl": "SEA",
-   "age": 24,
-   "pos": "C",
-   "sal": 0.2,
-   "exp": "2029",
    "nofhl": false,
    "dr": null
   },
@@ -6486,18 +6514,6 @@
    "pos": "D",
    "sal": 0.1,
    "exp": "2032",
-   "nofhl": false,
-   "dr": null
-  },
-  {
-   "k": "wheatcroft|chase",
-   "n": "Wheatcroft, Chase",
-   "t": "TA",
-   "nhl": "DAL",
-   "age": 24,
-   "pos": "C",
-   "sal": 0.1,
-   "exp": "2028",
    "nofhl": false,
    "dr": null
   },
@@ -7279,22 +7295,6 @@
     2024,
     1,
     27
-   ]
-  },
-  {
-   "k": "stenberg|otto",
-   "n": "Stenberg, Otto",
-   "t": "WER",
-   "nhl": "STL",
-   "age": 21,
-   "pos": "C",
-   "sal": 1,
-   "exp": "2030",
-   "nofhl": false,
-   "dr": [
-    2023,
-    1,
-    25
    ]
   },
   {
