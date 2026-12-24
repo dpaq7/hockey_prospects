@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "source": "api-web.nhle.com",
  "players": {
   "hagens|james": {
@@ -1824,7 +1824,7 @@
     {
      "lg": "KHL",
      "tm": "Salavat Yulaev Ufa",
-     "gp": 32,
+     "gp": 33,
      "w": 16,
      "sv": 0.913
     }
@@ -1874,7 +1874,7 @@
     {
      "lg": "NL",
      "tm": "GenÃ¨ve-Servette HC",
-     "gp": 31,
+     "gp": 32,
      "g": 3,
      "a": 1,
      "p": 4
@@ -2495,7 +2495,7 @@
     {
      "lg": "KHL",
      "tm": "Metallurg Magnitogorsk",
-     "gp": 35,
+     "gp": 36,
      "g": 4,
      "a": 5,
      "p": 9
@@ -3294,7 +3294,7 @@
     {
      "lg": "MHL",
      "tm": "Chaika Nizhny Novgorod",
-     "gp": 20,
+     "gp": 21,
      "g": 9,
      "a": 5,
      "p": 14
@@ -4804,10 +4804,10 @@
     {
      "lg": "NL",
      "tm": "EV Zug",
-     "gp": 28,
+     "gp": 29,
      "g": 17,
-     "a": 15,
-     "p": 32
+     "a": 17,
+     "p": 34
     }
    ],
    "prv": [
@@ -5110,7 +5110,7 @@
     {
      "lg": "KHL",
      "tm": "Salavat Yulaev Ufa",
-     "gp": 36,
+     "gp": 37,
      "g": 10,
      "a": 18,
      "p": 28
@@ -5416,7 +5416,7 @@
     {
      "lg": "MHL",
      "tm": "Avto Yekaterinburg",
-     "gp": 21,
+     "gp": 22,
      "g": 3,
      "a": 19,
      "p": 22
@@ -5985,9 +5985,9 @@
     {
      "lg": "KHL",
      "tm": "HK Sochi",
-     "gp": 25,
+     "gp": 26,
      "w": 6,
-     "sv": 0.897
+     "sv": 0.896
     }
    ],
    "prv": [
@@ -6433,10 +6433,10 @@
     {
      "lg": "VHL",
      "tm": "HK Tambov",
-     "gp": 5,
-     "g": 4,
-     "a": 1,
-     "p": 5
+     "gp": 6,
+     "g": 5,
+     "a": 2,
+     "p": 7
     }
    ],
    "prv": [
@@ -6501,9 +6501,9 @@
     {
      "lg": "MHL",
      "tm": "Loko-76 Yaroslavl",
-     "gp": 13,
+     "gp": 14,
      "w": 5,
-     "sv": 0.915
+     "sv": 0.912
     }
    ],
    "prv": [
@@ -6710,9 +6710,9 @@
     {
      "lg": "SL",
      "tm": "HC Thurgau",
-     "gp": 22,
-     "w": 12,
-     "sv": 0.909
+     "gp": 23,
+     "w": 13,
+     "sv": 0.907
     }
    ],
    "prv": [
@@ -8651,7 +8651,7 @@
     {
      "lg": "KHL",
      "tm": "Traktor Chelyabinsk",
-     "gp": 23,
+     "gp": 24,
      "g": 2,
      "a": 7,
      "p": 9
@@ -9126,7 +9126,7 @@
     {
      "lg": "KHL",
      "tm": "Salavat Yulaev Ufa",
-     "gp": 34,
+     "gp": 35,
      "g": 9,
      "a": 12,
      "p": 21
