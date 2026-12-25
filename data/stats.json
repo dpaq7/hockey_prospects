@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24",
+ "asof": "2026-12-25",
  "source": "api-web.nhle.com",
  "players": {
   "hagens|james": {
@@ -789,7 +789,7 @@
     {
      "lg": "KHL",
      "tm": "CSKA Moskva",
-     "gp": 36,
+     "gp": 37,
      "g": 11,
      "a": 19,
      "p": 30
@@ -955,7 +955,7 @@
     {
      "lg": "KHL",
      "tm": "Dynamo Moskva",
-     "gp": 5,
+     "gp": 6,
      "g": 0,
      "a": 0,
      "p": 0
@@ -2435,7 +2435,7 @@
     {
      "lg": "KHL",
      "tm": "Lokomotiv Yaroslavl",
-     "gp": 33,
+     "gp": 34,
      "g": 6,
      "a": 2,
      "p": 8
@@ -2541,7 +2541,7 @@
     {
      "lg": "KHL",
      "tm": "Amur Khabarovsk",
-     "gp": 5,
+     "gp": 6,
      "g": 0,
      "a": 1,
      "p": 1
