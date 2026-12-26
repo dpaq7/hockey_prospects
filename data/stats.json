@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25",
+ "asof": "2026-12-26",
  "source": "api-web.nhle.com",
  "players": {
   "hagens|james": {
@@ -2379,9 +2379,9 @@
     {
      "lg": "KHL",
      "tm": "Metallurg Magnitogorsk",
-     "gp": 16,
+     "gp": 17,
      "w": 6,
-     "sv": 0.902
+     "sv": 0.904
     }
    ],
    "prv": [
@@ -2495,7 +2495,7 @@
     {
      "lg": "KHL",
      "tm": "Metallurg Magnitogorsk",
-     "gp": 36,
+     "gp": 37,
      "g": 4,
      "a": 5,
      "p": 9
@@ -6433,10 +6433,10 @@
     {
      "lg": "VHL",
      "tm": "HK Tambov",
-     "gp": 6,
-     "g": 5,
+     "gp": 7,
+     "g": 6,
      "a": 2,
-     "p": 7
+     "p": 8
     }
    ],
    "prv": [
@@ -8651,7 +8651,7 @@
     {
      "lg": "KHL",
      "tm": "Traktor Chelyabinsk",
-     "gp": 24,
+     "gp": 25,
      "g": 2,
      "a": 7,
      "p": 9
