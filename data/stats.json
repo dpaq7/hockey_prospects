@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "source": "api-web.nhle.com",
  "players": {
   "hagens|james": {
@@ -7,7 +7,7 @@
     {
      "lg": "NHL",
      "tm": "Boston Bruins",
-     "gp": 31,
+     "gp": 32,
      "g": 9,
      "a": 11,
      "p": 20,
@@ -147,7 +147,7 @@
     {
      "lg": "OHL",
      "tm": "Saginaw Spirit",
-     "gp": 18,
+     "gp": 19,
      "g": 9,
      "a": 15,
      "p": 24
@@ -185,9 +185,9 @@
     {
      "lg": "NCAA",
      "tm": "Michigan State Univ.",
-     "gp": 16,
-     "w": 10,
-     "sv": 0.932
+     "gp": 17,
+     "w": 11,
+     "sv": 0.934
     }
    ],
    "prv": [
@@ -285,10 +285,10 @@
     {
      "lg": "AHL",
      "tm": "Milwaukee Admirals",
-     "gp": 31,
+     "gp": 32,
      "g": 5,
-     "a": 13,
-     "p": 18
+     "a": 15,
+     "p": 20
     }
    ],
    "prv": [
@@ -307,10 +307,10 @@
     {
      "lg": "AHL",
      "tm": "Belleville Senators",
-     "gp": 24,
-     "g": 4,
+     "gp": 25,
+     "g": 5,
      "a": 4,
-     "p": 8
+     "p": 9
     }
    ],
    "prv": [
@@ -385,10 +385,10 @@
     {
      "lg": "AHL",
      "tm": "Syracuse Crunch",
-     "gp": 29,
-     "g": 9,
+     "gp": 30,
+     "g": 10,
      "a": 15,
-     "p": 24
+     "p": 25
     }
    ],
    "prv": [
@@ -500,9 +500,9 @@
     {
      "lg": "OHL",
      "tm": "Flint Firebirds",
-     "gp": 18,
-     "w": 10,
-     "sv": 0.91
+     "gp": 19,
+     "w": 11,
+     "sv": 0.911
     }
    ],
    "prv": [
@@ -594,7 +594,7 @@
     {
      "lg": "AHL",
      "tm": "Hartford Wolf Pack",
-     "gp": 26,
+     "gp": 27,
      "g": 4,
      "a": 3,
      "p": 7
@@ -708,10 +708,10 @@
     {
      "lg": "HockeyEttan",
      "tm": "Boro/Vetlanda HC",
-     "gp": 22,
-     "g": 12,
+     "gp": 23,
+     "g": 14,
      "a": 13,
-     "p": 25
+     "p": 27
     },
     {
      "lg": "Champions HL",
@@ -949,7 +949,7 @@
     {
      "lg": "QMJHL",
      "tm": "Halifax Mooseheads",
-     "gp": 25,
+     "gp": 26,
      "g": 8,
      "a": 17,
      "p": 25
@@ -1153,9 +1153,9 @@
     {
      "lg": "AHL",
      "tm": "San Diego Gulls",
-     "gp": 14,
-     "w": 8,
-     "sv": 0.902
+     "gp": 15,
+     "w": 9,
+     "sv": 0.905
     }
    ],
    "prv": [
@@ -1187,10 +1187,10 @@
     {
      "lg": "ECHL",
      "tm": "South Carolina Stingrays",
-     "gp": 18,
+     "gp": 19,
      "g": 2,
-     "a": 6,
-     "p": 8
+     "a": 7,
+     "p": 9
     }
    ],
    "prv": [
@@ -1217,9 +1217,9 @@
     {
      "lg": "QMJHL",
      "tm": "Saint John Sea Dogs",
-     "gp": 23,
+     "gp": 24,
      "w": 18,
-     "sv": 0.885
+     "sv": 0.888
     }
    ],
    "prv": [
@@ -1245,10 +1245,10 @@
     {
      "lg": "WJC-20",
      "tm": "Slovakia U20",
-     "gp": 2,
+     "gp": 3,
      "g": 1,
-     "a": 0,
-     "p": 1
+     "a": 2,
+     "p": 3
     }
    ],
    "prv": [
@@ -1351,7 +1351,7 @@
     {
      "lg": "AHL",
      "tm": "Hartford Wolf Pack",
-     "gp": 3,
+     "gp": 4,
      "g": 3,
      "a": 1,
      "p": 4
@@ -1373,10 +1373,10 @@
     {
      "lg": "AHL",
      "tm": "San Jose Barracuda",
-     "gp": 31,
-     "g": 9,
+     "gp": 32,
+     "g": 10,
      "a": 21,
-     "p": 30
+     "p": 31
     }
    ],
    "prv": [
@@ -1404,11 +1404,11 @@
     {
      "lg": "NHL",
      "tm": "Toronto Maple Leafs",
-     "gp": 39,
+     "gp": 40,
      "g": 10,
-     "a": 13,
-     "p": 23,
-     "fp": 31
+     "a": 14,
+     "p": 24,
+     "fp": 32
     }
    ],
    "prv": [
@@ -1482,7 +1482,7 @@
     {
      "lg": "AHL",
      "tm": "Hamilton Hammers",
-     "gp": 13,
+     "gp": 14,
      "g": 2,
      "a": 5,
      "p": 7
@@ -1561,10 +1561,10 @@
     {
      "lg": "AHL",
      "tm": "San Diego Gulls",
-     "gp": 11,
-     "g": 7,
+     "gp": 12,
+     "g": 8,
      "a": 2,
-     "p": 9
+     "p": 10
     }
    ],
    "prv": [
@@ -1591,7 +1591,7 @@
     {
      "lg": "AHL",
      "tm": "Calgary Wranglers",
-     "gp": 33,
+     "gp": 34,
      "g": 4,
      "a": 10,
      "p": 14
@@ -1621,7 +1621,7 @@
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 22,
+     "gp": 23,
      "g": 6,
      "a": 5,
      "p": 11
@@ -1651,10 +1651,10 @@
     {
      "lg": "NCAA",
      "tm": "Michigan State Univ.",
-     "gp": 17,
+     "gp": 18,
      "g": 4,
-     "a": 9,
-     "p": 13
+     "a": 10,
+     "p": 14
     }
    ],
    "prv": [
@@ -1767,10 +1767,10 @@
     {
      "lg": "WJC-20",
      "tm": "Norway U20",
-     "gp": 3,
-     "g": 0,
+     "gp": 4,
+     "g": 2,
      "a": 3,
-     "p": 3
+     "p": 5
     }
    ],
    "prv": [
@@ -1850,7 +1850,7 @@
     {
      "lg": "AHL",
      "tm": "San Jose Barracuda",
-     "gp": 19,
+     "gp": 20,
      "g": 9,
      "a": 6,
      "p": 15
@@ -1968,10 +1968,10 @@
     {
      "lg": "QMJHL",
      "tm": "Halifax Mooseheads",
-     "gp": 28,
+     "gp": 29,
      "g": 13,
-     "a": 22,
-     "p": 35
+     "a": 23,
+     "p": 36
     }
    ],
    "prv": [
@@ -2029,7 +2029,7 @@
     {
      "lg": "AHL",
      "tm": "Calgary Wranglers",
-     "gp": 27,
+     "gp": 28,
      "g": 3,
      "a": 15,
      "p": 18
@@ -2157,10 +2157,10 @@
     {
      "lg": "QMJHL",
      "tm": "Cape Breton Eagles",
-     "gp": 27,
+     "gp": 28,
      "g": 10,
-     "a": 14,
-     "p": 24
+     "a": 16,
+     "p": 26
     }
    ],
    "prv": [
@@ -2179,7 +2179,7 @@
     {
      "lg": "Czechia",
      "tm": "RytÃ­Å™i Kladno",
-     "gp": 30,
+     "gp": 31,
      "g": 3,
      "a": 0,
      "p": 3
@@ -2226,10 +2226,10 @@
     {
      "lg": "AHL",
      "tm": "Belleville Senators",
-     "gp": 27,
+     "gp": 28,
      "g": 7,
-     "a": 6,
-     "p": 13
+     "a": 7,
+     "p": 14
     }
    ],
    "prv": [
@@ -2316,9 +2316,9 @@
     {
      "lg": "AHL",
      "tm": "Calgary Wranglers",
-     "gp": 15,
+     "gp": 16,
      "w": 7,
-     "sv": 0.901
+     "sv": 0.903
     }
    ],
    "prv": [
@@ -2352,10 +2352,10 @@
     {
      "lg": "AHL",
      "tm": "Syracuse Crunch",
-     "gp": 28,
+     "gp": 29,
      "g": 5,
-     "a": 12,
-     "p": 17
+     "a": 13,
+     "p": 18
     }
    ],
    "prv": [
@@ -2427,9 +2427,9 @@
     {
      "lg": "KHL",
      "tm": "Metallurg Magnitogorsk",
-     "gp": 18,
+     "gp": 19,
      "w": 7,
-     "sv": 0.91
+     "sv": 0.907
     }
    ],
    "prv": [
@@ -2461,7 +2461,7 @@
     {
      "lg": "SHL",
      "tm": "LinkÃ¶ping HC",
-     "gp": 25,
+     "gp": 26,
      "g": 5,
      "a": 6,
      "p": 11
@@ -2483,7 +2483,7 @@
     {
      "lg": "KHL",
      "tm": "Lokomotiv Yaroslavl",
-     "gp": 36,
+     "gp": 37,
      "g": 6,
      "a": 2,
      "p": 8
@@ -2543,7 +2543,7 @@
     {
      "lg": "KHL",
      "tm": "Metallurg Magnitogorsk",
-     "gp": 38,
+     "gp": 39,
      "g": 4,
      "a": 5,
      "p": 9
@@ -2726,7 +2726,7 @@
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 27,
+     "gp": 28,
      "g": 3,
      "a": 14,
      "p": 17
@@ -2874,7 +2874,7 @@
     {
      "lg": "AHL",
      "tm": "Providence Bruins",
-     "gp": 31,
+     "gp": 32,
      "g": 7,
      "a": 12,
      "p": 19
@@ -2988,10 +2988,10 @@
     {
      "lg": "AHL",
      "tm": "Wilkes-Barre/Scranton Penguins",
-     "gp": 32,
+     "gp": 33,
      "g": 6,
-     "a": 14,
-     "p": 20
+     "a": 15,
+     "p": 21
     }
    ],
    "prv": [
@@ -3018,9 +3018,9 @@
     {
      "lg": "Liiga",
      "tm": "HPK",
-     "gp": 26,
-     "w": 10,
-     "sv": 0.908
+     "gp": 27,
+     "w": 11,
+     "sv": 0.91
     }
    ],
    "prv": [
@@ -3066,7 +3066,7 @@
     {
      "lg": "NHL",
      "tm": "Boston Bruins",
-     "gp": 33,
+     "gp": 34,
      "g": 8,
      "a": 6,
      "p": 14,
@@ -3098,7 +3098,7 @@
     {
      "lg": "AHL",
      "tm": "Milwaukee Admirals",
-     "gp": 26,
+     "gp": 27,
      "g": 7,
      "a": 15,
      "p": 22
@@ -3136,7 +3136,7 @@
     {
      "lg": "WHL",
      "tm": "Medicine Hat Tigers",
-     "gp": 28,
+     "gp": 29,
      "g": 8,
      "a": 6,
      "p": 14
@@ -3166,7 +3166,7 @@
     {
      "lg": "WHL",
      "tm": "Medicine Hat Tigers",
-     "gp": 30,
+     "gp": 31,
      "g": 13,
      "a": 25,
      "p": 38
@@ -3204,10 +3204,10 @@
     {
      "lg": "WHL",
      "tm": "Medicine Hat Tigers",
-     "gp": 31,
-     "g": 11,
+     "gp": 32,
+     "g": 12,
      "a": 40,
-     "p": 51
+     "p": 52
     }
    ],
    "prv": [
@@ -3366,7 +3366,7 @@
     {
      "lg": "KHL",
      "tm": "Torpedo Nizhny Novgorod",
-     "gp": 5,
+     "gp": 6,
      "g": 0,
      "a": 0,
      "p": 0
@@ -3498,9 +3498,9 @@
     {
      "lg": "NCAA",
      "tm": "Univ. of Massachusetts",
-     "gp": 6,
+     "gp": 7,
      "w": 1,
-     "sv": 0.885
+     "sv": 0.872
     }
    ],
    "prv": [
@@ -3626,9 +3626,9 @@
     {
      "lg": "ECHL",
      "tm": "South Carolina Stingrays",
-     "gp": 11,
-     "w": 6,
-     "sv": 0.917
+     "gp": 12,
+     "w": 7,
+     "sv": 0.909
     }
    ],
    "prv": [
@@ -3705,10 +3705,10 @@
     {
      "lg": "QMJHL",
      "tm": "Cape Breton Eagles",
-     "gp": 30,
+     "gp": 31,
      "g": 16,
-     "a": 20,
-     "p": 36
+     "a": 22,
+     "p": 38
     }
    ],
    "prv": [
@@ -3735,7 +3735,7 @@
     {
      "lg": "Liiga",
      "tm": "TPS",
-     "gp": 35,
+     "gp": 36,
      "g": 4,
      "a": 7,
      "p": 11
@@ -4180,10 +4180,10 @@
     {
      "lg": "NCAA",
      "tm": "Univ. of Massachusetts",
-     "gp": 20,
+     "gp": 21,
      "g": 2,
-     "a": 10,
-     "p": 12
+     "a": 11,
+     "p": 13
     }
    ],
    "prv": [
@@ -4324,10 +4324,10 @@
     {
      "lg": "AHL",
      "tm": "Hershey Bears",
-     "gp": 22,
-     "g": 3,
+     "gp": 23,
+     "g": 4,
      "a": 4,
-     "p": 7
+     "p": 8
     }
    ],
    "prv": [
@@ -4455,7 +4455,7 @@
     {
      "lg": "NHL",
      "tm": "Seattle Kraken",
-     "gp": 20,
+     "gp": 21,
      "g": 3,
      "a": 3,
      "p": 6,
@@ -4487,10 +4487,10 @@
     {
      "lg": "AHL",
      "tm": "Wilkes-Barre/Scranton Penguins",
-     "gp": 29,
+     "gp": 30,
      "g": 5,
-     "a": 6,
-     "p": 11
+     "a": 7,
+     "p": 12
     }
    ],
    "prv": [
@@ -4599,10 +4599,10 @@
     {
      "lg": "OHL",
      "tm": "Windsor Spitfires",
-     "gp": 32,
-     "g": 13,
-     "a": 22,
-     "p": 35
+     "gp": 33,
+     "g": 14,
+     "a": 24,
+     "p": 38
     }
    ],
    "prv": [
@@ -4637,7 +4637,7 @@
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 28,
+     "gp": 29,
      "g": 2,
      "a": 2,
      "p": 4
@@ -4758,7 +4758,7 @@
     {
      "lg": "WHL",
      "tm": "Victoria Royals",
-     "gp": 27,
+     "gp": 28,
      "g": 17,
      "a": 22,
      "p": 39
@@ -4952,10 +4952,10 @@
     {
      "lg": "AHL",
      "tm": "Hershey Bears",
-     "gp": 30,
+     "gp": 31,
      "g": 7,
-     "a": 13,
-     "p": 20
+     "a": 14,
+     "p": 21
     }
    ],
    "prv": [
@@ -5321,10 +5321,10 @@
     {
      "lg": "WJC-20",
      "tm": "Slovakia U20",
-     "gp": 2,
+     "gp": 3,
      "g": 1,
-     "a": 1,
-     "p": 2
+     "a": 2,
+     "p": 3
     }
    ],
    "prv": [
@@ -5542,9 +5542,9 @@
     {
      "lg": "QMJHL",
      "tm": "Cape Breton Eagles",
-     "gp": 25,
-     "w": 12,
-     "sv": 0.908
+     "gp": 26,
+     "w": 13,
+     "sv": 0.909
     }
    ],
    "prv": [
@@ -5569,10 +5569,10 @@
     {
      "lg": "NCAA",
      "tm": "Univ. of Wisconsin",
-     "gp": 18,
-     "g": 9,
+     "gp": 19,
+     "g": 10,
      "a": 5,
-     "p": 14
+     "p": 15
     }
    ],
    "prv": [
@@ -5591,7 +5591,7 @@
     {
      "lg": "QMJHL",
      "tm": "QuÃ©bec Remparts",
-     "gp": 32,
+     "gp": 33,
      "g": 19,
      "a": 23,
      "p": 42
@@ -5665,7 +5665,7 @@
     {
      "lg": "NHL",
      "tm": "Florida Panthers",
-     "gp": 35,
+     "gp": 36,
      "g": 5,
      "a": 7,
      "p": 12,
@@ -5715,8 +5715,8 @@
      "tm": "Canada U20",
      "gp": 3,
      "g": 2,
-     "a": 2,
-     "p": 4
+     "a": 3,
+     "p": 5
     }
    ],
    "prv": [
@@ -5743,10 +5743,10 @@
     {
      "lg": "AHL",
      "tm": "Milwaukee Admirals",
-     "gp": 30,
+     "gp": 31,
      "g": 10,
-     "a": 11,
-     "p": 21
+     "a": 12,
+     "p": 22
     }
    ],
    "prv": [
@@ -5774,10 +5774,10 @@
     {
      "lg": "NCAA",
      "tm": "Michigan State Univ.",
-     "gp": 17,
-     "g": 3,
+     "gp": 18,
+     "g": 5,
      "a": 5,
-     "p": 8
+     "p": 10
     }
    ],
    "prv": [
@@ -5976,7 +5976,7 @@
     {
      "lg": "AHL",
      "tm": "Calgary Wranglers",
-     "gp": 1,
+     "gp": 2,
      "g": 0,
      "a": 0,
      "p": 0
@@ -5999,7 +5999,7 @@
     {
      "lg": "HockeyAllsvenskan",
      "tm": "Kalmar HC",
-     "gp": 33,
+     "gp": 34,
      "g": 13,
      "a": 8,
      "p": 21
@@ -6067,10 +6067,10 @@
     {
      "lg": "NCAA",
      "tm": "Arizona State Univ.",
-     "gp": 19,
+     "gp": 20,
      "g": 8,
-     "a": 8,
-     "p": 16
+     "a": 9,
+     "p": 17
     }
    ],
    "prv": [
@@ -6116,7 +6116,7 @@
     {
      "lg": "Liiga",
      "tm": "TPS",
-     "gp": 27,
+     "gp": 28,
      "g": 4,
      "a": 3,
      "p": 7
@@ -6656,7 +6656,7 @@
     {
      "lg": "AHL",
      "tm": "Hartford Wolf Pack",
-     "gp": 23,
+     "gp": 24,
      "g": 1,
      "a": 4,
      "p": 5
@@ -6686,7 +6686,7 @@
     {
      "lg": "NHL",
      "tm": "Washington Capitals",
-     "gp": 13,
+     "gp": 14,
      "g": 2,
      "a": 3,
      "p": 5,
@@ -6872,10 +6872,10 @@
     {
      "lg": "AHL",
      "tm": "San Diego Gulls",
-     "gp": 28,
+     "gp": 29,
      "g": 3,
-     "a": 7,
-     "p": 10
+     "a": 8,
+     "p": 11
     }
    ],
    "prv": [
@@ -7027,7 +7027,7 @@
     {
      "lg": "Liiga",
      "tm": "Tappara",
-     "gp": 22,
+     "gp": 23,
      "g": 2,
      "a": 4,
      "p": 6
@@ -7195,7 +7195,7 @@
     {
      "lg": "NHL",
      "tm": "Buffalo Sabres",
-     "gp": 24,
+     "gp": 25,
      "g": 4,
      "a": 6,
      "p": 10,
@@ -7355,7 +7355,7 @@
     {
      "lg": "AHL",
      "tm": "Laval Rocket",
-     "gp": 31,
+     "gp": 32,
      "g": 19,
      "a": 11,
      "p": 30
@@ -7399,10 +7399,10 @@
     {
      "lg": "NCAA",
      "tm": "Univ. of Massachusetts",
-     "gp": 20,
-     "g": 5,
+     "gp": 21,
+     "g": 6,
      "a": 6,
-     "p": 11
+     "p": 12
     }
    ],
    "prv": [
@@ -7421,10 +7421,10 @@
     {
      "lg": "AHL",
      "tm": "Belleville Senators",
-     "gp": 31,
+     "gp": 32,
      "g": 15,
-     "a": 9,
-     "p": 24
+     "a": 11,
+     "p": 26
     }
    ],
    "prv": [
@@ -7473,10 +7473,10 @@
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 30,
-     "g": 5,
-     "a": 5,
-     "p": 10
+     "gp": 31,
+     "g": 6,
+     "a": 6,
+     "p": 12
     }
    ],
    "prv": [
@@ -7618,7 +7618,7 @@
     {
      "lg": "NHL",
      "tm": "New York Islanders",
-     "gp": 39,
+     "gp": 40,
      "g": 9,
      "a": 9,
      "p": 18,
@@ -7666,7 +7666,7 @@
     {
      "lg": "NCAA",
      "tm": "Michigan State Univ.",
-     "gp": 16,
+     "gp": 17,
      "g": 4,
      "a": 1,
      "p": 5
@@ -7741,10 +7741,10 @@
     {
      "lg": "AHL",
      "tm": "Springfield Thunderbirds",
-     "gp": 7,
-     "g": 3,
+     "gp": 8,
+     "g": 4,
      "a": 3,
-     "p": 6
+     "p": 7
     }
    ],
    "prv": [
@@ -7956,7 +7956,7 @@
     {
      "lg": "NCAA",
      "tm": "Michigan State Univ.",
-     "gp": 15,
+     "gp": 16,
      "g": 5,
      "a": 0,
      "p": 5
@@ -8012,10 +8012,10 @@
     {
      "lg": "AHL",
      "tm": "Hershey Bears",
-     "gp": 30,
-     "g": 9,
+     "gp": 31,
+     "g": 12,
      "a": 23,
-     "p": 32
+     "p": 35
     }
    ],
    "prv": [
@@ -8699,7 +8699,7 @@
     {
      "lg": "AHL",
      "tm": "San Diego Gulls",
-     "gp": 20,
+     "gp": 21,
      "g": 4,
      "a": 4,
      "p": 8
@@ -8955,7 +8955,7 @@
     {
      "lg": "OHL",
      "tm": "Saginaw Spirit",
-     "gp": 35,
+     "gp": 36,
      "g": 18,
      "a": 11,
      "p": 29
@@ -9061,7 +9061,7 @@
     {
      "lg": "AHL",
      "tm": "Springfield Thunderbirds",
-     "gp": 28,
+     "gp": 29,
      "g": 3,
      "a": 5,
      "p": 8
@@ -9083,10 +9083,10 @@
     {
      "lg": "AHL",
      "tm": "Henderson Silver Knights",
-     "gp": 19,
+     "gp": 20,
      "g": 2,
-     "a": 1,
-     "p": 3
+     "a": 2,
+     "p": 4
     }
    ],
    "prv": [
@@ -9390,7 +9390,7 @@
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 30,
+     "gp": 31,
      "g": 6,
      "a": 15,
      "p": 21
@@ -9708,7 +9708,7 @@
     {
      "lg": "AHL",
      "tm": "Providence Bruins",
-     "gp": 30,
+     "gp": 31,
      "g": 6,
      "a": 13,
      "p": 19
@@ -10057,10 +10057,10 @@
     {
      "lg": "AHL",
      "tm": "Chicago Wolves",
-     "gp": 20,
-     "g": 7,
-     "a": 5,
-     "p": 12
+     "gp": 21,
+     "g": 8,
+     "a": 6,
+     "p": 14
     }
    ],
    "prv": [
@@ -10213,10 +10213,10 @@
     {
      "lg": "HockeyAllsvenskan",
      "tm": "Leksands IF",
-     "gp": 17,
+     "gp": 18,
      "g": 6,
-     "a": 5,
-     "p": 11
+     "a": 6,
+     "p": 12
     },
     {
      "lg": "U20 Nationell",
